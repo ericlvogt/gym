@@ -3,7 +3,7 @@ id: 05
 title: How should workout mode look and behave?
 parent: map
 labels: [wayfinder:prototype]
-status: open
+status: closed
 assignee: claude
 blocked_by: [02, 10]
 ---
@@ -23,7 +23,23 @@ Use routine v2 data. Build it for whatever the app scope ticket decides workout 
 
 ## Progress
 
-- **2026-11-29:** published the prototype as a throwaway artifact: [Workout Mode Mock-up](https://claude.ai/artifact/XXp2JkabwzxgFy56P1WcvE). The source is `prototypes/workout-mode-prototype.template.html`, which isn't committed to main. It moves to a throwaway branch once a layout wins.
+- **2026-11-29:** published the prototype as a throwaway artifact: [Workout Mode Mock-up](https://claude.ai/artifact/XXp2JkabwzxgFy56P1WcvE). The source is `prototypes/workout-mode-prototype.template.html`, now on the throwaway branch `prototype/workout-mode`.
   - It has three layouts, switched from the bottom bar: A "Focus card" (one big set at a time), B "Superset board" (A and B as two columns), and C "Day checklist" (the whole Day as a list).
   - All three share the same flow: pick a Day, the next set pre-filled from last time, a 2:00 timer with cues at 1:30 and 0:00 (×10 speed for trying it out), Swap A/B before a Superset starts, the Day overview to do another Superset next, Alternatives, tips, and Up / Could up / Hold with Next after each Superset.
 - **Waiting on Eric's reaction.**
+
+## Resolution
+
+**Eric chose B, the Superset board.**
+- **Layout:**
+  - Both Exercises of the current Superset sit side by side, each with all its sets.
+  - A strip of the Day's 4 Supersets runs across the top to jump between them.
+  - The 2:00 timer bar sits above the columns, and one weight/reps stepper with a big ✓ logs the highlighted set.
+- **Shared parts, kept:**
+  - Swap A/B before a Superset starts.
+  - The Day overview for doing another Superset next.
+  - Alternatives and How-to sheets.
+  - Up / Could up / Hold with Next after each Superset.
+- **To add in the real app:** the Exercise's Setup, from [Write the equipment setup for each Exercise](15-equipment-setup.md), shown before its first set.
+
+Prototype source: branch `prototype/workout-mode`, `prototypes/workout-mode-prototype.template.html`. Live mock-up: https://claude.ai/artifact/XXp2JkabwzxgFy56P1WcvE
