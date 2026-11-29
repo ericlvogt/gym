@@ -57,6 +57,7 @@ Eric runs every Session from a personal Android app installed only on his phone.
 - **Destination redrawn:** from a Claude artifact to a native Android app, because of the phone check below.
 - [Check the unknowns on Eric's phone](07-phone-check.md): saving works on the phone. With the screen locked, neither the Claude app nor Chrome keeps cueing, a page can't make YouTube Music dip, and the lock screen can't show the time to go. Sound pick: kalimba, ringing at least twice.
 - [How can Claude build and install a personal Android app on Eric's phone?](09-android-app-feasibility.md): a native app can do every timer need: a foreground service, a lock-screen countdown (a Live Update on Android 17), cues that duck YouTube Music, and vibration. Build from the command line and install with adb. No native access to the artifact's data. Proposed stack: Kotlin + Compose.
+- [Get Eric's phone ready for a sideloaded app](11-phone-details.md): Pixel 8 Pro on Android 17, paired with this PC over wireless adb.
 
 ## Not yet specified
 
