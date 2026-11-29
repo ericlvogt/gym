@@ -21,6 +21,7 @@ Eric runs every Session from a personal Android app installed only on his phone.
 - **Tracker:** local markdown. This file is the map, and each `NN-*.md` beside it is a child ticket. Ticket frontmatter holds `labels`, `status` (open/closed), `assignee` (the claim) and `blocked_by` (ticket ids). The frontier is every open, unassigned ticket whose `blocked_by` tickets are all closed.
 - **Standing preferences:**
   - Phone first.
+  - **App colour: periwinkle blue `#8F99FB`** (Eric, 2026-11-29). It is used for fills, buttons and highlights, with dark text on top (`#12163a`). Coloured text and the chart line use deeper periwinkles so they stay readable: `#4652c9` and `#5b66e6` on light, `#aab2ff` and `#7f8af5` on dark.
   - Exactly 3 full-body days a week, with at most 4 Supersets per Day; fewer is fine.
   - Muscle size first, with strength and general fitness also valued. The routine exists for confidence and mental health: following it is what pulls Eric out of ruts, so consistency beats optimisation.
   - Routine changes are proposals Eric approves.
