@@ -14,7 +14,9 @@ AFK. Write `routine.json` at the repo root in the shape [What shape do routine.j
 
 It holds:
 - the main Workout from [routine v2](../routine-v2.md): Days, Supersets, Exercises, set counts and rep ranges;
-- the face pull and Russian twist as archived Exercises;
+- every Exercise from the old log that isn't in v2, kept with no Day: the face pull, Russian twist, dumbbell shoulder press and overhead triceps extension;
+- the starting Alternatives: dumbbell shoulder press for the machine shoulder press, face pull for the cable reverse fly, and Russian twist for the woodchop (the overhead extension isn't offered);
+- machine settings from [tips.md](../tips.md), by Location;
 - the Tarik Workout's Days, as far as the old log shows them.
 
 Eric reviews it.

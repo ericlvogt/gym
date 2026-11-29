@@ -29,3 +29,5 @@
 **Routine update**: A new routine offered to the app from outside it, by a Claude session. The app shows what's changing, and it only replaces the current routine when Eric accepts it.
 
 **Export**: A file of everything in the app (routine, Sessions, Sets, Calls), written after each Session so a copy can reach the repo or a Claude chat.
+
+**Alternative**: Another Exercise listed on an Exercise, which Eric can do instead of it for one Session, for any reason (busy equipment, Location, how he feels). It keeps its own history and Calls, and the main Exercise stays the default.

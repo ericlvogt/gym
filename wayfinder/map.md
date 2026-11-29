@@ -36,6 +36,7 @@ Eric runs every Session from a personal Android app installed only on his phone.
 - **Ordering, agreed:**
   - Supersets can be done in any order when equipment is busy, but are never split up.
   - A/B Swap applies to one Session only.
+  - Alternatives: any Exercise can list Alternatives that Eric picks instead for one Session; each keeps its own history. Stand-ins came into scope with [What shape do routine.json, history.json and the export share?](12-data-shape.md).
 - **Logging, agreed:** each set is pre-filled with today's target; tap ✓ or adjust it.
 - **Progression, agreed:**
   - The app suggests Up or Could up, and Eric confirms it.
@@ -61,6 +62,7 @@ Eric runs every Session from a personal Android app installed only on his phone.
 - [Get Eric's phone ready for a sideloaded app](11-phone-details.md): Pixel 8 Pro on Android 17, paired with this PC over wireless adb.
 - [What does the Android app own, and where do the logs live?](10-app-scope.md): the app holds everything on the phone, and the repo keeps `routine.json` and `history.json` as defaults plus copied Exports ([ADR 0002](../docs/adr/0002-the-app-holds-gym-data.md)). Routine updates are accepted in the app. Kotlin + Compose. Tarik is a separate Workout with no weekly schedule.
 - [Write the form tips for each routine v2 Exercise](08-form-tips.md): [tips.md](../tips.md) has Eric's notes, 2–3 sourced cues and settings by Location for all 23 Exercises.
+- [What shape do routine.json, history.json and the export share?](12-data-shape.md): [docs/data-shape.md](../docs/data-shape.md). Permanent Exercise ids that history follows, one Exercise per movement, a weight and reps per Set, Alternatives instead of archiving, and undated imported Sessions numbered in order.
 
 ## Not yet specified
 
@@ -73,4 +75,3 @@ Eric runs every Session from a personal Android app installed only on his phone.
 - **Publishing the app for anyone else**, including the Play Store. It's for Eric's phone only.
 - *(A native app was out of scope until the 2026-11-29 redraw.)*
 - **Splits other than 3-day full body.**
-- **Stand-in exercises when equipment is busy:** Eric reorders whole Supersets instead.
