@@ -24,11 +24,11 @@ For a private Claude artifact opened in the Claude Android app (and, failing tha
 
 Answer each with what works, what doesn't, and a workaround.
 
-Findings: branch `research/artifact-on-phone`.
+Findings: [research/artifact-on-phone.md](../research/artifact-on-phone.md).
 
 ## Resolution
 
-The artifact works as a phone tracker, with two limits: there is no vibration, and timer cues are only reliable while the screen stays on and the page stays in front. Full findings are on branch `research/artifact-on-phone`, in `gym/research/artifact-on-phone.md`.
+The artifact works as a phone tracker, with two limits: there is no vibration, and timer cues are only reliable while the screen stays on and the page stays in front. Full findings are in [research/artifact-on-phone.md](../research/artifact-on-phone.md).
 
 **1. Saving data: yes, high confidence.**
 - The page declares the `db` and `user` capabilities. This is a server-side store, so the phone and the desktop see the same data.

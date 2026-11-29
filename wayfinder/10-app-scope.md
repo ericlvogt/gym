@@ -11,7 +11,7 @@ blocked_by: [09]
 ## Question
 
 With a native app now the destination, what does the app do, and where do the routine and logs live? Candidates:
-- **The app does everything.** Routine, logs and history are stored on the phone, with an occasional backup export to `gym/`.
+- **The app does everything.** Routine, logs and history are stored on the phone, with an occasional backup export to this repo.
 - **The app is only the timer.** Logging stays in the Claude artifact, and Eric switches between the two.
 - **The app wraps the artifact.** A native timer service, with the artifact shown inside the app.
 

@@ -50,4 +50,4 @@ Approved 2026-11-29 (ticket [Approve routine v2](wayfinder/03-approve-routine-v2
   - Hip thrust (70 × 12s)
   - Pushdown (12.5 × 12s)
 
-The evidence behind these choices is on branch `research/routine-evidence`, in `gym/research/routine-evidence.md`.
+The evidence behind these choices is in [research/routine-evidence.md](research/routine-evidence.md).

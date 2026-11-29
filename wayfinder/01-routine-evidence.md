@@ -28,11 +28,11 @@ Against Eric's current 3-day full-body routine (`C:\Users\ericl\Downloads\gym-ro
 
 **Output:** proposals for routine v2, not decisions.
 
-Findings: branch `research/routine-evidence`.
+Findings: [research/routine-evidence.md](../research/routine-evidence.md).
 
 ## Resolution
 
-Findings are on branch `research/routine-evidence`, in `gym/research/routine-evidence.md` (commit 57e7a27). The 2–3 form cues per Exercise are there too, folding in Eric's own notes. The weakest evidence is for the face-pull and oblique replacements, which rest on muscle-activation and mechanics studies rather than growth studies, and for supersets, which rest on 2 long-term studies.
+Findings are in [research/routine-evidence.md](../research/routine-evidence.md) (commit 57e7a27). The 2–3 form cues per Exercise are there too, folding in Eric's own notes. The weakest evidence is for the face-pull and oblique replacements, which rest on muscle-activation and mechanics studies rather than growth studies, and for supersets, which rest on 2 long-term studies.
 
 1. **Weekly volume.**
    - Counted as Pelland 2026 does: direct sets 1, indirect 0.5. 4 sets a week is the minimum for growth and 5–10 the efficient range.

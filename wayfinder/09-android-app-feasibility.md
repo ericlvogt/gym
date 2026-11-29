@@ -31,7 +31,7 @@ Eric wants a native Android app, for his phone only, that runs workout mode. Use
 
 **Output:** facts and trade-offs for [What does the Android app own, and where do the logs live?](10-app-scope.md), not decisions.
 
-Findings: branch `research/android-app`, in `gym/research/android-app.md` (commit 53f3467). Written for the Pixel 8 Pro on Android 17 (API 37). Nothing was tested on the phone.
+Findings: [research/android-app.md](../research/android-app.md) (commit 53f3467). Written for the Pixel 8 Pro on Android 17 (API 37). Nothing was tested on the phone.
 
 ## Resolution
 

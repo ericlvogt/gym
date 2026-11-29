@@ -14,7 +14,8 @@ Eric runs every Session from a personal Android app installed only on his phone.
 
 ## Notes
 
-- **Domain:** the gym context. Vocabulary is in [gym/GLOSSARY.md](../GLOSSARY.md) and decisions in [gym/docs/adr/](../docs/adr/).
+- **Repo:** this is the `gym` repo, split out of `home` on 2026-11-29 with its history. Research findings that lived on `research/*` branches in `home` are copied into [research/](../research/). The app code goes here too.
+- **Domain:** the gym context. Vocabulary is in [GLOSSARY.md](../GLOSSARY.md) and decisions in [docs/adr/](../docs/adr/).
 - **Execution is in scope:** this map carries the build through to a working app on Eric's phone, not only a spec (Eric chose this). Keep the build until the routine and behaviour tickets have closed.
 - **Skills:** call `mattpocock-skills:grilling` and `mattpocock-skills:domain-modeling` for grilling tickets. Rough UI prototypes can still be throwaway artifacts; load `artifact-design` first.
 - **Tracker:** local markdown. This file is the map, and each `NN-*.md` beside it is a child ticket. Ticket frontmatter holds `labels`, `status` (open/closed), `assignee` (the claim) and `blocked_by` (ticket ids). The frontier is every open, unassigned ticket whose `blocked_by` tickets are all closed.
@@ -61,7 +62,7 @@ Eric runs every Session from a personal Android app installed only on his phone.
 
 ## Not yet specified
 
-- **Data shape and backup export:** how Workouts, Sessions, Sets and Calls are stored, and how and how often a backup reaches `gym/`. Depends on where the logs live.
+- **Data shape and backup export:** how Workouts, Sessions, Sets and Calls are stored, and how and how often a backup reaches this repo. Depends on where the logs live.
 - **History import:** turning the old text log into Sessions. Routine v2 replaced face pulls and Russian twists, and moved Day 2 exercises between Supersets. History should follow the Exercise, not the Superset slot, and the replaced Exercises are kept as archived history.
 - **The Tarik Workout:** what its Days hold, and whether it gets workout mode or only logging.
 - **The build:** building the app and installing it on Eric's phone once the prototypes are agreed, then a first real Session at the gym as the acceptance test.

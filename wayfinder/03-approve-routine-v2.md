@@ -14,7 +14,7 @@ Which of the routine research's proposals does Eric accept? The answer fixes rou
 
 ## Resolution
 
-Eric approved routine v2, written up in [gym/routine-v2.md](../routine-v2.md). It keeps 3 Days of 4 Supersets, all at 3 sets. Of the research's proposals:
+Eric approved routine v2, written up in [routine-v2.md](../routine-v2.md). It keeps 3 Days of 4 Supersets, all at 3 sets. Of the research's proposals:
 - **Accepted:**
   - Face pull → cable reverse fly. There's no pec deck, so it's done on cables.
   - Russian twist → cable woodchop.
