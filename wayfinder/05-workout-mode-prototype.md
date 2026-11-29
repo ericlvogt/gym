@@ -37,7 +37,7 @@ Use routine v2 data. Build it for whatever the app scope ticket decides workout 
   - The 2:00 timer bar sits above the columns, and one weight/reps stepper with a big ✓ logs the highlighted set.
 - **Shared parts, kept:**
   - Swap A/B before a Superset starts.
-  - The Day overview for doing another Superset next.
+  - Choosing another Superset to do next, from the strip at the top (Eric's comment: a separate Overview button is redundant on the board).
   - Alternatives and How-to sheets.
   - Up / Could up with Next after each Superset. Hold was dropped after Eric's comment: no Call means repeat.
 - **Load and Setup first (Eric's comment on the mock-up):** before an Exercise's first set, its column shows the weight to load, its settings and its [Setup](15-equipment-setup.md) steps, with a **Set up ✓** button. Only then does it switch to the sets and the reps stepper.
