@@ -66,6 +66,7 @@ Eric runs every Session from a personal Android app installed only on his phone.
 - [When should the app suggest Up or Could up?](04-progression-rule.md): it doesn't, for now. After each Exercise the app always offers Up / Could up with a Next button.
 - [Convert the old log to history.json](14-history-json.md): [history.json](../history.json) holds 71 undated Sessions, rebuilt by `scripts/import_old_log.py`. Eric reviewed every interpretation.
 - [How should workout mode look and behave?](05-workout-mode-prototype.md): B, the Superset board: A and B side by side with all their sets, a strip of the Day's Supersets on top, the timer bar above, and one stepper with ✓. Setup shows before an Exercise's first set.
+- [Write the equipment setup for each Exercise](15-equipment-setup.md): every Exercise in [tips.md](../tips.md) has numbered Setup steps, and the four Alternatives have full entries.
 
 ## Not yet specified
 
