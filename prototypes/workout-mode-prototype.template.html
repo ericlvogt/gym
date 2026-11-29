@@ -120,7 +120,7 @@ const EX = DATA.exercises;
 const MAIN = DATA.workouts.find((w) => w.id === "main");
 /* Example "last time" numbers, loosely from the old log. Real ones come from history. */
 const LAST = { "barbell-squat": [45, 6], "lat-pulldown": [130, 10], "flat-bench-press": [60, 8], "preacher-curl": [30, 12], "leg-extension": [130, 12],
-  "calf-raise-leg-press": [140, 15], "cable-crunch": [60, 12], "one-arm-reverse-grip-pushdown": [12.5, 12], "romanian-deadlift": [95, 8],
+  "calf-raise-leg-press": [140, 15], "cable-crunch": [60, 12], "one-arm-reverse-grip-pushdown": [12.5, 12], "romanian-deadlift": [50, 8],
   "machine-shoulder-press": [55, 10], "dumbbell-shoulder-press": [20, 10], "banded-wide-grip-pull-up": [0, 6], "cable-reverse-fly": [15, 12], "face-pull": [42.5, 12],
   "hip-thrust": [70, 12], "cable-lateral-raise": [10, 12], "dumbbell-lateral-raise": [10, 12], "seated-leg-curl": [80, 15], "hanging-knee-raise": [0, 12],
   "leg-press": [180, 10], "dumbbell-incline-press": [45, 8], "seated-machine-row": [100, 10], "bulgarian-split-squat": [15, 10], "bayesian-cable-curl": [22.5, 12],
@@ -158,8 +158,8 @@ function defaults() {
 function started(i) { return logOf(i, "a").length + logOf(i, "b").length > 0; }
 function isReady(i, p) { return !!S.ready[i + p] || logOf(i, p).length > 0; }
 function loadFor(i, p) { const id = exId(i, p); return (LAST[id] || [0])[0]; }
-function stepFor(id) { const l = EX[id].load; return l === "dumbbells-per-hand" ? 5 : l === "bodyweight" || l === "band" ? 0 : 2.5; }
-function unit(id) { const l = EX[id].load; return l === "dumbbells-per-hand" ? "lb each hand" : l === "bodyweight" ? "bodyweight" : l === "band" ? "band" : "lb"; }
+function stepFor(id) { const l = EX[id].load; return l === "dumbbells-per-hand" || l === "plates-per-side" ? 5 : l === "bodyweight" || l === "band" ? 0 : 2.5; }
+function unit(id) { const l = EX[id].load; return l === "dumbbells-per-hand" ? "lb each hand" : l === "plates-per-side" ? "lb per side" : l === "bodyweight" ? "bodyweight" : l === "band" ? "band" : "lb"; }
 
 /* ---------- actions ---------- */
 function logSet() {
