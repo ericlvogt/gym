@@ -56,6 +56,7 @@ Eric runs every Session from a personal Android app installed only on his phone.
 - [Approve routine v2](03-approve-routine-v2.md): [routine v2](../routine-v2.md) is 3 Days × 4 Supersets, all at 3 sets. Face pull → cable reverse fly, Russian twist → woodchop, dumbbells on split squats. Day 2 regrouped by station. Pushdown and hanging knee raise stay.
 - **Destination redrawn:** from a Claude artifact to a native Android app, because of the phone check below.
 - [Check the unknowns on Eric's phone](07-phone-check.md): saving works on the phone. With the screen locked, neither the Claude app nor Chrome keeps cueing, a page can't make YouTube Music dip, and the lock screen can't show the time to go. Sound pick: kalimba, ringing at least twice.
+- [How can Claude build and install a personal Android app on Eric's phone?](09-android-app-feasibility.md): a native app can do every timer need: a foreground service, a lock-screen countdown (a Live Update on Android 17), cues that duck YouTube Music, and vibration. Build from the command line and install with adb. No native access to the artifact's data. Proposed stack: Kotlin + Compose.
 
 ## Not yet specified
 
