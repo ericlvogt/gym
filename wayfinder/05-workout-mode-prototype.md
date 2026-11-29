@@ -20,3 +20,10 @@ Build a rough, phone-sized prototype of workout mode for Eric to react to. It sh
 - Setting a Call at the end of an Exercise
 
 Use routine v2 data. Build it for whatever the app scope ticket decides workout mode runs in; a rough throwaway artifact is fine for reacting to layout. Link the prototype from this ticket.
+
+## Progress
+
+- **2026-11-29:** published the prototype as a throwaway artifact: [Workout Mode Mock-up](https://claude.ai/artifact/XXp2JkabwzxgFy56P1WcvE). The source is `prototypes/workout-mode-prototype.template.html`, which isn't committed to main. It moves to a throwaway branch once a layout wins.
+  - It has three layouts, switched from the bottom bar: A "Focus card" (one big set at a time), B "Superset board" (A and B as two columns), and C "Day checklist" (the whole Day as a list).
+  - All three share the same flow: pick a Day, the next set pre-filled from last time, a 2:00 timer with cues at 1:30 and 0:00 (×10 speed for trying it out), Swap A/B before a Superset starts, the Day overview to do another Superset next, Alternatives, tips, and Up / Could up / Hold with Next after each Superset.
+- **Waiting on Eric's reaction.**
