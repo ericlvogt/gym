@@ -228,9 +228,9 @@ function altButton(p) {
   if (!alts.length || logOf(i, p).length) return "";
   return `<button class="ghost small" data-sheet="alt-${p}">Alternative</button>`;
 }
-function headerHTML(extra = "") {
+function headerHTML(extra = "", overview = true) {
   return `<div class="row"><div class="grow"><h1>${esc(S.day.name)}</h1><p class="muted small">Superset ${ssIdx() + 1} of ${S.day.supersets.length} · ${S.order.filter(ssDone).length} done</p></div>
-    <button class="ghost small" data-sheet="overview">Overview</button>${extra}</div>`;
+    ${overview ? `<button class="ghost small" data-sheet="overview">Overview</button>` : ""}${extra}</div>`;
 }
 
 /* ---------- start + done screens ---------- */
@@ -280,7 +280,7 @@ function renderB() {
         return `<div class="b-set ${x ? "d" : cur ? "c" : ""}"><span>${k + 1}</span><span>${x ? (stepFor(id) ? x.w + "×" : "") + x.r + " ✓" : cur ? (stepFor(id) ? S.pending.w + "×" : "") + S.pending.r : "—"}</span></div>`; }).join("")}
       <div class="row">${altButton(p)}<button class="ghost small" data-sheet="tips-${p}">How to</button></div></div>`; };
   const [f, s] = parts(i);
-  return headerHTML() + strip + `<div class="panel">${timerHTML()}</div>
+  return headerHTML("", false) + strip + `<div class="panel">${timerHTML()}</div>
     <div class="b-cols">${col(f)}${col(s)}</div>
     <div class="row" style="justify-content:center"><button class="ghost small" data-act="swap" ${logOf(i, "a").length || logOf(i, "b").length ? "disabled" : ""}>⇄ Swap A/B</button></div>
     ${S.phase === "calls" ? `<div class="panel"><h2>Next time?</h2>${callsHTML(i)}</div>` : !isReady(i, st.p) ? `<div class="panel"><p class="muted small" style="text-align:center">Load the weight and set up ${esc(EX[exId(i, st.p)].name)}, then tap Set up ✓ to start logging reps.</p></div>` : `<div class="panel">${stepperHTML(exId(i, st.p))}<button class="primary big-check" data-act="log">✓ Log ${st.p.toUpperCase()} set ${st.k + 1}</button></div>`}`;
