@@ -90,7 +90,7 @@
     {
       "id": "romanian-deadlift",
       "name": "Romanian deadlift",
-      "load": "lbs",
+      "load": "plates-per-side",
       "perSide": false,
       "alternatives": [],
       "settings": {}
