@@ -1,0 +1,255 @@
+<title>Gym Progress Mock-up</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<!-- PROTOTYPE, throwaway. Three layouts of the screens outside a Session (#a, #b, #c), sharing the Week and Routine tabs. Progress uses Eric's real history.json; the week is an example. -->
+<style>
+/* Layout: phone column; tabs on top (Progress / Week / Routine); A = exercise list, B = charts by Day, C = Session feed */
+:root {
+  --bg: #f3f4fb; --panel: #ffffff; --sunk: #e8eaf6; --fg: #161a2e; --muted: #5d6380; --line: #d6d9ee; --grid: #e6e8f4;
+  --accent: #8F99FB; --accent-fg: #12163a; --accent-soft: #e4e7fe; --accent-ink: #4652c9; --series: #5b66e6; --done: #1f7a45;
+  --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #10121c; --panel: #181b29; --sunk: #232739; --fg: #e6e8f5; --muted: #9aa0bd; --line: #30344a; --grid: #262a3c;
+  --accent: #8F99FB; --accent-fg: #12163a; --accent-soft: #262b4d; --accent-ink: #aab2ff; --series: #7f8af5; --done: #5fcf8a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #10121c; --panel: #181b29; --sunk: #232739; --fg: #e6e8f5; --muted: #9aa0bd; --line: #30344a; --grid: #262a3c;
+  --accent: #8F99FB; --accent-fg: #12163a; --accent-soft: #262b4d; --accent-ink: #aab2ff; --series: #7f8af5; --done: #5fcf8a; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.45;
+  padding-left: max(14px, env(safe-area-inset-left, 0px)); padding-right: max(14px, env(safe-area-inset-right, 0px)); }
+#app { max-width: 520px; margin: 0 auto; padding-block: 12px 96px; display: grid; gap: 12px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; margin: 0; letter-spacing: .01em; text-wrap: balance; }
+h1 { font-size: 1.7rem; text-transform: uppercase; } h2 { font-size: 1.2rem; text-transform: uppercase; } h3 { font-size: 1rem; }
+p { margin: 0; }
+button, select, input { font: inherit; color: var(--fg); }
+button { font-weight: 600; background: var(--sunk); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; min-height: 40px; cursor: pointer; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 2px; }
+button[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); border-color: var(--accent-ink); }
+button.ghost { background: transparent; }
+input, select { background: var(--sunk); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; min-height: 36px; }
+.muted { color: var(--muted); } .small { font-size: .84rem; } .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; } .grow { flex: 1; min-width: 0; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: grid; gap: 10px; min-width: 0; }
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.seg { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; } .seg button { flex: none; min-height: 34px; padding: 4px 12px; font-size: .85rem; }
+.chip { font-size: .74rem; font-weight: 600; padding: 2px 8px; border-radius: 99px; background: var(--sunk); color: var(--muted); white-space: nowrap; }
+.chip.up { background: var(--accent-soft); color: var(--accent-ink); }
+.example { font-size: .78rem; color: var(--muted); }
+/* A: list */
+.ex-row { display: grid; grid-template-columns: 1fr 84px; gap: 4px 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); text-align: left; background: none; border-radius: 0; border-width: 0 0 1px; min-height: 0; font-weight: 400; width: 100%; }
+.ex-row:last-child { border-bottom: 0; }
+.ex-row b { font-weight: 600; } .ex-row .spark { grid-row: 1 / span 2; grid-column: 2; }
+/* B: grid of small charts */
+.mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mini { text-align: left; display: grid; gap: 2px; padding: 10px; font-weight: 400; background: var(--panel); min-width: 0; }
+.mini b { font-weight: 600; font-size: .9rem; line-height: 1.2; }
+@media (max-width: 380px) { .mini-grid { grid-template-columns: 1fr; } }
+/* C: feed */
+.sess { display: grid; gap: 6px; } .sess header { display: flex; gap: 8px; align-items: baseline; }
+.item { display: grid; grid-template-columns: 1fr auto; gap: 8px; text-align: left; font-weight: 400; padding: 6px 8px; min-height: 0; background: var(--sunk); border: 0; }
+/* chart */
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart .tip { position: absolute; top: 0; pointer-events: none; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; font-size: .8rem; box-shadow: 0 4px 12px rgb(0 0 0 / .15); white-space: nowrap; }
+.chart .tip strong { font-family: var(--mono); font-size: .95rem; display: block; }
+.axis { fill: var(--muted); font-family: var(--mono); font-size: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: .85rem; } th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line); } th { color: var(--muted); font-weight: 600; }
+.tablewrap { overflow-x: auto; max-height: 260px; overflow-y: auto; }
+/* week */
+.week { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.wday { border: 1px solid var(--line); border-radius: 12px; padding: 10px; display: grid; gap: 4px; text-align: center; }
+.wday.done { border-color: var(--done); } .wday .ck { font-size: 1.4rem; color: var(--done); }
+.streak { display: flex; gap: 6px; flex-wrap: wrap; } .streak span { display: inline-flex; gap: 2px; padding: 4px; border-radius: 6px; background: var(--sunk); }
+.streak i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); } .streak i.f { background: var(--done); }
+/* routine */
+.rt-ss { border-top: 1px solid var(--line); padding-top: 8px; display: grid; gap: 6px; }
+.rt-ex { display: grid; gap: 6px; padding: 8px; border-radius: 10px; background: var(--sunk); }
+.rt-ex .fields { display: grid; grid-template-columns: auto 56px auto 56px auto 56px; gap: 6px; align-items: center; font-size: .82rem; }
+.rt-ex input[type=number] { width: 56px; }
+/* sheet + switcher */
+.sheet-back { position: fixed; inset: 0; background: rgb(0 0 0 / .4); z-index: 20; display: grid; align-items: end; }
+.sheet { background: var(--panel); border-radius: 18px 18px 0 0; max-height: 88vh; overflow-y: auto; padding: 16px max(16px, env(safe-area-inset-left, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 10px; max-width: 560px; width: 100%; margin: 0 auto; }
+.switcher { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 30; display: flex; align-items: center; gap: 4px; background: #111; color: #fff; border-radius: 99px; padding: 4px; box-shadow: 0 4px 18px rgb(0 0 0 / .35); }
+.switcher button { background: transparent; color: #fff; border: 0; min-height: 40px; padding: 6px 12px; }
+.switcher .lab { font-size: .85rem; font-weight: 600; padding: 0 6px; white-space: nowrap; }
+</style>
+
+<div id="app"></div>
+<div id="sheet"></div>
+<nav class="switcher" aria-label="Prototype layouts"><button id="prev" aria-label="Previous layout">‹</button><span class="lab" id="vlab"></span><button id="next" aria-label="Next layout">›</button></nav>
+
+<script>
+(() => {
+"use strict";
+const D = __DATA__;
+const EX = D.exercises, MAIN = D.workouts.find((w) => w.id === "main"), TARIK = D.workouts.find((w) => w.id === "tarik");
+const VARIANTS = { a: "Exercise list", b: "Charts by Day", c: "Session feed" };
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const NOTES = {};
+const U = { "lbs": "lb", "plates-per-side": "lb per side", "dumbbells-per-hand": "lb each hand", "bodyweight": "bodyweight", "band": "band" };
+const DAYNAME = { "day-1": "Day 1", "day-2": "Day 2", "day-3": "Day 3", lower: "Lower", upper: "Upper" };
+let tab = "progress", variant = (location.hash || "#a").slice(1), dayPick = "day-1", feedPick = "all", sheet = null, showTable = false;
+if (!VARIANTS[variant]) variant = "a";
+
+/* ---------- metrics ---------- */
+const usesReps = (id) => EX[id].series.every((p) => p.w === 0);
+const val = (id, p) => (usesReps(id) ? p.r : p.w);
+function setText(id, p) { return usesReps(id) ? p.r + " reps" : p.w + " × " + p.r; }
+function stuck(id) { const s = EX[id].series; if (s.length < 2) return 0; const L = s[s.length - 1]; let n = 0;
+  for (let k = s.length - 1; k >= 0 && s[k].w === L.w && s[k].r === L.r; k--) n++; return n; }
+function chipHTML(id) { const s = EX[id].series, last = s[s.length - 1]; if (!last) return `<span class="chip">No history</span>`;
+  if (last.call) return `<span class="chip up">▲ ${last.call === "up" ? "Up" : "Could up"} next</span>`;
+  const n = stuck(id); return n >= 4 ? `<span class="chip">＝ Same ${n} Sessions</span>` : ""; }
+
+/* ---------- charts ---------- */
+const CH = {}; let chartN = 0;
+function niceRange(lo, hi) { if (lo === hi) { lo -= 5; hi += 5; } const pad = (hi - lo) * .12; lo = Math.max(0, lo - pad); hi = hi + pad; return [lo, hi]; }
+function chartSVG(id, { w = 320, h = 160, mini = false } = {}) {
+  const s = EX[id].series; if (!s.length) return `<p class="muted small">No history yet.</p>`;
+  const ys = s.map((p) => val(id, p)), [lo, hi] = niceRange(Math.min(...ys), Math.max(...ys));
+  const L = mini ? 4 : 34, R = mini ? 6 : 10, T = 8, B = mini ? 6 : 22, iw = w - L - R, ih = h - T - B;
+  const X = (k) => L + (s.length === 1 ? iw / 2 : (k * iw) / (s.length - 1)), Y = (v) => T + ih - ((v - lo) / (hi - lo)) * ih;
+  const pts = s.map((p, k) => `${X(k).toFixed(1)},${Y(val(id, p)).toFixed(1)}`).join(" ");
+  const ticks = mini ? [] : [lo, (lo + hi) / 2, hi].map((v) => Math.round(v));
+  const last = s.length - 1, key = "c" + chartN++;
+  CH[key] = { id, X, Y, n: s.length, L, iw, w, h, T, ih };
+  return `<div class="chart" data-chart="${key}"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(EX[id].name)}: ${usesReps(id) ? "reps" : "top-set weight"} over ${s.length} Sessions, latest ${esc(setText(id, s[last]))}">
+    ${ticks.map((v) => `<line x1="${L}" x2="${w - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)" stroke-width="1"/><text class="axis" x="${L - 6}" y="${Y(v) + 3}" text-anchor="end">${v}</text>`).join("")}
+    ${mini ? "" : `<text class="axis" x="${L}" y="${h - 4}">oldest</text><text class="axis" x="${w - R}" y="${h - 4}" text-anchor="end">latest</text>`}
+    <polyline points="${pts}" fill="none" stroke="var(--series)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${X(last)}" cy="${Y(val(id, s[last]))}" r="${mini ? 3.5 : 4.5}" fill="var(--series)" stroke="var(--panel)" stroke-width="2"/>
+    ${mini ? "" : `<line class="xh" x1="0" x2="0" y1="${T}" y2="${T + ih}" stroke="var(--muted)" stroke-width="1" visibility="hidden"/><circle class="xd" r="4.5" fill="var(--series)" stroke="var(--panel)" stroke-width="2" visibility="hidden"/>`}
+    </svg>${mini ? "" : `<div class="tip" hidden></div>`}</div>`;
+}
+function sparkSVG(id) { const s = EX[id].series; if (s.length < 2) return `<span class="muted small spark">—</span>`;
+  const ys = s.map((p) => val(id, p)), [lo, hi] = niceRange(Math.min(...ys), Math.max(...ys)), w = 84, h = 28;
+  const X = (k) => 2 + (k * (w - 6)) / (s.length - 1), Y = (v) => 3 + (h - 6) - ((v - lo) / (hi - lo)) * (h - 6);
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><polyline points="${s.map((p, k) => X(k) + "," + Y(val(id, p))).join(" ")}" fill="none" stroke="var(--series)" stroke-width="2" stroke-linejoin="round"/><circle cx="${X(s.length - 1)}" cy="${Y(val(id, s[s.length - 1]))}" r="3" fill="var(--series)"/></svg>`; }
+function hookCharts() {
+  document.querySelectorAll(".chart[data-chart]").forEach((el) => {
+    const c = CH[el.dataset.chart]; const svg = el.querySelector("svg"), tip = el.querySelector(".tip"); if (!tip) return;
+    const s = EX[c.id].series, xh = svg.querySelector(".xh"), xd = svg.querySelector(".xd");
+    const show = (k) => { const p = s[k], x = c.X(k), y = c.Y(val(c.id, p));
+      xh.setAttribute("x1", x); xh.setAttribute("x2", x); xh.setAttribute("visibility", "visible");
+      xd.setAttribute("cx", x); xd.setAttribute("cy", y); xd.setAttribute("visibility", "visible");
+      tip.replaceChildren(); const st = document.createElement("strong"); st.textContent = setText(c.id, p) + (usesReps(c.id) ? "" : " " + U[EX[c.id].load]);
+      const sub = document.createElement("span"); sub.className = "muted"; sub.textContent = "Session " + (k + 1) + " of " + s.length + " · " + p.sets.length + " sets" + (p.call ? " · " + (p.call === "up" ? "Up" : "Could up") : "");
+      tip.append(st, sub); if (p.note) { const n = document.createElement("div"); n.className = "muted"; n.textContent = p.note; tip.append(n); }
+      tip.hidden = false; const r = el.getBoundingClientRect(), px = (x / c.w) * r.width; tip.style.left = Math.min(Math.max(0, px - tip.offsetWidth / 2), r.width - tip.offsetWidth) + "px"; tip.style.top = "-6px"; tip.style.transform = "translateY(-100%)"; };
+    const at = (ev) => { const r = svg.getBoundingClientRect(), x = ((ev.clientX - r.left) / r.width) * c.w; const k = c.n === 1 ? 0 : Math.round(((x - c.L) / c.iw) * (c.n - 1)); show(Math.max(0, Math.min(c.n - 1, k))); };
+    svg.addEventListener("pointermove", at); svg.addEventListener("pointerdown", at);
+    svg.addEventListener("pointerleave", () => { tip.hidden = true; xh.setAttribute("visibility", "hidden"); xd.setAttribute("visibility", "hidden"); });
+    svg.tabIndex = 0; let kf = c.n - 1; svg.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") kf = Math.max(0, kf - 1); else if (e.key === "ArrowRight") kf = Math.min(c.n - 1, kf + 1); else return; e.preventDefault(); show(kf); });
+    svg.addEventListener("focus", () => show(kf)); svg.addEventListener("blur", () => { tip.hidden = true; });
+  });
+}
+
+/* ---------- groups ---------- */
+function dayExercises(w, dayId) { const d = w.days.find((x) => x.id === dayId); const ids = []; d.supersets.forEach((s) => { for (const p of ["a", "b"]) if (!ids.includes(s[p].exercise)) ids.push(s[p].exercise); }); return ids; }
+function groups() {
+  const used = new Set(), out = [];
+  for (const w of [MAIN, TARIK]) for (const d of w.days) { const ids = dayExercises(w, d.id); ids.forEach((i) => used.add(i)); out.push({ key: d.id, name: (w === TARIK ? "Tarik · " : "") + d.name, ids }); }
+  out.push({ key: "other", name: "Not in a Day", ids: Object.keys(EX).filter((i) => !used.has(i)) });
+  return out;
+}
+
+/* ---------- views ---------- */
+function headerHTML() {
+  return `<header class="row"><h1 class="grow">${tab === "progress" ? "Progress" : tab === "week" ? "This week" : "Routine"}</h1></header>
+    <div class="tabs">${[["progress", "Progress"], ["week", "Week"], ["routine", "Routine"]].map(([k, l]) => `<button data-tab="${k}" aria-pressed="${tab === k}">${l}</button>`).join("")}</div>`;
+}
+function progressA() {
+  return groups().map((g) => `<section class="panel"><h2>${esc(g.name)}</h2><div>${g.ids.map((id) => { const s = EX[id].series, last = s[s.length - 1];
+    return `<button class="ex-row" data-ex="${id}"><span class="row" style="gap:6px"><b>${esc(EX[id].name)}</b>${chipHTML(id)}</span>${sparkSVG(id)}<span class="small muted mono">${last ? esc(setText(id, last)) + (usesReps(id) ? "" : " " + U[EX[id].load]) + " · " + s.length + " Sessions" : "No history"}</span></button>`; }).join("")}</div></section>`).join("") +
+    `<p class="example">History is your imported log, ordered oldest to latest without dates.</p>`;
+}
+function progressB() {
+  const gs = groups(), g = gs.find((x) => x.key === dayPick) || gs[0];
+  return `<div class="seg">${gs.map((x) => `<button data-daypick="${x.key}" aria-pressed="${x.key === g.key}">${esc(x.name)}</button>`).join("")}</div>
+    <div class="mini-grid">${g.ids.map((id) => { const s = EX[id].series, last = s[s.length - 1];
+      return `<button class="mini panel" data-ex="${id}"><b>${esc(EX[id].name)}</b><span class="mono small">${last ? esc(setText(id, last)) : "No history"}</span>${chartSVG(id, { w: 160, h: 64, mini: true })}${chipHTML(id)}</button>`; }).join("")}</div>
+    <p class="example">Each chart is the top set's ${"weight"} per Session (reps for bodyweight work), oldest to latest. Tap one for details.</p>`;
+}
+function progressC() {
+  const f = D.feed.filter((s) => feedPick === "all" || s.day === feedPick).slice().reverse();
+  const keys = [["all", "All"], ["day-1", "Day 1"], ["day-2", "Day 2"], ["day-3", "Day 3"], ["lower", "Tarik Lower"], ["upper", "Tarik Upper"]];
+  return `<div class="seg">${keys.map(([k, l]) => `<button data-feed="${k}" aria-pressed="${feedPick === k}">${l}</button>`).join("")}</div>` +
+    f.slice(0, 30).map((s) => `<section class="panel sess"><header><h2 class="grow">${s.workout === "tarik" ? "Tarik " : ""}${DAYNAME[s.day]}</h2><span class="small muted">Session ${s.seq} · imported, no date</span></header>
+      ${s.items.map((it) => `<button class="item" data-ex="${it.ex}"><span>${esc(EX[it.ex].name)}${it.note ? `<br><span class="small muted">${esc(it.note)}</span>` : ""}</span><span class="mono small">${usesReps(it.ex) ? it.r + " reps" : it.w + " × " + it.r} · ${it.n} sets${it.call ? ` <span class="chip up">▲ ${it.call === "up" ? "Up" : "Could up"}</span>` : ""}</span></button>`).join("")}</section>`).join("") +
+    (f.length > 30 ? `<p class="example">Showing the latest 30 of ${f.length} Sessions.</p>` : "");
+}
+function weekView() {
+  const days = [["Day 1", "Mon", true], ["Day 2", "Wed", true], ["Day 3", "Fri", false]];
+  const past = [3, 3, 2, 3, 3, 3, 3];
+  return `<p class="example">Example week: imported history has no dates, so this fills in once you log with the app.</p>
+    <div class="week">${days.map(([d, wd, done]) => `<div class="wday ${done ? "done" : ""}"><span class="small muted">${wd}</span><b>${d}</b><span class="ck">${done ? "✓" : "○"}</span></div>`).join("")}</div>
+    <section class="panel"><h2>2 of 3 this week</h2><p class="muted">Day 3 is next. Three weeks in a row with all 3 Sessions.</p>
+      <div class="streak" aria-label="Last 8 weeks">${[...past, 2].map((n, k) => `<span title="${n} of 3">${[0, 1, 2].map((j) => `<i class="${j < n ? "f" : ""}"></i>`).join("")}</span>`).join("")}</div>
+      <p class="small muted">One dot per Session, one group per week, this week last.</p></section>
+    <section class="panel"><h2>Tarik</h2><p class="muted">No weekly target. 3 Sessions so far: Lower ×2, Upper ×1.</p></section>`;
+}
+let rtWorkout = "main", rtChanged = false;
+function routineView() {
+  const w = rtWorkout === "main" ? MAIN : TARIK;
+  const exEdit = (side, si, p) => { const id = side.exercise, e = EX[id];
+    return `<div class="rt-ex"><div class="row"><b class="grow">${p.toUpperCase()} · ${esc(e.name)}</b><button class="ghost small" data-ex="${id}">Progress</button></div>
+      <div class="fields"><label for="s-${si}${p}">Sets</label><input id="s-${si}${p}" type="number" min="1" max="6" value="${side.sets}" data-edit="${si}|${p}|sets">
+        <label for="l-${si}${p}">Reps</label><input id="l-${si}${p}" type="number" min="1" value="${side.reps[0]}" data-edit="${si}|${p}|lo">
+        <label for="h-${si}${p}">to</label><input id="h-${si}${p}" type="number" min="1" value="${side.reps[1]}" data-edit="${si}|${p}|hi"></div>
+      <div class="small"><b>Settings</b> ${Object.keys(e.settings).length ? Object.entries(e.settings).map(([k, v]) => `${k === "gym" ? "Gym" : "Office"}: ${esc(v)}`).join(" · ") : "<span class=muted>none</span>"}</div>
+      <div class="small"><b>Alternatives</b> ${e.alternatives.length ? e.alternatives.map((a) => esc(EX[a].name)).join(", ") : "<span class=muted>none</span>"}</div></div>`; };
+  return `<div class="seg"><button data-rtw="main" aria-pressed="${rtWorkout === "main"}">Full body</button><button data-rtw="tarik" aria-pressed="${rtWorkout === "tarik"}">Tarik</button></div>
+    ${rtChanged ? `<p class="small" style="color:var(--accent-ink)">Changed on the phone. It's in the next export.</p>` : ""}
+    ${w.days.map((d) => `<section class="panel"><h2>${esc(d.name)}</h2>${d.supersets.map((s, k) => `<div class="rt-ss"><span class="small muted">Superset ${k + 1}</span>${exEdit(s.a, d.id + "-" + k, "a")}${exEdit(s.b, d.id + "-" + k, "b")}</div>`).join("")}</section>`).join("")}
+    <p class="example">Bigger changes, like a v3, come from a Claude session as a routine update you accept.</p>`;
+}
+function detailHTML(id) {
+  const e = EX[id], s = e.series, last = s[s.length - 1], best = s.length ? s.reduce((b, p) => (val(id, p) > val(id, b) || (val(id, p) === val(id, b) && p.r > b.r) ? p : b), s[0]) : null;
+  const notes = [...(NOTES[id] || []), ...e.notes];
+  return `<div class="row"><h2 class="grow">${esc(e.name)}</h2>${chipHTML(id)}</div>
+    ${last ? `<div class="row" style="gap:16px"><div><span class="small muted">Latest</span><div class="mono" style="font-size:1.4rem;font-weight:700">${esc(setText(id, last))}</div></div><div><span class="small muted">Best</span><div class="mono" style="font-size:1.4rem;font-weight:700">${esc(setText(id, best))}</div></div><div class="small muted" style="align-self:end">${U[e.load]} · ${s.length} Sessions</div></div>` : ""}
+    <p class="small muted">${usesReps(id) ? "Reps" : "Top-set weight"} per Session, oldest to latest. Drag across the chart for each Session.</p>
+    ${chartSVG(id)}
+    <button class="ghost small" style="justify-self:start" data-act="table">${showTable ? "Hide table" : "Show as table"}</button>
+    ${showTable && s.length ? `<div class="tablewrap"><table><thead><tr><th>#</th><th>Sets</th><th>Call</th><th>Note</th></tr></thead><tbody>${s.slice().reverse().map((p, k) => `<tr><td class="mono">${s.length - k}</td><td class="mono">${p.sets.map((x) => (usesReps(id) ? x[1] : x[0] + "×" + x[1])).join(", ")}</td><td>${p.call ? (p.call === "up" ? "Up" : "Could up") : ""}</td><td>${esc(p.note)}</td></tr>`).join("")}</tbody></table></div>` : ""}
+    <h3>Your notes</h3>${notes.length ? `<ul style="margin:0;padding-left:1.1em">${notes.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="muted small">No notes yet.</p>`}
+    <div class="row"><input id="noteadd" class="grow" placeholder="Add a note to this Exercise"><button data-addnote="${id}">Add</button></div>
+    <button data-close>Close</button>`;
+}
+
+/* ---------- render ---------- */
+function render() {
+  Object.keys(CH).forEach((k) => delete CH[k]); chartN = 0;
+  const body = tab === "week" ? weekView() : tab === "routine" ? routineView() : { a: progressA, b: progressB, c: progressC }[variant]();
+  document.getElementById("app").innerHTML = headerHTML() + body;
+  document.getElementById("sheet").innerHTML = sheet ? `<div class="sheet-back" data-close><div class="sheet" role="dialog" aria-modal="true">${detailHTML(sheet)}</div></div>` : "";
+  document.getElementById("vlab").textContent = variant.toUpperCase() + " · " + VARIANTS[variant];
+  hookCharts();
+}
+const keys = Object.keys(VARIANTS);
+function setVariant(v) { variant = v; tab = "progress"; try { history.replaceState(null, "", "#" + v); } catch {} render(); }
+document.getElementById("prev").onclick = () => setVariant(keys[(keys.indexOf(variant) + 2) % 3]);
+document.getElementById("next").onclick = () => setVariant(keys[(keys.indexOf(variant) + 1) % 3]);
+window.addEventListener("hashchange", () => { const v = location.hash.slice(1); if (VARIANTS[v] && v !== variant) setVariant(v); });
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-tab],[data-ex],[data-daypick],[data-feed],[data-rtw],[data-act],[data-addnote],[data-close]"); if (!t) return;
+  if (t.hasAttribute("data-close")) { if (e.target === t || t.tagName === "BUTTON") { sheet = null; showTable = false; render(); } return; }
+  if (t.dataset.tab) { tab = t.dataset.tab; render(); return; }
+  if (t.dataset.ex) { sheet = t.dataset.ex; render(); return; }
+  if (t.dataset.daypick) { dayPick = t.dataset.daypick; render(); return; }
+  if (t.dataset.feed) { feedPick = t.dataset.feed; render(); return; }
+  if (t.dataset.rtw) { rtWorkout = t.dataset.rtw; render(); return; }
+  if (t.dataset.addnote) { const v = (document.getElementById("noteadd") || {}).value || ""; if (v.trim()) (NOTES[t.dataset.addnote] = NOTES[t.dataset.addnote] || []).unshift(v.trim()); render(); return; }
+  if (t.dataset.act === "table") { showTable = !showTable; render(); }
+});
+document.addEventListener("change", (e) => { const ed = e.target.dataset && e.target.dataset.edit; if (!ed) return;
+  const [key, p, f] = ed.split("|"), [dayId, k] = [key.slice(0, key.lastIndexOf("-")), +key.slice(key.lastIndexOf("-") + 1)];
+  const w = rtWorkout === "main" ? MAIN : TARIK, side = w.days.find((d) => d.id === dayId).supersets[k][p], v = Math.max(1, +e.target.value || 1);
+  if (f === "sets") side.sets = v; else if (f === "lo") side.reps[0] = v; else side.reps[1] = v; rtChanged = true; render(); });
+document.addEventListener("keydown", (e) => { if (e.target.closest("input,textarea,select,svg")) return; if (e.key === "ArrowRight") document.getElementById("next").click(); if (e.key === "ArrowLeft") document.getElementById("prev").click(); });
+render();
+})();
+</script>
