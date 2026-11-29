@@ -4,34 +4,37 @@
     {
       "id": "8d620091-942f-5c1d-89cf-bdcb716db8e6",
       "workout": "main",
-      "day": "day-1",
+      "day": "day-2",
       "location": "gym",
       "date": null,
       "startedAt": null,
       "imported": true,
       "seq": 1,
       "supersetOrder": [
-        4
+        2
       ],
       "swapped": [],
       "entries": [
         {
-          "exercise": "overhead-cable-triceps-extension",
-          "superset": 4,
-          "part": "b",
+          "exercise": "banded-wide-grip-pull-up",
+          "superset": 2,
+          "part": "a",
           "insteadOf": null,
           "sets": [
             {
-              "weight": 62.5,
-              "reps": 12
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
             },
             {
-              "weight": 62.5,
-              "reps": 12
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
             },
             {
-              "weight": 62.5,
-              "reps": 12
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
             }
           ],
           "call": null,
@@ -43,34 +46,37 @@
     {
       "id": "79e7512e-35db-579b-9677-2ec2ddb2511a",
       "workout": "main",
-      "day": "day-1",
+      "day": "day-2",
       "location": "gym",
       "date": null,
       "startedAt": null,
       "imported": true,
       "seq": 2,
       "supersetOrder": [
-        4
+        2
       ],
       "swapped": [],
       "entries": [
         {
-          "exercise": "overhead-cable-triceps-extension",
-          "superset": 4,
-          "part": "b",
+          "exercise": "banded-wide-grip-pull-up",
+          "superset": 2,
+          "part": "a",
           "insteadOf": null,
           "sets": [
             {
-              "weight": 62.5,
-              "reps": 12
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
             },
             {
-              "weight": 62.5,
-              "reps": 12
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
             },
             {
-              "weight": 62.5,
-              "reps": 12
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
             }
           ],
           "call": null,
@@ -82,34 +88,37 @@
     {
       "id": "88894114-1c8b-56fa-b471-c1965865b131",
       "workout": "main",
-      "day": "day-1",
+      "day": "day-2",
       "location": "gym",
       "date": null,
       "startedAt": null,
       "imported": true,
       "seq": 3,
       "supersetOrder": [
-        4
+        2
       ],
       "swapped": [],
       "entries": [
         {
-          "exercise": "overhead-cable-triceps-extension",
-          "superset": 4,
-          "part": "b",
+          "exercise": "banded-wide-grip-pull-up",
+          "superset": 2,
+          "part": "a",
           "insteadOf": null,
           "sets": [
             {
-              "weight": 62.5,
-              "reps": 12
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
             },
             {
-              "weight": 62.5,
-              "reps": 12
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
             },
             {
-              "weight": 62.5,
-              "reps": 12
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
             }
           ],
           "call": null,
@@ -121,34 +130,37 @@
     {
       "id": "58f4dff6-7ddd-5b7b-9941-ecab620768e0",
       "workout": "main",
-      "day": "day-1",
+      "day": "day-2",
       "location": "gym",
       "date": null,
       "startedAt": null,
       "imported": true,
       "seq": 4,
       "supersetOrder": [
-        4
+        2
       ],
       "swapped": [],
       "entries": [
         {
-          "exercise": "overhead-cable-triceps-extension",
-          "superset": 4,
-          "part": "b",
+          "exercise": "banded-wide-grip-pull-up",
+          "superset": 2,
+          "part": "a",
           "insteadOf": null,
           "sets": [
             {
-              "weight": 62.5,
-              "reps": 12
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
             },
             {
-              "weight": 62.5,
-              "reps": 12
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
             },
             {
-              "weight": 62.5,
-              "reps": 12
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
             }
           ],
           "call": null,
@@ -160,34 +172,37 @@
     {
       "id": "0752330b-5755-5b26-9c8a-4ef74b50d48d",
       "workout": "main",
-      "day": "day-1",
+      "day": "day-2",
       "location": "gym",
       "date": null,
       "startedAt": null,
       "imported": true,
       "seq": 5,
       "supersetOrder": [
-        4
+        2
       ],
       "swapped": [],
       "entries": [
         {
-          "exercise": "overhead-cable-triceps-extension",
-          "superset": 4,
-          "part": "b",
+          "exercise": "banded-wide-grip-pull-up",
+          "superset": 2,
+          "part": "a",
           "insteadOf": null,
           "sets": [
             {
-              "weight": 62.5,
-              "reps": 12
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
             },
             {
-              "weight": 62.5,
-              "reps": 12
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
             },
             {
-              "weight": 62.5,
-              "reps": 12
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
             }
           ],
           "call": null,
@@ -199,34 +214,37 @@
     {
       "id": "6f919a06-62c4-5620-9829-0a36cd99e1f2",
       "workout": "main",
-      "day": "day-1",
+      "day": "day-2",
       "location": "gym",
       "date": null,
       "startedAt": null,
       "imported": true,
       "seq": 6,
       "supersetOrder": [
-        4
+        2
       ],
       "swapped": [],
       "entries": [
         {
-          "exercise": "overhead-cable-triceps-extension",
-          "superset": 4,
-          "part": "b",
+          "exercise": "banded-wide-grip-pull-up",
+          "superset": 2,
+          "part": "a",
           "insteadOf": null,
           "sets": [
             {
-              "weight": 62.5,
-              "reps": 12
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
             },
             {
-              "weight": 62.5,
-              "reps": 12
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
             },
             {
-              "weight": 62.5,
-              "reps": 12
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
             }
           ],
           "call": null,
@@ -245,11 +263,985 @@
       "imported": true,
       "seq": 7,
       "supersetOrder": [
+        2
+      ],
+      "swapped": [],
+      "entries": [
+        {
+          "exercise": "banded-wide-grip-pull-up",
+          "superset": 2,
+          "part": "a",
+          "insteadOf": null,
+          "sets": [
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            },
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            },
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            }
+          ],
+          "call": null,
+          "note": ""
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "9bb01d18-d862-50e2-b6b8-e0f6e1c53b6d",
+      "workout": "main",
+      "day": "day-2",
+      "location": "gym",
+      "date": null,
+      "startedAt": null,
+      "imported": true,
+      "seq": 8,
+      "supersetOrder": [
+        2
+      ],
+      "swapped": [],
+      "entries": [
+        {
+          "exercise": "banded-wide-grip-pull-up",
+          "superset": 2,
+          "part": "a",
+          "insteadOf": null,
+          "sets": [
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            },
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            },
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            }
+          ],
+          "call": null,
+          "note": ""
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "23483bce-dad5-58e9-aca3-5bc07f37bdaa",
+      "workout": "main",
+      "day": "day-2",
+      "location": "gym",
+      "date": null,
+      "startedAt": null,
+      "imported": true,
+      "seq": 9,
+      "supersetOrder": [
+        2
+      ],
+      "swapped": [],
+      "entries": [
+        {
+          "exercise": "banded-wide-grip-pull-up",
+          "superset": 2,
+          "part": "a",
+          "insteadOf": null,
+          "sets": [
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            },
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            },
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            }
+          ],
+          "call": null,
+          "note": ""
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "d28b4f8a-bc0a-57fc-8323-09ea94a29834",
+      "workout": "main",
+      "day": "day-2",
+      "location": "gym",
+      "date": null,
+      "startedAt": null,
+      "imported": true,
+      "seq": 10,
+      "supersetOrder": [
+        2
+      ],
+      "swapped": [],
+      "entries": [
+        {
+          "exercise": "banded-wide-grip-pull-up",
+          "superset": 2,
+          "part": "a",
+          "insteadOf": null,
+          "sets": [
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            },
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            },
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            }
+          ],
+          "call": null,
+          "note": ""
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "e035f9e1-0fa0-5858-9493-76ba0df0fbf9",
+      "workout": "main",
+      "day": "day-2",
+      "location": "gym",
+      "date": null,
+      "startedAt": null,
+      "imported": true,
+      "seq": 11,
+      "supersetOrder": [
+        2
+      ],
+      "swapped": [],
+      "entries": [
+        {
+          "exercise": "banded-wide-grip-pull-up",
+          "superset": 2,
+          "part": "a",
+          "insteadOf": null,
+          "sets": [
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            },
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            },
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            }
+          ],
+          "call": null,
+          "note": ""
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "48f7425f-7977-5c43-9e3b-e107df05991f",
+      "workout": "main",
+      "day": "day-2",
+      "location": "gym",
+      "date": null,
+      "startedAt": null,
+      "imported": true,
+      "seq": 12,
+      "supersetOrder": [
+        2
+      ],
+      "swapped": [],
+      "entries": [
+        {
+          "exercise": "banded-wide-grip-pull-up",
+          "superset": 2,
+          "part": "a",
+          "insteadOf": null,
+          "sets": [
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            },
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            },
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            }
+          ],
+          "call": null,
+          "note": ""
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "f886886d-edb5-572d-8b31-f1ef19fb9b12",
+      "workout": "main",
+      "day": "day-2",
+      "location": "gym",
+      "date": null,
+      "startedAt": null,
+      "imported": true,
+      "seq": 13,
+      "supersetOrder": [
+        2
+      ],
+      "swapped": [],
+      "entries": [
+        {
+          "exercise": "banded-wide-grip-pull-up",
+          "superset": 2,
+          "part": "a",
+          "insteadOf": null,
+          "sets": [
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            },
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            },
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            }
+          ],
+          "call": null,
+          "note": ""
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "5b572900-0bc1-5292-812c-cc5252705d30",
+      "workout": "main",
+      "day": "day-2",
+      "location": "gym",
+      "date": null,
+      "startedAt": null,
+      "imported": true,
+      "seq": 14,
+      "supersetOrder": [
+        2
+      ],
+      "swapped": [],
+      "entries": [
+        {
+          "exercise": "banded-wide-grip-pull-up",
+          "superset": 2,
+          "part": "a",
+          "insteadOf": null,
+          "sets": [
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            },
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            },
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            }
+          ],
+          "call": null,
+          "note": ""
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "4218c5f3-e13a-5bcf-872b-a18e3a5ebb05",
+      "workout": "main",
+      "day": "day-2",
+      "location": "gym",
+      "date": null,
+      "startedAt": null,
+      "imported": true,
+      "seq": 15,
+      "supersetOrder": [
+        2
+      ],
+      "swapped": [],
+      "entries": [
+        {
+          "exercise": "banded-wide-grip-pull-up",
+          "superset": 2,
+          "part": "a",
+          "insteadOf": null,
+          "sets": [
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            },
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            },
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            }
+          ],
+          "call": null,
+          "note": ""
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "3886b98a-bc40-5ba6-9709-3b6baeadcbbd",
+      "workout": "main",
+      "day": "day-2",
+      "location": "gym",
+      "date": null,
+      "startedAt": null,
+      "imported": true,
+      "seq": 16,
+      "supersetOrder": [
+        2
+      ],
+      "swapped": [],
+      "entries": [
+        {
+          "exercise": "banded-wide-grip-pull-up",
+          "superset": 2,
+          "part": "a",
+          "insteadOf": null,
+          "sets": [
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            },
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            },
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            }
+          ],
+          "call": null,
+          "note": ""
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "e39491a3-c127-53ff-b972-b349d0fdd36a",
+      "workout": "main",
+      "day": "day-2",
+      "location": "gym",
+      "date": null,
+      "startedAt": null,
+      "imported": true,
+      "seq": 17,
+      "supersetOrder": [
+        2
+      ],
+      "swapped": [],
+      "entries": [
+        {
+          "exercise": "banded-wide-grip-pull-up",
+          "superset": 2,
+          "part": "a",
+          "insteadOf": null,
+          "sets": [
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            },
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            },
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            }
+          ],
+          "call": null,
+          "note": ""
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "3f5dae9f-562e-52cc-b04f-732aaea16633",
+      "workout": "main",
+      "day": "day-2",
+      "location": "gym",
+      "date": null,
+      "startedAt": null,
+      "imported": true,
+      "seq": 18,
+      "supersetOrder": [
+        2
+      ],
+      "swapped": [],
+      "entries": [
+        {
+          "exercise": "banded-wide-grip-pull-up",
+          "superset": 2,
+          "part": "a",
+          "insteadOf": null,
+          "sets": [
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            },
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            },
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            }
+          ],
+          "call": null,
+          "note": ""
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "fa07579b-2a7c-55a7-960f-8fbc4096debc",
+      "workout": "main",
+      "day": "day-1",
+      "location": "gym",
+      "date": null,
+      "startedAt": null,
+      "imported": true,
+      "seq": 19,
+      "supersetOrder": [
+        4
+      ],
+      "swapped": [],
+      "entries": [
+        {
+          "exercise": "overhead-cable-triceps-extension",
+          "superset": 4,
+          "part": "b",
+          "insteadOf": null,
+          "sets": [
+            {
+              "weight": 62.5,
+              "reps": 12
+            },
+            {
+              "weight": 62.5,
+              "reps": 12
+            },
+            {
+              "weight": 62.5,
+              "reps": 12
+            }
+          ],
+          "call": null,
+          "note": ""
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "bb7ce907-c9e7-5de4-9caa-a9cfc08e4623",
+      "workout": "main",
+      "day": "day-2",
+      "location": "gym",
+      "date": null,
+      "startedAt": null,
+      "imported": true,
+      "seq": 20,
+      "supersetOrder": [
+        2
+      ],
+      "swapped": [],
+      "entries": [
+        {
+          "exercise": "banded-wide-grip-pull-up",
+          "superset": 2,
+          "part": "a",
+          "insteadOf": null,
+          "sets": [
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            },
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            },
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            }
+          ],
+          "call": null,
+          "note": ""
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "3f866a55-2c5e-5d83-9eb7-22a55fa625c0",
+      "workout": "main",
+      "day": "day-1",
+      "location": "gym",
+      "date": null,
+      "startedAt": null,
+      "imported": true,
+      "seq": 21,
+      "supersetOrder": [
+        4
+      ],
+      "swapped": [],
+      "entries": [
+        {
+          "exercise": "overhead-cable-triceps-extension",
+          "superset": 4,
+          "part": "b",
+          "insteadOf": null,
+          "sets": [
+            {
+              "weight": 62.5,
+              "reps": 12
+            },
+            {
+              "weight": 62.5,
+              "reps": 12
+            },
+            {
+              "weight": 62.5,
+              "reps": 12
+            }
+          ],
+          "call": null,
+          "note": ""
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "5e27a32f-a0e2-58b4-8a36-f79ed0c3cbe4",
+      "workout": "main",
+      "day": "day-2",
+      "location": "gym",
+      "date": null,
+      "startedAt": null,
+      "imported": true,
+      "seq": 22,
+      "supersetOrder": [
+        2
+      ],
+      "swapped": [],
+      "entries": [
+        {
+          "exercise": "banded-wide-grip-pull-up",
+          "superset": 2,
+          "part": "a",
+          "insteadOf": null,
+          "sets": [
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            },
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            },
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            }
+          ],
+          "call": null,
+          "note": ""
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "62589223-60f7-5484-aa23-dbeb96c59a96",
+      "workout": "main",
+      "day": "day-1",
+      "location": "gym",
+      "date": null,
+      "startedAt": null,
+      "imported": true,
+      "seq": 23,
+      "supersetOrder": [
+        4
+      ],
+      "swapped": [],
+      "entries": [
+        {
+          "exercise": "overhead-cable-triceps-extension",
+          "superset": 4,
+          "part": "b",
+          "insteadOf": null,
+          "sets": [
+            {
+              "weight": 62.5,
+              "reps": 12
+            },
+            {
+              "weight": 62.5,
+              "reps": 12
+            },
+            {
+              "weight": 62.5,
+              "reps": 12
+            }
+          ],
+          "call": null,
+          "note": ""
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "6f923308-ed4e-5b3f-96c6-c2c8ef06ee58",
+      "workout": "main",
+      "day": "day-2",
+      "location": "gym",
+      "date": null,
+      "startedAt": null,
+      "imported": true,
+      "seq": 24,
+      "supersetOrder": [
+        2
+      ],
+      "swapped": [],
+      "entries": [
+        {
+          "exercise": "banded-wide-grip-pull-up",
+          "superset": 2,
+          "part": "a",
+          "insteadOf": null,
+          "sets": [
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            },
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            },
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            }
+          ],
+          "call": null,
+          "note": ""
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "c443502c-67b9-5def-9697-81b045ab2b39",
+      "workout": "main",
+      "day": "day-1",
+      "location": "gym",
+      "date": null,
+      "startedAt": null,
+      "imported": true,
+      "seq": 25,
+      "supersetOrder": [
+        4
+      ],
+      "swapped": [],
+      "entries": [
+        {
+          "exercise": "overhead-cable-triceps-extension",
+          "superset": 4,
+          "part": "b",
+          "insteadOf": null,
+          "sets": [
+            {
+              "weight": 62.5,
+              "reps": 12
+            },
+            {
+              "weight": 62.5,
+              "reps": 12
+            },
+            {
+              "weight": 62.5,
+              "reps": 12
+            }
+          ],
+          "call": null,
+          "note": ""
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "b1cfa6b6-fcaa-55c2-890e-39a20a46a06b",
+      "workout": "main",
+      "day": "day-2",
+      "location": "gym",
+      "date": null,
+      "startedAt": null,
+      "imported": true,
+      "seq": 26,
+      "supersetOrder": [
+        2
+      ],
+      "swapped": [],
+      "entries": [
+        {
+          "exercise": "banded-wide-grip-pull-up",
+          "superset": 2,
+          "part": "a",
+          "insteadOf": null,
+          "sets": [
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            },
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            },
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            }
+          ],
+          "call": null,
+          "note": ""
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "a43e7be9-49f1-593d-a146-a7febd53e665",
+      "workout": "main",
+      "day": "day-1",
+      "location": "gym",
+      "date": null,
+      "startedAt": null,
+      "imported": true,
+      "seq": 27,
+      "supersetOrder": [
+        4
+      ],
+      "swapped": [],
+      "entries": [
+        {
+          "exercise": "overhead-cable-triceps-extension",
+          "superset": 4,
+          "part": "b",
+          "insteadOf": null,
+          "sets": [
+            {
+              "weight": 62.5,
+              "reps": 12
+            },
+            {
+              "weight": 62.5,
+              "reps": 12
+            },
+            {
+              "weight": 62.5,
+              "reps": 12
+            }
+          ],
+          "call": null,
+          "note": ""
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "ddf5eb19-f510-59c5-a5bb-80d89ed768c2",
+      "workout": "main",
+      "day": "day-2",
+      "location": "gym",
+      "date": null,
+      "startedAt": null,
+      "imported": true,
+      "seq": 28,
+      "supersetOrder": [
+        2
+      ],
+      "swapped": [],
+      "entries": [
+        {
+          "exercise": "banded-wide-grip-pull-up",
+          "superset": 2,
+          "part": "a",
+          "insteadOf": null,
+          "sets": [
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            },
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            },
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            }
+          ],
+          "call": null,
+          "note": ""
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "0ec1dd0f-5b95-571b-a97b-adf0ebe82eee",
+      "workout": "main",
+      "day": "day-1",
+      "location": "gym",
+      "date": null,
+      "startedAt": null,
+      "imported": true,
+      "seq": 29,
+      "supersetOrder": [
+        4
+      ],
+      "swapped": [],
+      "entries": [
+        {
+          "exercise": "overhead-cable-triceps-extension",
+          "superset": 4,
+          "part": "b",
+          "insteadOf": null,
+          "sets": [
+            {
+              "weight": 62.5,
+              "reps": 12
+            },
+            {
+              "weight": 62.5,
+              "reps": 12
+            },
+            {
+              "weight": 62.5,
+              "reps": 12
+            }
+          ],
+          "call": null,
+          "note": ""
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "c08f6d5a-87fc-58ed-bfc3-2ef38d81a3fa",
+      "workout": "main",
+      "day": "day-2",
+      "location": "gym",
+      "date": null,
+      "startedAt": null,
+      "imported": true,
+      "seq": 30,
+      "supersetOrder": [
+        2,
         3,
         4
       ],
       "swapped": [],
       "entries": [
+        {
+          "exercise": "banded-wide-grip-pull-up",
+          "superset": 2,
+          "part": "a",
+          "insteadOf": null,
+          "sets": [
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            },
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            },
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            }
+          ],
+          "call": null,
+          "note": ""
+        },
         {
           "exercise": "cable-lateral-raise",
           "superset": 3,
@@ -298,14 +1290,14 @@
       "note": ""
     },
     {
-      "id": "9bb01d18-d862-50e2-b6b8-e0f6e1c53b6d",
+      "id": "d625a3d4-cf8e-56ac-881f-4c69f105b072",
       "workout": "main",
       "day": "day-1",
       "location": "gym",
       "date": null,
       "startedAt": null,
       "imported": true,
-      "seq": 8,
+      "seq": 31,
       "supersetOrder": [
         1,
         4
@@ -360,20 +1352,46 @@
       "note": ""
     },
     {
-      "id": "23483bce-dad5-58e9-aca3-5bc07f37bdaa",
+      "id": "9e61211c-dc8f-51bd-86e3-5cf204589a3f",
       "workout": "main",
       "day": "day-2",
       "location": "gym",
       "date": null,
       "startedAt": null,
       "imported": true,
-      "seq": 9,
+      "seq": 32,
       "supersetOrder": [
+        2,
         3,
         4
       ],
       "swapped": [],
       "entries": [
+        {
+          "exercise": "banded-wide-grip-pull-up",
+          "superset": 2,
+          "part": "a",
+          "insteadOf": null,
+          "sets": [
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            },
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            },
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            }
+          ],
+          "call": null,
+          "note": ""
+        },
         {
           "exercise": "cable-lateral-raise",
           "superset": 3,
@@ -422,14 +1440,14 @@
       "note": ""
     },
     {
-      "id": "d28b4f8a-bc0a-57fc-8323-09ea94a29834",
+      "id": "e6f8eeb5-0d32-5c83-b915-cf1ca44b7b24",
       "workout": "main",
       "day": "day-1",
       "location": "gym",
       "date": null,
       "startedAt": null,
       "imported": true,
-      "seq": 10,
+      "seq": 33,
       "supersetOrder": [
         1,
         2,
@@ -507,20 +1525,46 @@
       "note": ""
     },
     {
-      "id": "e035f9e1-0fa0-5858-9493-76ba0df0fbf9",
+      "id": "3ed140ca-a22a-5330-b732-d01c6be7364e",
       "workout": "main",
       "day": "day-2",
       "location": "gym",
       "date": null,
       "startedAt": null,
       "imported": true,
-      "seq": 11,
+      "seq": 34,
       "supersetOrder": [
+        2,
         3,
         4
       ],
       "swapped": [],
       "entries": [
+        {
+          "exercise": "banded-wide-grip-pull-up",
+          "superset": 2,
+          "part": "a",
+          "insteadOf": null,
+          "sets": [
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            },
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            },
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            }
+          ],
+          "call": null,
+          "note": ""
+        },
         {
           "exercise": "cable-lateral-raise",
           "superset": 3,
@@ -591,14 +1635,14 @@
       "note": ""
     },
     {
-      "id": "48f7425f-7977-5c43-9e3b-e107df05991f",
+      "id": "2e5b9941-346b-5f07-af7b-ec907211b3cc",
       "workout": "main",
       "day": "day-1",
       "location": "gym",
       "date": null,
       "startedAt": null,
       "imported": true,
-      "seq": 12,
+      "seq": 35,
       "supersetOrder": [
         1,
         2,
@@ -698,273 +1742,14 @@
       "note": ""
     },
     {
-      "id": "f886886d-edb5-572d-8b31-f1ef19fb9b12",
+      "id": "9a3ef56b-8498-5013-ae7f-aea8021b1d70",
       "workout": "main",
       "day": "day-2",
       "location": "gym",
       "date": null,
       "startedAt": null,
       "imported": true,
-      "seq": 13,
-      "supersetOrder": [
-        2,
-        3,
-        4
-      ],
-      "swapped": [],
-      "entries": [
-        {
-          "exercise": "dumbbell-shoulder-press",
-          "superset": 2,
-          "part": "b",
-          "insteadOf": null,
-          "sets": [
-            {
-              "weight": 15,
-              "reps": 12
-            },
-            {
-              "weight": 15,
-              "reps": 12
-            },
-            {
-              "weight": 15,
-              "reps": 12
-            }
-          ],
-          "call": null,
-          "note": ""
-        },
-        {
-          "exercise": "cable-lateral-raise",
-          "superset": 3,
-          "part": "b",
-          "insteadOf": null,
-          "sets": [
-            {
-              "weight": 10,
-              "reps": 12
-            },
-            {
-              "weight": 10,
-              "reps": 12
-            },
-            {
-              "weight": 10,
-              "reps": 12
-            }
-          ],
-          "call": null,
-          "note": ""
-        },
-        {
-          "exercise": "seated-leg-curl",
-          "superset": 4,
-          "part": "a",
-          "insteadOf": null,
-          "sets": [
-            {
-              "weight": 80,
-              "reps": 14
-            },
-            {
-              "weight": 80,
-              "reps": 14
-            },
-            {
-              "weight": 80,
-              "reps": 14
-            }
-          ],
-          "call": null,
-          "note": ""
-        },
-        {
-          "exercise": "hanging-knee-raise",
-          "superset": 4,
-          "part": "b",
-          "insteadOf": null,
-          "sets": [
-            {
-              "weight": 0,
-              "reps": 12
-            },
-            {
-              "weight": 0,
-              "reps": 12
-            },
-            {
-              "weight": 0,
-              "reps": 12
-            }
-          ],
-          "call": null,
-          "note": ""
-        }
-      ],
-      "note": ""
-    },
-    {
-      "id": "5b572900-0bc1-5292-812c-cc5252705d30",
-      "workout": "main",
-      "day": "day-1",
-      "location": "gym",
-      "date": null,
-      "startedAt": null,
-      "imported": true,
-      "seq": 14,
-      "supersetOrder": [
-        1,
-        2,
-        3,
-        4
-      ],
-      "swapped": [],
-      "entries": [
-        {
-          "exercise": "barbell-squat",
-          "superset": 1,
-          "part": "a",
-          "insteadOf": null,
-          "sets": [
-            {
-              "weight": 35,
-              "reps": 8
-            },
-            {
-              "weight": 35,
-              "reps": 8
-            },
-            {
-              "weight": 35,
-              "reps": 8
-            }
-          ],
-          "call": null,
-          "note": ""
-        },
-        {
-          "exercise": "lat-pulldown",
-          "superset": 1,
-          "part": "b",
-          "insteadOf": null,
-          "sets": [
-            {
-              "weight": 130,
-              "reps": 10
-            },
-            {
-              "weight": 130,
-              "reps": 10
-            },
-            {
-              "weight": 130,
-              "reps": 10
-            }
-          ],
-          "call": null,
-          "note": ""
-        },
-        {
-          "exercise": "flat-bench-press",
-          "superset": 2,
-          "part": "a",
-          "insteadOf": null,
-          "sets": [
-            {
-              "weight": 50,
-              "reps": 6
-            },
-            {
-              "weight": 50,
-              "reps": 6
-            },
-            {
-              "weight": 50,
-              "reps": 6
-            }
-          ],
-          "call": null,
-          "note": ""
-        },
-        {
-          "exercise": "preacher-curl",
-          "superset": 2,
-          "part": "b",
-          "insteadOf": null,
-          "sets": [
-            {
-              "weight": 20,
-              "reps": 12
-            },
-            {
-              "weight": 20,
-              "reps": 12
-            },
-            {
-              "weight": 20,
-              "reps": 12
-            }
-          ],
-          "call": null,
-          "note": ""
-        },
-        {
-          "exercise": "calf-raise-leg-press",
-          "superset": 3,
-          "part": "b",
-          "insteadOf": null,
-          "sets": [
-            {
-              "weight": 240,
-              "reps": 14
-            },
-            {
-              "weight": 240,
-              "reps": 14
-            },
-            {
-              "weight": 240,
-              "reps": 14
-            }
-          ],
-          "call": null,
-          "note": ""
-        },
-        {
-          "exercise": "one-arm-reverse-grip-pushdown",
-          "superset": 4,
-          "part": "b",
-          "insteadOf": null,
-          "sets": [
-            {
-              "weight": 12.5,
-              "reps": 12
-            },
-            {
-              "weight": 12.5,
-              "reps": 12
-            },
-            {
-              "weight": 12.5,
-              "reps": 12
-            }
-          ],
-          "call": null,
-          "note": ""
-        }
-      ],
-      "note": ""
-    },
-    {
-      "id": "4218c5f3-e13a-5bcf-872b-a18e3a5ebb05",
-      "workout": "main",
-      "day": "day-2",
-      "location": "gym",
-      "date": null,
-      "startedAt": null,
-      "imported": true,
-      "seq": 15,
+      "seq": 36,
       "supersetOrder": [
         2,
         3,
@@ -1089,14 +1874,14 @@
       "note": ""
     },
     {
-      "id": "3886b98a-bc40-5ba6-9709-3b6baeadcbbd",
+      "id": "f847779e-27e2-5f2d-8642-3a71803fcf82",
       "workout": "main",
       "day": "day-1",
       "location": "gym",
       "date": null,
       "startedAt": null,
       "imported": true,
-      "seq": 16,
+      "seq": 37,
       "supersetOrder": [
         1,
         2,
@@ -1241,14 +2026,298 @@
       "note": ""
     },
     {
-      "id": "e39491a3-c127-53ff-b972-b349d0fdd36a",
+      "id": "93e880f7-f30c-537d-90cd-0d52097e0684",
       "workout": "main",
       "day": "day-2",
       "location": "gym",
       "date": null,
       "startedAt": null,
       "imported": true,
-      "seq": 17,
+      "seq": 38,
+      "supersetOrder": [
+        2,
+        3,
+        4
+      ],
+      "swapped": [],
+      "entries": [
+        {
+          "exercise": "banded-wide-grip-pull-up",
+          "superset": 2,
+          "part": "a",
+          "insteadOf": null,
+          "sets": [
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            },
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            },
+            {
+              "weight": 0,
+              "reps": 8,
+              "band": "green, from knees"
+            }
+          ],
+          "call": null,
+          "note": ""
+        },
+        {
+          "exercise": "dumbbell-shoulder-press",
+          "superset": 2,
+          "part": "b",
+          "insteadOf": null,
+          "sets": [
+            {
+              "weight": 15,
+              "reps": 12
+            },
+            {
+              "weight": 15,
+              "reps": 12
+            },
+            {
+              "weight": 15,
+              "reps": 12
+            }
+          ],
+          "call": null,
+          "note": ""
+        },
+        {
+          "exercise": "cable-lateral-raise",
+          "superset": 3,
+          "part": "b",
+          "insteadOf": null,
+          "sets": [
+            {
+              "weight": 10,
+              "reps": 12
+            },
+            {
+              "weight": 10,
+              "reps": 12
+            },
+            {
+              "weight": 10,
+              "reps": 12
+            }
+          ],
+          "call": null,
+          "note": ""
+        },
+        {
+          "exercise": "seated-leg-curl",
+          "superset": 4,
+          "part": "a",
+          "insteadOf": null,
+          "sets": [
+            {
+              "weight": 80,
+              "reps": 14
+            },
+            {
+              "weight": 80,
+              "reps": 14
+            },
+            {
+              "weight": 80,
+              "reps": 14
+            }
+          ],
+          "call": null,
+          "note": ""
+        },
+        {
+          "exercise": "hanging-knee-raise",
+          "superset": 4,
+          "part": "b",
+          "insteadOf": null,
+          "sets": [
+            {
+              "weight": 0,
+              "reps": 12
+            },
+            {
+              "weight": 0,
+              "reps": 12
+            },
+            {
+              "weight": 0,
+              "reps": 12
+            }
+          ],
+          "call": null,
+          "note": ""
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "6fb4b219-e04f-55d5-944b-25782586c884",
+      "workout": "main",
+      "day": "day-1",
+      "location": "gym",
+      "date": null,
+      "startedAt": null,
+      "imported": true,
+      "seq": 39,
+      "supersetOrder": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "swapped": [],
+      "entries": [
+        {
+          "exercise": "barbell-squat",
+          "superset": 1,
+          "part": "a",
+          "insteadOf": null,
+          "sets": [
+            {
+              "weight": 35,
+              "reps": 8
+            },
+            {
+              "weight": 35,
+              "reps": 8
+            },
+            {
+              "weight": 35,
+              "reps": 8
+            }
+          ],
+          "call": null,
+          "note": ""
+        },
+        {
+          "exercise": "lat-pulldown",
+          "superset": 1,
+          "part": "b",
+          "insteadOf": null,
+          "sets": [
+            {
+              "weight": 130,
+              "reps": 10
+            },
+            {
+              "weight": 130,
+              "reps": 10
+            },
+            {
+              "weight": 130,
+              "reps": 10
+            }
+          ],
+          "call": null,
+          "note": ""
+        },
+        {
+          "exercise": "flat-bench-press",
+          "superset": 2,
+          "part": "a",
+          "insteadOf": null,
+          "sets": [
+            {
+              "weight": 50,
+              "reps": 6
+            },
+            {
+              "weight": 50,
+              "reps": 6
+            },
+            {
+              "weight": 50,
+              "reps": 6
+            }
+          ],
+          "call": null,
+          "note": ""
+        },
+        {
+          "exercise": "preacher-curl",
+          "superset": 2,
+          "part": "b",
+          "insteadOf": null,
+          "sets": [
+            {
+              "weight": 20,
+              "reps": 12
+            },
+            {
+              "weight": 20,
+              "reps": 12
+            },
+            {
+              "weight": 20,
+              "reps": 12
+            }
+          ],
+          "call": null,
+          "note": ""
+        },
+        {
+          "exercise": "calf-raise-leg-press",
+          "superset": 3,
+          "part": "b",
+          "insteadOf": null,
+          "sets": [
+            {
+              "weight": 240,
+              "reps": 14
+            },
+            {
+              "weight": 240,
+              "reps": 14
+            },
+            {
+              "weight": 240,
+              "reps": 14
+            }
+          ],
+          "call": null,
+          "note": ""
+        },
+        {
+          "exercise": "one-arm-reverse-grip-pushdown",
+          "superset": 4,
+          "part": "b",
+          "insteadOf": null,
+          "sets": [
+            {
+              "weight": 12.5,
+              "reps": 12
+            },
+            {
+              "weight": 12.5,
+              "reps": 12
+            },
+            {
+              "weight": 12.5,
+              "reps": 12
+            }
+          ],
+          "call": null,
+          "note": ""
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "49ba50f4-7ee9-5ebd-9ccd-086231b91942",
+      "workout": "main",
+      "day": "day-2",
+      "location": "gym",
+      "date": null,
+      "startedAt": null,
+      "imported": true,
+      "seq": 40,
       "supersetOrder": [
         1,
         2,
@@ -1396,14 +2465,14 @@
       "note": ""
     },
     {
-      "id": "3f5dae9f-562e-52cc-b04f-732aaea16633",
+      "id": "c0714f5b-a021-59f9-8a7f-be4d094b0469",
       "workout": "main",
       "day": "day-1",
       "location": "gym",
       "date": null,
       "startedAt": null,
       "imported": true,
-      "seq": 18,
+      "seq": 41,
       "supersetOrder": [
         1,
         2,
@@ -1570,14 +2639,14 @@
       "note": ""
     },
     {
-      "id": "fa07579b-2a7c-55a7-960f-8fbc4096debc",
+      "id": "ba98446c-9de1-5d1d-b47a-6ad024a21468",
       "workout": "main",
       "day": "day-2",
       "location": "gym",
       "date": null,
       "startedAt": null,
       "imported": true,
-      "seq": 19,
+      "seq": 42,
       "supersetOrder": [
         1,
         2,
@@ -1769,14 +2838,14 @@
       "note": ""
     },
     {
-      "id": "bb7ce907-c9e7-5de4-9caa-a9cfc08e4623",
+      "id": "d6226c68-761b-5e85-a1b4-ed1e6871e0da",
       "workout": "main",
       "day": "day-1",
       "location": "gym",
       "date": null,
       "startedAt": null,
       "imported": true,
-      "seq": 20,
+      "seq": 43,
       "supersetOrder": [
         1,
         2,
@@ -1943,14 +3012,14 @@
       "note": ""
     },
     {
-      "id": "3f866a55-2c5e-5d83-9eb7-22a55fa625c0",
+      "id": "59711ced-c2db-53a5-9afb-0f09625d66d8",
       "workout": "main",
       "day": "day-2",
       "location": "gym",
       "date": null,
       "startedAt": null,
       "imported": true,
-      "seq": 21,
+      "seq": 44,
       "supersetOrder": [
         1,
         2,
@@ -2142,14 +3211,14 @@
       "note": ""
     },
     {
-      "id": "5e27a32f-a0e2-58b4-8a36-f79ed0c3cbe4",
+      "id": "ba393cbd-819d-52ba-bee2-c7c971a7c06a",
       "workout": "main",
       "day": "day-1",
       "location": "gym",
       "date": null,
       "startedAt": null,
       "imported": true,
-      "seq": 22,
+      "seq": 45,
       "supersetOrder": [
         1,
         2,
@@ -2320,14 +3389,14 @@
       "note": ""
     },
     {
-      "id": "62589223-60f7-5484-aa23-dbeb96c59a96",
+      "id": "3bdb3a5a-c1e1-5273-a29e-eea4d8c7dd53",
       "workout": "main",
       "day": "day-2",
       "location": "gym",
       "date": null,
       "startedAt": null,
       "imported": true,
-      "seq": 23,
+      "seq": 46,
       "supersetOrder": [
         1,
         2,
@@ -2519,14 +3588,14 @@
       "note": ""
     },
     {
-      "id": "6f923308-ed4e-5b3f-96c6-c2c8ef06ee58",
+      "id": "f83c3a1a-0d91-5d2d-98d5-b58d4170d9ba",
       "workout": "main",
       "day": "day-3",
       "location": "gym",
       "date": null,
       "startedAt": null,
       "imported": true,
-      "seq": 24,
+      "seq": 47,
       "supersetOrder": [
         2,
         3
@@ -2603,14 +3672,14 @@
       "note": ""
     },
     {
-      "id": "c443502c-67b9-5def-9697-81b045ab2b39",
+      "id": "16fe6f44-f5fd-5c15-abde-4ed062c56930",
       "workout": "main",
       "day": "day-1",
       "location": "gym",
       "date": null,
       "startedAt": null,
       "imported": true,
-      "seq": 25,
+      "seq": 48,
       "supersetOrder": [
         1,
         2,
@@ -2777,14 +3846,14 @@
       "note": ""
     },
     {
-      "id": "b1cfa6b6-fcaa-55c2-890e-39a20a46a06b",
+      "id": "5238c8e8-725f-57b3-9ea3-93e5819e9a78",
       "workout": "main",
       "day": "day-2",
       "location": "gym",
       "date": null,
       "startedAt": null,
       "imported": true,
-      "seq": 26,
+      "seq": 49,
       "supersetOrder": [
         1,
         2,
@@ -2972,14 +4041,14 @@
       "note": ""
     },
     {
-      "id": "a43e7be9-49f1-593d-a146-a7febd53e665",
+      "id": "e6bf0539-4ecf-52fe-a5c4-98a0327e53fb",
       "workout": "main",
       "day": "day-3",
       "location": "gym",
       "date": null,
       "startedAt": null,
       "imported": true,
-      "seq": 27,
+      "seq": 50,
       "supersetOrder": [
         2,
         3,
@@ -3097,14 +4166,14 @@
       "note": ""
     },
     {
-      "id": "ddf5eb19-f510-59c5-a5bb-80d89ed768c2",
+      "id": "76073653-8e38-5890-9ec0-67bfc1d9ad4d",
       "workout": "main",
       "day": "day-1",
       "location": "gym",
       "date": null,
       "startedAt": null,
       "imported": true,
-      "seq": 28,
+      "seq": 51,
       "supersetOrder": [
         1,
         2,
@@ -3271,14 +4340,14 @@
       "note": ""
     },
     {
-      "id": "0ec1dd0f-5b95-571b-a97b-adf0ebe82eee",
+      "id": "9c22e657-8eb3-5942-9145-5f6d69fe5cb2",
       "workout": "main",
       "day": "day-2",
       "location": "gym",
       "date": null,
       "startedAt": null,
       "imported": true,
-      "seq": 29,
+      "seq": 52,
       "supersetOrder": [
         1,
         2,
@@ -3470,14 +4539,14 @@
       "note": ""
     },
     {
-      "id": "c08f6d5a-87fc-58ed-bfc3-2ef38d81a3fa",
+      "id": "a2cf99ad-e27a-5f9e-8683-c9d13e5fed2b",
       "workout": "main",
       "day": "day-3",
       "location": "gym",
       "date": null,
       "startedAt": null,
       "imported": true,
-      "seq": 30,
+      "seq": 53,
       "supersetOrder": [
         2,
         3,
@@ -3599,14 +4668,14 @@
       "note": ""
     },
     {
-      "id": "d625a3d4-cf8e-56ac-881f-4c69f105b072",
+      "id": "6da518aa-2a5f-5abb-8c38-72db1af0cf85",
       "workout": "main",
       "day": "day-1",
       "location": "gym",
       "date": null,
       "startedAt": null,
       "imported": true,
-      "seq": 31,
+      "seq": 54,
       "supersetOrder": [
         1,
         2,
@@ -3773,14 +4842,14 @@
       "note": ""
     },
     {
-      "id": "9e61211c-dc8f-51bd-86e3-5cf204589a3f",
+      "id": "767ff3be-ad22-51de-8119-c5ad90d495cf",
       "workout": "main",
       "day": "day-2",
       "location": "gym",
       "date": null,
       "startedAt": null,
       "imported": true,
-      "seq": 32,
+      "seq": 55,
       "supersetOrder": [
         1,
         2,
@@ -3976,14 +5045,14 @@
       "note": ""
     },
     {
-      "id": "e6f8eeb5-0d32-5c83-b915-cf1ca44b7b24",
+      "id": "58433cb5-d548-5a0a-b752-72949b9b9259",
       "workout": "main",
       "day": "day-3",
       "location": "gym",
       "date": null,
       "startedAt": null,
       "imported": true,
-      "seq": 33,
+      "seq": 56,
       "supersetOrder": [
         1,
         2,
@@ -4150,14 +5219,14 @@
       "note": ""
     },
     {
-      "id": "3ed140ca-a22a-5330-b732-d01c6be7364e",
+      "id": "ccb393b6-a07d-5420-bf39-451be088f6cb",
       "workout": "main",
       "day": "day-1",
       "location": "gym",
       "date": null,
       "startedAt": null,
       "imported": true,
-      "seq": 34,
+      "seq": 57,
       "supersetOrder": [
         1,
         2,
@@ -4324,14 +5393,14 @@
       "note": ""
     },
     {
-      "id": "2e5b9941-346b-5f07-af7b-ec907211b3cc",
+      "id": "0c1f82f4-b7a1-5e15-801a-c5fc588cac12",
       "workout": "main",
       "day": "day-2",
       "location": "gym",
       "date": null,
       "startedAt": null,
       "imported": true,
-      "seq": 35,
+      "seq": 58,
       "supersetOrder": [
         1,
         2,
@@ -4523,14 +5592,14 @@
       "note": ""
     },
     {
-      "id": "9a3ef56b-8498-5013-ae7f-aea8021b1d70",
+      "id": "d7d87c06-5c0c-5633-bfde-b9af14a8fe01",
       "workout": "main",
       "day": "day-3",
       "location": "gym",
       "date": null,
       "startedAt": null,
       "imported": true,
-      "seq": 36,
+      "seq": 59,
       "supersetOrder": [
         1,
         2,
@@ -4697,14 +5766,14 @@
       "note": ""
     },
     {
-      "id": "f847779e-27e2-5f2d-8642-3a71803fcf82",
+      "id": "e4def4e8-9ca2-53d8-b5fa-26a4c0493b54",
       "workout": "main",
       "day": "day-1",
       "location": "gym",
       "date": null,
       "startedAt": null,
       "imported": true,
-      "seq": 37,
+      "seq": 60,
       "supersetOrder": [
         1,
         2,
@@ -4893,14 +5962,14 @@
       "note": ""
     },
     {
-      "id": "93e880f7-f30c-537d-90cd-0d52097e0684",
+      "id": "b5a6a9a6-fa2f-5607-86e7-142540c76109",
       "workout": "main",
       "day": "day-2",
       "location": "gym",
       "date": null,
       "startedAt": null,
       "imported": true,
-      "seq": 38,
+      "seq": 61,
       "supersetOrder": [
         1,
         2,
@@ -5092,14 +6161,14 @@
       "note": ""
     },
     {
-      "id": "6fb4b219-e04f-55d5-944b-25782586c884",
+      "id": "1e0b706c-dae6-53c1-a671-4a9dc3b697b4",
       "workout": "main",
       "day": "day-3",
       "location": "gym",
       "date": null,
       "startedAt": null,
       "imported": true,
-      "seq": 39,
+      "seq": 62,
       "supersetOrder": [
         1,
         2,
@@ -5288,14 +6357,14 @@
       "note": ""
     },
     {
-      "id": "49ba50f4-7ee9-5ebd-9ccd-086231b91942",
+      "id": "3e99bb91-bd67-5f6c-9604-3e82c1d69cd1",
       "workout": "main",
       "day": "day-1",
       "location": "gym",
       "date": null,
       "startedAt": null,
       "imported": true,
-      "seq": 40,
+      "seq": 63,
       "supersetOrder": [
         1,
         2,
@@ -5484,14 +6553,14 @@
       "note": ""
     },
     {
-      "id": "c0714f5b-a021-59f9-8a7f-be4d094b0469",
+      "id": "b7862fc0-dc38-5939-98ed-39e912370730",
       "workout": "main",
       "day": "day-2",
       "location": "gym",
       "date": null,
       "startedAt": null,
       "imported": true,
-      "seq": 41,
+      "seq": 64,
       "supersetOrder": [
         1,
         2,
@@ -5683,14 +6752,14 @@
       "note": ""
     },
     {
-      "id": "ba98446c-9de1-5d1d-b47a-6ad024a21468",
+      "id": "ccf29504-fe09-5a0b-83f4-dddf1f8bd0ee",
       "workout": "main",
       "day": "day-3",
       "location": "gym",
       "date": null,
       "startedAt": null,
       "imported": true,
-      "seq": 42,
+      "seq": 65,
       "supersetOrder": [
         1,
         2,
@@ -5879,14 +6948,14 @@
       "note": ""
     },
     {
-      "id": "d6226c68-761b-5e85-a1b4-ed1e6871e0da",
+      "id": "856b852b-1391-5f79-ab39-025faa96a076",
       "workout": "main",
       "day": "day-1",
       "location": "gym",
       "date": null,
       "startedAt": null,
       "imported": true,
-      "seq": 43,
+      "seq": 66,
       "supersetOrder": [
         1,
         2,
@@ -6075,14 +7144,14 @@
       "note": ""
     },
     {
-      "id": "59711ced-c2db-53a5-9afb-0f09625d66d8",
+      "id": "66ee814a-22c6-54a0-9055-623be6c3904f",
       "workout": "main",
       "day": "day-2",
       "location": "gym",
       "date": null,
       "startedAt": null,
       "imported": true,
-      "seq": 44,
+      "seq": 67,
       "supersetOrder": [
         1,
         2,
@@ -6270,14 +7339,14 @@
       "note": ""
     },
     {
-      "id": "ba393cbd-819d-52ba-bee2-c7c971a7c06a",
+      "id": "e7249cb0-c331-521a-90fc-fa84e2d89bf9",
       "workout": "main",
       "day": "day-3",
       "location": "gym",
       "date": null,
       "startedAt": null,
       "imported": true,
-      "seq": 45,
+      "seq": 68,
       "supersetOrder": [
         1,
         2,
@@ -6462,14 +7531,14 @@
       "note": ""
     },
     {
-      "id": "3bdb3a5a-c1e1-5273-a29e-eea4d8c7dd53",
+      "id": "237e7234-36b1-5c69-83b6-2b48696522f2",
       "workout": "tarik",
       "day": "lower",
       "location": "office",
       "date": null,
       "startedAt": null,
       "imported": true,
-      "seq": 46,
+      "seq": 69,
       "supersetOrder": [
         1,
         2,
@@ -6553,14 +7622,14 @@
       "note": ""
     },
     {
-      "id": "f83c3a1a-0d91-5d2d-98d5-b58d4170d9ba",
+      "id": "318c1c1a-d5f1-5e42-9dea-b8c9906b82a1",
       "workout": "tarik",
       "day": "lower",
       "location": "office",
       "date": null,
       "startedAt": null,
       "imported": true,
-      "seq": 47,
+      "seq": 70,
       "supersetOrder": [
         1,
         2,
@@ -6721,14 +7790,14 @@
       "note": ""
     },
     {
-      "id": "16fe6f44-f5fd-5c15-abde-4ed062c56930",
+      "id": "5a8f856a-d1df-537f-b77e-5fafb323a253",
       "workout": "tarik",
       "day": "upper",
       "location": "office",
       "date": null,
       "startedAt": null,
       "imported": true,
-      "seq": 48,
+      "seq": 71,
       "supersetOrder": [
         1,
         2,

@@ -36,10 +36,9 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 DEFAULT_LOG = Path(r"C:\Users\ericl\Downloads\gym-routine.txt")
 
-# Interpretation: the pull-up line starts "30x(3x8)" with no weight. Every other
-# `Nx(...)` counts Sessions, and 30 would give pull-ups 39 Sessions against 10-16
-# for the rest of Day 2, so this reads it as a typo for 3 Sessions.
-PULLUP_SHORTHAND_SESSIONS = 3
+# The pull-up line starts "30x(3x8)" with no weight. Eric confirmed it is not a
+# typo: 30 Sessions of 3 x 8 while he struggled to progress (2026-11-29).
+PULLUP_SHORTHAND_SESSIONS = 30
 
 # Exact text rewrites applied before parsing, each an interpretation to review.
 REWRITES = [

@@ -31,3 +31,5 @@
 **Export**: A file of everything in the app (routine, Sessions, Sets, Calls), written after each Session so a copy can reach the repo or a Claude chat.
 
 **Alternative**: Another Exercise listed on an Exercise, which Eric can do instead of it for one Session, for any reason (busy equipment, Location, how he feels). It keeps its own history and Calls, and the main Exercise stays the default.
+
+**Setup**: How to arrange the equipment before an Exercise's first set (pulley height, attachment, bench angle, bar height, band). It applies at any Location; the numbers for one Location's machines are its settings.

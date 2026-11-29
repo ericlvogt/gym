@@ -64,6 +64,7 @@ Eric runs every Session from a personal Android app installed only on his phone.
 - [What shape do routine.json, history.json and the export share?](12-data-shape.md): [docs/data-shape.md](../docs/data-shape.md). Permanent Exercise ids that history follows, one Exercise per movement, a weight and reps per Set, Alternatives instead of archiving, and undated imported Sessions numbered in order.
 - [Write routine.json from routine v2](13-routine-json.md): [routine.json](../routine.json) has 38 Exercises across the main and Tarik Workouts, with Alternatives and settings by Location. Eric reviewed it.
 - [When should the app suggest Up or Could up?](04-progression-rule.md): it doesn't, for now. After each Exercise the app always offers Up / Could up / Hold with a Next button.
+- [Convert the old log to history.json](14-history-json.md): [history.json](../history.json) holds 71 undated Sessions, rebuilt by `scripts/import_old_log.py`. Eric reviewed every interpretation.
 
 ## Not yet specified
 
