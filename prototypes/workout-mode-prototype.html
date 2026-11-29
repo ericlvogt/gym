@@ -286,11 +286,12 @@ function renderB() {
   const setupBlock = (p) => { const id = exId(i, p), w = loadFor(i, p), set = EX[id].settings.gym, steps = EX[id].tips.setup;
     return `${stepFor(id) ? `<div><span class="muted small">Load</span><div class="mono" style="font-size:1.7rem;font-weight:700">${w}<span class="muted small" style="font-family:var(--body)"> ${unit(id)}</span></div></div>` : `<div class="muted small">${unit(id)}</div>`}
       ${set ? `<div class="small"><b>Settings:</b> ${esc(set)}</div>` : ""}
-      ${steps.length ? `<ol class="small" style="margin:0;padding-left:1.2em;display:grid;gap:3px">${steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}`; };
+      ${steps.length ? `<ol class="small" style="margin:0;padding-left:1.2em;display:grid;gap:3px">${steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : `<p class="muted small">No setup steps yet.</p>`}
+      <button class="ghost small" style="justify-self:start" data-sheet="editsetup-${p}">Edit setup</button>`; };
   const inlineTips = (id) => { const notes = [...(NOTES[id] || []), ...EX[id].tips.notes], cues = EX[id].tips.cues.slice(0, 3);
     return `<div class="tips b-tips">${notes.length ? `<h3>Your notes</h3><ul>${notes.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${cues.length ? `<h3>Cues</h3><ul>${cues.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div>`; };
   const col = (p) => { const id = exId(i, p), sets = ssObj(i)[p].sets, l = logOf(i, p), on = st && st.p === p;
-    if (!isReady(i, p)) return `<div class="b-col ${on ? "on" : ""}"><span class="chip">${p.toUpperCase()} · Set up</span><h3>${nameHTML(i, p)}</h3>${setupBlock(p)}
+    if (!isReady(i, p)) return `<div class="b-col ${on ? "on" : ""}"><h3>${nameHTML(i, p)}</h3>${setupBlock(p)}
       <button class="primary b-bottom" data-ready="${i}${p}">Set up ✓</button></div>`;
     return `<div class="b-col ${on ? "on" : ""}"><span class="chip">${p.toUpperCase()} · ${sets} × ${ssObj(i)[p].reps.join("–")}</span><h3>${nameHTML(i, p)}</h3>
       ${Array.from({ length: sets }, (_, k) => { const x = l[k]; const cur = on && st.k === k;
@@ -336,7 +337,13 @@ function sheetHTML() {
     const id = exId(ssIdx(), S.sheet.slice(5)); body = `<h2>${esc(EX[id].name)}</h2>${tipsHTML(id)}`;
   } else if (S.sheet.startsWith("setup-")) {
     const p = S.sheet.slice(6), id = exId(ssIdx(), p), w = loadFor(ssIdx(), p), set = EX[id].settings.gym, steps = EX[id].tips.setup;
-    body = `<h2>Setup: ${esc(EX[id].name)}</h2>${stepFor(id) ? `<p><span class="muted small">Load</span> <b class="mono">${w} ${unit(id)}</b></p>` : ""}${set ? `<p class="small"><b>Settings:</b> ${esc(set)}</p>` : ""}${steps.length ? `<ol class="small" style="margin:0;padding-left:1.2em;display:grid;gap:3px">${steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : `<p class="muted small">No setup steps yet.</p>`}`;
+    body = `<h2>Setup: ${esc(EX[id].name)}</h2>${stepFor(id) ? `<p><span class="muted small">Load</span> <b class="mono">${w} ${unit(id)}</b></p>` : ""}${set ? `<p class="small"><b>Settings:</b> ${esc(set)}</p>` : ""}${steps.length ? `<ol class="small" style="margin:0;padding-left:1.2em;display:grid;gap:3px">${steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : `<p class="muted small">No setup steps yet.</p>`}<button data-sheet="editsetup-${p}">Edit setup</button>`;
+  } else if (S.sheet.startsWith("editsetup-")) {
+    const p = S.sheet.slice(10), id = exId(ssIdx(), p), fld = "font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--sunk);color:var(--fg)";
+    body = `<h2>Edit setup: ${esc(EX[id].name)}</h2><p class="muted small">Saved to this Exercise, so it shows every time it comes up.</p>
+      <label class="small" for="setupin"><b>Setup steps</b>, one per line</label><textarea id="setupin" rows="6" style="${fld}">${esc(EX[id].tips.setup.join("\n"))}</textarea>
+      <label class="small" for="setin"><b>Gym settings</b></label><input id="setin" style="${fld}" value="${esc(EX[id].settings.gym || "")}" placeholder="e.g. Seat at 7">
+      <button class="primary" data-savesetup="${p}|${id}">Save setup</button>`;
   } else if (S.sheet.startsWith("note-")) {
     const p = S.sheet.slice(5), id = exId(ssIdx(), p);
     body = `<h2>Note for ${esc(EX[id].name)}</h2><p class="muted small">Saved to this Exercise, so it shows under Your notes every time it comes up.</p>
@@ -373,12 +380,16 @@ document.addEventListener("input", (e) => { if (e.target.id !== "altq") return; 
 window.addEventListener("hashchange", () => { const v = location.hash.slice(1); if (VARIANTS[v] && v !== variant) { variant = v; render(); } });
 document.addEventListener("keydown", (e) => { if (e.target.closest("input,textarea,[contenteditable]")) return; if (e.key === "ArrowRight") document.getElementById("next").click(); if (e.key === "ArrowLeft") document.getElementById("prev").click(); });
 document.addEventListener("click", (e) => {
-  const t = e.target.closest("[data-act],[data-day],[data-call],[data-pick],[data-sheet],[data-alt],[data-ready],[data-view],[data-savenote],[data-close]"); if (!t) return;
+  const t = e.target.closest("[data-act],[data-day],[data-call],[data-pick],[data-sheet],[data-alt],[data-ready],[data-view],[data-savenote],[data-savesetup],[data-close]"); if (!t) return;
   if (t.hasAttribute("data-close")) { if (e.target === t || t.tagName === "BUTTON") { S.sheet = null; render(); } return; }
   if (t.dataset.day) { newSession(+t.dataset.day); render(); return; }
   if (t.dataset.call) { const [id, c] = t.dataset.call.split("|"); setCall(id, c); return; }
   if (t.dataset.pick) { chooseNext(+t.dataset.pick); return; }
   if (t.dataset.sheet) { S.sheet = t.dataset.sheet; render(); return; }
+  if (t.dataset.savesetup) { const [p, id] = t.dataset.savesetup.split("|"); const st = (document.getElementById("setupin") || {}).value, gs = (document.getElementById("setin") || {}).value;
+    if (st !== undefined) EX[id].tips.setup = st.split("\n").map((x) => x.trim()).filter(Boolean);
+    if (gs !== undefined) { if (gs.trim()) EX[id].settings.gym = gs.trim(); else delete EX[id].settings.gym; }
+    S.sheet = isReady(ssIdx(), p) ? "setup-" + p : null; render(); return; }
   if (t.dataset.view) { S.view = t.dataset.view; render(); return; }
   if (t.dataset.savenote) { const v = (document.getElementById("notein") || {}).value || ""; if (v.trim()) (NOTES[t.dataset.savenote] = NOTES[t.dataset.savenote] || []).unshift(v.trim()); S.sheet = null; render(); return; }
   if (t.dataset.ready) { S.ready[t.dataset.ready] = true; render(); return; }
