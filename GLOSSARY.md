@@ -16,7 +16,7 @@
 
 **Location**: Where a Session happens (gym or office). Machine settings, like seat height, belong to an Exercise *at* a Location.
 
-**Call**: Eric's decision, after an Exercise, about what to do next time: Up, Could up, or Hold. The app may suggest a Call, but only Eric sets it.
+**Call**: Eric's decision, after an Exercise, about what to do next time: Up, Could up, or Hold. Only Eric sets it; the app doesn't suggest one.
 
 **Up**: A Call that the next Session must increase weight or reps on that Exercise, however Eric feels.
 

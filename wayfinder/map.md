@@ -8,7 +8,7 @@ status: open
 
 ## Destination
 
-Eric runs every Session from a personal Android app installed only on his phone. It runs workout mode on routine v2: the next set, the 2:00 superset timer, A/B Swap, tips, an overview of the Day and progression Calls. The timer keeps cueing with the screen locked, shows the time to go on the lock screen, and is heard over YouTube Music. The app is built last, once the routine and its behaviour are decided.
+Eric runs every Session from a personal Android app installed only on his phone. It runs workout mode on routine v2: the next set, the 2:00 superset timer, A/B Swap, tips, an overview of the Day and Calls. The timer keeps cueing with the screen locked, shows the time to go on the lock screen, and is heard over YouTube Music. The app is built last, once the routine and its behaviour are decided.
 
 *Redrawn 2026-11-29.* The first destination was a Claude artifact. [Check the unknowns on Eric's phone](07-phone-check.md) showed an artifact can't cue with the screen locked, so Eric chose a native app. The app holds the data, and the repo holds the defaults and copies ([ADR 0002](../docs/adr/0002-the-app-holds-gym-data.md)).
 
@@ -39,8 +39,7 @@ Eric runs every Session from a personal Android app installed only on his phone.
   - Alternatives: any Exercise can list Alternatives that Eric picks instead for one Session; each keeps its own history. Stand-ins came into scope with [What shape do routine.json, history.json and the export share?](12-data-shape.md).
 - **Logging, agreed:** each set is pre-filled with today's target; tap ✓ or adjust it.
 - **Progression, agreed:**
-  - The app suggests Up or Could up, and Eric confirms it.
-  - Eric can set any Call himself at any time.
+  - The app doesn't suggest Calls. After every Exercise it offers Up, Could up and Hold, with a Next button beside them. Eric can also set any Call at any time.
 - **Consistency view, agreed:** a weekly 3-session view and a gentle week streak, with no badges.
 - **Tips, agreed:** Eric's notes come first, then researched form cues.
 - **History, agreed:**
@@ -64,6 +63,7 @@ Eric runs every Session from a personal Android app installed only on his phone.
 - [Write the form tips for each routine v2 Exercise](08-form-tips.md): [tips.md](../tips.md) has Eric's notes, 2–3 sourced cues and settings by Location for all 23 Exercises.
 - [What shape do routine.json, history.json and the export share?](12-data-shape.md): [docs/data-shape.md](../docs/data-shape.md). Permanent Exercise ids that history follows, one Exercise per movement, a weight and reps per Set, Alternatives instead of archiving, and undated imported Sessions numbered in order.
 - [Write routine.json from routine v2](13-routine-json.md): [routine.json](../routine.json) has 38 Exercises across the main and Tarik Workouts, with Alternatives and settings by Location. Eric reviewed it.
+- [When should the app suggest Up or Could up?](04-progression-rule.md): it doesn't, for now. After each Exercise the app always offers Up / Could up / Hold with a Next button.
 
 ## Not yet specified
 
@@ -72,6 +72,7 @@ Eric runs every Session from a personal Android app installed only on his phone.
 
 ## Out of scope
 
+- **Suggested Calls (for now):** Eric picks every Call himself ([When should the app suggest Up or Could up?](04-progression-rule.md)). Suggestions could come back as a later effort.
 - **Installable web app (PWA):** it would hit the same locked-screen limits as a web page, so it doesn't help.
 - **Publishing the app for anyone else**, including the Play Store. It's for Eric's phone only.
 - *(A native app was out of scope until the 2026-11-29 redraw.)*

@@ -4,7 +4,7 @@ title: How should workout mode look and behave?
 parent: map
 labels: [wayfinder:prototype]
 status: open
-assignee:
+assignee: claude
 blocked_by: [02, 10]
 ---
 

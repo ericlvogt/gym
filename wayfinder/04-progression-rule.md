@@ -3,8 +3,8 @@ id: 04
 title: When should the app suggest Up or Could up?
 parent: map
 labels: [wayfinder:grilling]
-status: open
-assignee:
+status: closed
+assignee: claude
 blocked_by: [03]
 ---
 
@@ -30,3 +30,9 @@ Load advice from the old log, which [tips.md](../tips.md) left out:
 - Bayesian curl: "Focus on adding reps before increasing weight."
 - Incline press: "start 45-50lbs".
 - Shoulder press: "Maxed range, increase to next DB increment."
+
+## Resolution
+
+**For now the app suggests nothing.** After every Exercise it always shows the three Calls (Up, Could up, Hold) with a Next button beside them. Eric picks a Call, or skips it, and moves on. Setting a Call any other time stays possible.
+
+The rest of this question is ruled out of scope for now and may return as a later effort: suggestion rules, weight steps, rep resets, misses, and catching plateaus such as the leg curl at 80 × 15 for about 8 Sessions. The map's Out of scope section has the line. The Calls history still records everything a later suggestion rule would need.
