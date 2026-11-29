@@ -48,3 +48,5 @@ Prototype source: branch `prototype/workout-mode`, `prototypes/workout-mode-prot
   - A **Setup** button brings back the load, settings and setup steps after setup is done.
   - Eric's notes and the first cues show **inline** under the sets, using the free space.
   - A **+ Note** button saves a note to the **Exercise**, not the Session, so it shows under Your notes every time that Exercise comes up.
+  - **Swap A/B** is hidden once either Exercise in the Superset has a logged set.
+  - **End workout** sits in the header and takes a second tap to confirm. With sets logged, it ends the Session, saving them; with none, it goes back to the Day picker.
