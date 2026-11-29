@@ -131,7 +131,7 @@
 **Field notes:**
 - **`supersetOrder`:** the Superset numbers in the order Eric did them.
 - **`swapped`:** the Supersets where B was done before A.
-- **`insteadOf`:** set when an Alternative was done in place of the main Exercise.
+- **`insteadOf`:** the main Exercise, set when another Exercise was done in its place: a listed Alternative or any other Exercise.
 - **`call`:** `up` or `could-up`, or `null` for no Call, which means repeat the same weight and reps. There is no Hold.
 - **Imported Sessions:** `"imported": true`, `"date": null` and `"startedAt": null`, with `seq` giving their order (1 is the oldest). They sort before every dated Session.
 
