@@ -1,6 +1,6 @@
 # 1. The artifact holds the gym data; the repo gets a backup
 
-Date: 2026-11-29 · Status: under review (the map moved to a native Android app on 2026-11-29; [What does the Android app own, and where do the logs live?](../../wayfinder/10-app-scope.md) decides whether this stands)
+Date: 2026-11-29 · Status: superseded by [ADR 0002](0002-the-app-holds-gym-data.md)
 
 ## Context
 In the cooking context the repo is the master copy and the page is rebuilt from it (ADR 0001 in the `home` repo, `docs/adr/0001-repo-is-source-of-truth.md`). The gym tracker is different: Eric logs sets on his phone between sets, away from the repo. He wanted an installable Android app, but Claude's "Install as app" is desktop-only (Nov 2026). A web app he installs himself was considered and deferred to keep things simple.

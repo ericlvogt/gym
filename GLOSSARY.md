@@ -1,6 +1,6 @@
 # Gym glossary
 
-**Workout**: A named plan Eric follows, made of Days. The main one is the 3-day full-body routine. The sessions with Tarik at the office are a separate Workout (Lower / Upper), not part of the main one.
+**Workout**: A named plan Eric follows, made of Days. The main one is the 3-day full-body routine. The sessions with Tarik at the office are a separate Workout (Lower / Upper), not part of the main one. The main Workout aims for 3 Sessions a week; the Tarik Workout has no weekly schedule, and its Days are done whenever.
 
 **Day**: One of a Workout's days (Day 1, 2, 3 in the main Workout; Lower, Upper with Tarik). It is made of Supersets in order.
 
@@ -23,3 +23,9 @@
 **Could up**: A Call that the next Session may increase weight or reps if Eric feels good.
 
 **Hold**: A Call to repeat the same weight and reps next time.
+
+**Default routine**: The routine the app is built with and loads on first install, kept in the repo. After that, the routine on the phone is the master.
+
+**Routine update**: A new routine offered to the app from outside it, by a Claude session. The app shows what's changing, and it only replaces the current routine when Eric accepts it.
+
+**Export**: A file of everything in the app (routine, Sessions, Sets, Calls), written after each Session so a copy can reach the repo or a Claude chat.

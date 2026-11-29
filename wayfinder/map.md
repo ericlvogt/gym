@@ -10,7 +10,7 @@ status: open
 
 Eric runs every Session from a personal Android app installed only on his phone. It runs workout mode on routine v2: the next set, the 2:00 superset timer, A/B Swap, tips, an overview of the Day and progression Calls. The timer keeps cueing with the screen locked, shows the time to go on the lock screen, and is heard over YouTube Music. The app is built last, once the routine and its behaviour are decided.
 
-*Redrawn 2026-11-29.* The first destination was a Claude artifact. [Check the unknowns on Eric's phone](07-phone-check.md) showed an artifact can't cue with the screen locked, so Eric chose a native app. Where the logs live is open: see [What does the Android app own, and where do the logs live?](10-app-scope.md).
+*Redrawn 2026-11-29.* The first destination was a Claude artifact. [Check the unknowns on Eric's phone](07-phone-check.md) showed an artifact can't cue with the screen locked, so Eric chose a native app. The app holds the data, and the repo holds the defaults and copies ([ADR 0002](../docs/adr/0002-the-app-holds-gym-data.md)).
 
 ## Notes
 
@@ -51,7 +51,7 @@ Eric runs every Session from a personal Android app installed only on his phone.
 
 ## Decisions so far
 
-- Where the data lives: the artifact holds the routine and logs, and the repo gets a backup export. See [ADR 0001](../docs/adr/0001-artifact-holds-gym-data.md). *Under review since the redraw.*
+- Where the data lives: the artifact holds the routine and logs, and the repo gets a backup export. See [ADR 0001](../docs/adr/0001-artifact-holds-gym-data.md). *Superseded by ADR 0002 below.*
 - [What can a claude.ai artifact do on Eric's Android phone?](02-artifact-on-phone.md): yes to saving data (`db`, synced across devices, plus a local outbox for dead zones) and to sound after one tap. No vibration; use a loud sound and a colour flash. Cues are reliable only with the screen on.
 - [What does the evidence say about the routine?](01-routine-evidence.md): the routine is already well balanced and well ordered. Proposals: swap face pull for reverse pec deck, Russian twist for cable woodchop, and the hanging raise for a captain's-chair raise; go back to the overhead triceps extension; add a 4th set of lateral raises and leg curls.
 - [Approve routine v2](03-approve-routine-v2.md): [routine v2](../routine-v2.md) is 3 Days × 4 Supersets, all at 3 sets. Face pull → cable reverse fly, Russian twist → woodchop, dumbbells on split squats. Day 2 regrouped by station. Pushdown and hanging knee raise stay.
@@ -59,13 +59,12 @@ Eric runs every Session from a personal Android app installed only on his phone.
 - [Check the unknowns on Eric's phone](07-phone-check.md): saving works on the phone. With the screen locked, neither the Claude app nor Chrome keeps cueing, a page can't make YouTube Music dip, and the lock screen can't show the time to go. Sound pick: kalimba, ringing at least twice.
 - [How can Claude build and install a personal Android app on Eric's phone?](09-android-app-feasibility.md): a native app can do every timer need: a foreground service, a lock-screen countdown (a Live Update on Android 17), cues that duck YouTube Music, and vibration. Build from the command line and install with adb. No native access to the artifact's data. Proposed stack: Kotlin + Compose.
 - [Get Eric's phone ready for a sideloaded app](11-phone-details.md): Pixel 8 Pro on Android 17, paired with this PC over wireless adb.
+- [What does the Android app own, and where do the logs live?](10-app-scope.md): the app holds everything on the phone, and the repo keeps `routine.json` and `history.json` as defaults plus copied Exports ([ADR 0002](../docs/adr/0002-the-app-holds-gym-data.md)). Routine updates are accepted in the app. Kotlin + Compose. Tarik is a separate Workout with no weekly schedule.
 
 ## Not yet specified
 
-- **Data shape and backup export:** how Workouts, Sessions, Sets and Calls are stored, and how and how often a backup reaches this repo. Depends on where the logs live.
-- **History import:** turning the old text log into Sessions. Routine v2 replaced face pulls and Russian twists, and moved Day 2 exercises between Supersets. History should follow the Exercise, not the Superset slot, and the replaced Exercises are kept as archived history.
-- **The Tarik Workout:** what its Days hold, and whether it gets workout mode or only logging.
-- **The build:** building the app and installing it on Eric's phone once the prototypes are agreed, then a first real Session at the gym as the acceptance test.
+- **The Tarik Workout:** what its Days hold, and whether it gets workout mode or only logging. It has no fixed weekly schedule; its Days are done whenever.
+- **The build:** a Kotlin + Compose app, built from the command line on the laptop (JDK 17 and the SDK still to install) and installed over wireless adb. It includes the routine update and export flows, and the four phone checks from the research: YouTube Music ducks rather than pauses, cues stay on time under Doze, the lock-screen Live Update shows, and the Android 17 audio rules hold. A first real Session at the gym is the acceptance test.
 
 ## Out of scope
 

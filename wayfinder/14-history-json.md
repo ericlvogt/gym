@@ -1,0 +1,23 @@
+---
+id: 14
+title: Convert the old log to history.json
+parent: map
+labels: [wayfinder:task]
+status: open
+assignee:
+blocked_by: [12, 13]
+---
+
+## Question
+
+AFK, then Eric reviews. Convert `C:\Users\ericl\Downloads\gym-routine.txt` into `history.json` at the repo root, in the shape [What shape do routine.json, history.json and the export share?](12-data-shape.md) decides, using the Exercise ids from `routine.json`.
+
+Follow the map's history rules:
+- Sessions are undated and kept in order.
+- `W lbs N×(s×r)` means N Sessions of s×r at W.
+- Dumbbell weight is per hand.
+- One-sided reps are per side, in one entry.
+- "Up" and "Could up" are Calls.
+- Other remarks become notes on the Session they follow.
+
+Tarik office sessions go to the Tarik Workout. List anything ambiguous for Eric rather than guessing silently.
