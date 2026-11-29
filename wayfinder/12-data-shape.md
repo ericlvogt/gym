@@ -4,7 +4,7 @@ title: What shape do routine.json, history.json and the export share?
 parent: map
 labels: [wayfinder:grilling]
 status: open
-assignee:
+assignee: claude
 blocked_by: [10]
 ---
 

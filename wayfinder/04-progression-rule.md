@@ -24,3 +24,9 @@ Context from routine v2: the logs show long plateaus at the top of the range, an
 - lat pulldown 130 × 10s for about 10;
 - hip thrust 70 × 12s for 6;
 - one-arm pushdown 12.5 × 12s for about 7.
+
+Load advice from the old log, which [tips.md](../tips.md) left out:
+- Lateral raise: "If switching to DBs, drop to 10lbs."
+- Bayesian curl: "Focus on adding reps before increasing weight."
+- Incline press: "start 45-50lbs".
+- Shoulder press: "Maxed range, increase to next DB increment."

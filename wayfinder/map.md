@@ -60,6 +60,7 @@ Eric runs every Session from a personal Android app installed only on his phone.
 - [How can Claude build and install a personal Android app on Eric's phone?](09-android-app-feasibility.md): a native app can do every timer need: a foreground service, a lock-screen countdown (a Live Update on Android 17), cues that duck YouTube Music, and vibration. Build from the command line and install with adb. No native access to the artifact's data. Proposed stack: Kotlin + Compose.
 - [Get Eric's phone ready for a sideloaded app](11-phone-details.md): Pixel 8 Pro on Android 17, paired with this PC over wireless adb.
 - [What does the Android app own, and where do the logs live?](10-app-scope.md): the app holds everything on the phone, and the repo keeps `routine.json` and `history.json` as defaults plus copied Exports ([ADR 0002](../docs/adr/0002-the-app-holds-gym-data.md)). Routine updates are accepted in the app. Kotlin + Compose. Tarik is a separate Workout with no weekly schedule.
+- [Write the form tips for each routine v2 Exercise](08-form-tips.md): [tips.md](../tips.md) has Eric's notes, 2–3 sourced cues and settings by Location for all 23 Exercises.
 
 ## Not yet specified
 
