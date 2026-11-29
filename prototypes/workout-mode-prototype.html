@@ -49,7 +49,7 @@ button[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg)
 .stepper .v { text-align: center; font-family: var(--mono); font-weight: 700; font-size: 1.9rem; font-variant-numeric: tabular-nums; }
 .stepper .u { display: block; font-family: var(--body); font-size: .75rem; font-weight: 500; color: var(--muted); }
 .stepper button { font-size: 1.4rem; padding: 0; }
-.calls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.calls { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
 .tips ul { margin: 0; padding-left: 1.1em; display: grid; gap: 3px; }
 .tips h3 { font-size: .95rem; text-transform: uppercase; color: var(--muted); }
 /* A: focus */
@@ -211,7 +211,7 @@ function stepperHTML(id) {
 }
 function callsHTML(i) {
   return parts(i).map((p) => { const id = exId(i, p), c = S.calls[id];
-    return `<div style="display:grid;gap:6px"><b>${esc(EX[id].name)}</b><div class="calls">${["up", "could-up", "hold"].map((k) => `<button data-call="${id}|${k}" aria-pressed="${c === k}">${{ up: "Up", "could-up": "Could up", hold: "Hold" }[k]}</button>`).join("")}</div></div>`; }).join("") +
+    return `<div style="display:grid;gap:6px"><b>${esc(EX[id].name)}</b><span class="muted small">Pick nothing to repeat the same next time.</span><div class="calls">${["up", "could-up"].map((k) => `<button data-call="${id}|${k}" aria-pressed="${c === k}">${{ up: "Up", "could-up": "Could up" }[k]}</button>`).join("")}</div></div>`; }).join("") +
     `<button class="primary" data-act="next">Next Superset →</button>`;
 }
 function tipsHTML(id) {
