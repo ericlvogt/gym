@@ -49,6 +49,7 @@ button[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg)
 .stepper .v { text-align: center; font-family: var(--mono); font-weight: 700; font-size: 1.9rem; font-variant-numeric: tabular-nums; }
 .stepper .u { display: block; font-family: var(--body); font-size: .75rem; font-weight: 500; color: var(--muted); }
 .stepper button { font-size: 1.4rem; padding: 0; }
+.exname { all: unset; cursor: pointer; border-bottom: 2px dotted var(--muted); } .exname:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; } .exname .caret { font-size: .7em; color: var(--muted); }
 .calls { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
 .tips ul, .tips ol { margin: 0; padding-left: 1.1em; display: grid; gap: 3px; }
 .tips h3 { font-size: .95rem; text-transform: uppercase; color: var(--muted); }
@@ -223,10 +224,12 @@ function tipsHTML(id) {
     ${t.cues.length ? `<h3>Cues</h3><ul>${t.cues.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="muted small">No tips yet.</p>`}
     ${Object.keys(EX[id].settings).length ? `<h3>Settings</h3><ul>${Object.entries(EX[id].settings).map(([k, v]) => `<li>${k === "gym" ? "Gym" : "Office"}: ${esc(v)}</li>`).join("")}</ul>` : ""}</div>`;
 }
-function altButton(p) {
-  const i = ssIdx(), base = ssObj(i)[p].exercise, alts = EX[base].alternatives;
-  if (!alts.length || logOf(i, p).length) return "";
-  return `<button class="ghost small" data-sheet="alt-${p}">Alternative</button>`;
+function altButton() { return ""; }
+/* Tapping an Exercise's name opens "Do instead" (Eric's comment). Locked once a set is logged. */
+function nameHTML(i, p) {
+  const name = esc(EX[exId(i, p)].name);
+  if (i !== ssIdx() || logOf(i, p).length) return name;
+  return `<button class="exname" data-sheet="alt-${p}" aria-label="${name}: do something else instead">${name} <span class="caret" aria-hidden="true">▾</span></button>`;
 }
 function headerHTML(extra = "", overview = true) {
   return `<div class="row"><div class="grow"><h1>${esc(S.day.name)}</h1><p class="muted small">Superset ${ssIdx() + 1} of ${S.day.supersets.length} · ${S.order.filter(ssDone).length} done</p></div>
@@ -253,7 +256,7 @@ function renderA() {
     <div class="panel">${timerHTML()}</div>
     <div class="panel a-hero">
       <span class="chip ${S.restEnd ? "go" : ""}" style="justify-self:center">${st.p.toUpperCase()} · Set ${st.k + 1} of ${sets} · target ${ssObj(i)[st.p].reps.join("–")}</span>
-      <div class="ex">${esc(EX[id].name)}</div>
+      <div class="ex">${nameHTML(i, st.p)}</div>
       <div class="a-dots">${Array.from({ length: sets }, (_, k) => `<i class="${k < st.k ? "d" : k === st.k ? "c" : ""}"></i>`).join("")}</div>
       ${stepperHTML(id)}
       <button class="primary big-check" data-act="log">✓ Done</button>
@@ -269,13 +272,13 @@ function renderB() {
   const strip = `<div class="b-strip">${S.order.map((j) => `<button class="${j === i ? "cur" : ssDone(j) ? "fin" : ""}" data-pick="${j}">${j + 1}<br>${esc(EX[S.day.supersets[j].a.exercise].name.split(" ").slice(-1)[0])}</button>`).join("")}</div>`;
   const col = (p) => { const id = exId(i, p), sets = ssObj(i)[p].sets, l = logOf(i, p), on = st && st.p === p;
     if (!isReady(i, p)) { const w = loadFor(i, p), set = EX[id].settings.gym, steps = EX[id].tips.setup;
-      return `<div class="b-col ${on ? "on" : ""}"><span class="chip">${p.toUpperCase()} · Set up</span><h3>${esc(EX[id].name)}</h3>
+      return `<div class="b-col ${on ? "on" : ""}"><span class="chip">${p.toUpperCase()} · Set up</span><h3>${nameHTML(i, p)}</h3>
         ${stepFor(id) ? `<div><span class="muted small">Load</span><div class="mono" style="font-size:1.7rem;font-weight:700">${w}<span class="muted small" style="font-family:var(--body)"> ${unit(id)}</span></div></div>` : `<div class="muted small">${unit(id)}</div>`}
         ${set ? `<div class="small"><b>Settings:</b> ${esc(set)}</div>` : ""}
         ${steps.length ? `<ol class="small" style="margin:0;padding-left:1.2em;display:grid;gap:3px">${steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}
         <button class="primary" data-ready="${i}${p}">Set up ✓</button>
         <div class="row">${altButton(p)}</div></div>`; }
-    return `<div class="b-col ${on ? "on" : ""}"><span class="chip">${p.toUpperCase()} · ${ssObj(i)[p].reps.join("–")}</span><h3>${esc(EX[id].name)}</h3>
+    return `<div class="b-col ${on ? "on" : ""}"><span class="chip">${p.toUpperCase()} · ${ssObj(i)[p].reps.join("–")}</span><h3>${nameHTML(i, p)}</h3>
       ${Array.from({ length: sets }, (_, k) => { const x = l[k]; const cur = on && st.k === k;
         return `<div class="b-set ${x ? "d" : cur ? "c" : ""}"><span>${k + 1}</span><span>${x ? (stepFor(id) ? x.w + "×" : "") + x.r + " ✓" : cur ? (stepFor(id) ? S.pending.w + "×" : "") + S.pending.r : "—"}</span></div>`; }).join("")}
       <div class="row">${altButton(p)}<button class="ghost small" data-sheet="tips-${p}">How to</button></div></div>`; };
@@ -293,7 +296,7 @@ function renderC() {
     const ss = S.day.supersets[j], [f, s] = parts(j), sets = ss.a.sets, rows = [];
     for (let k = 0; k < sets; k++) for (const p of [f, s]) {
       const id = exId(j, p), x = logOf(j, p)[k], isCur = j === cur && st && st.p === p && st.k === k && S.phase === "set";
-      rows.push(`<div class="c-item ${x ? "d" : isCur ? "c" : ""}"><span class="box">${x ? "✓" : ""}</span><span>${esc(EX[id].name)} <span class="muted small">· set ${k + 1}</span></span><span class="mono small">${x ? (stepFor(id) ? x.w + "×" : "") + x.r : ss[p].reps.join("–")}</span>
+      rows.push(`<div class="c-item ${x ? "d" : isCur ? "c" : ""}"><span class="box">${x ? "✓" : ""}</span><span>${isCur ? nameHTML(j, p) : esc(EX[id].name)} <span class="muted small">· set ${k + 1}</span></span><span class="mono small">${x ? (stepFor(id) ? x.w + "×" : "") + x.r : ss[p].reps.join("–")}</span>
         ${isCur ? `<div class="c-open">${stepperHTML(id)}<div class="row"><button class="primary grow" data-act="log">✓ Done</button>${altButton(p)}<button class="ghost small" data-sheet="tips-${p}">How to</button></div></div>` : ""}</div>`);
     }
     const head = `<header><h2 class="grow">Superset ${j + 1}</h2>${ssDone(j) ? '<span class="chip">Done</span>' : j === cur ? '<span class="chip go">Now</span>' : `<button class="ghost small" data-pick="${j}">Do next</button>`}${j === cur && !logOf(j, "a").length && !logOf(j, "b").length ? '<button class="ghost small" data-act="swap">⇄ Swap</button>' : ""}</header>`;
@@ -315,8 +318,13 @@ function sheetHTML() {
     const id = exId(ssIdx(), S.sheet.slice(5)); body = `<h2>${esc(EX[id].name)}</h2>${tipsHTML(id)}`;
   } else if (S.sheet.startsWith("alt-")) {
     const p = S.sheet.slice(4), base = ssObj()[p].exercise;
-    body = `<h2>Do instead, this Session</h2><p class="muted small">Each keeps its own history.</p>` + [base, ...EX[base].alternatives].map((id) =>
-      `<button data-alt="${p}|${id}" aria-pressed="${exId(ssIdx(), p) === id}" style="text-align:left">${esc(EX[id].name)}${id === base ? " (main)" : ""}</button>`).join("");
+    const listed = [base, ...EX[base].alternatives], cur = exId(ssIdx(), p);
+    const opt = (id, extra = "") => `<button data-alt="${p}|${id}" data-name="${esc(EX[id].name.toLowerCase())}" aria-pressed="${cur === id}" style="text-align:left">${esc(EX[id].name)}${extra}</button>`;
+    body = `<h2>Do instead, this Session</h2><p class="muted small">Each Exercise keeps its own history.</p>` +
+      `<h3 class="small muted">Set up for ${esc(EX[base].name)}</h3>` + listed.map((id) => opt(id, id === base ? " (main)" : "")).join("") +
+      (listed.length === 1 ? `<p class="muted small">No Alternatives set up yet.</p>` : "") +
+      `<h3 class="small muted">Any other Exercise</h3><input id="altq" type="search" placeholder="Search Exercises" autocomplete="off" style="font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--sunk);color:var(--fg)">` +
+      `<div id="altlist" style="display:grid;gap:6px">${Object.keys(EX).filter((id) => !listed.includes(id)).sort((a, b) => EX[a].name.localeCompare(EX[b].name)).map((id) => opt(id)).join("")}</div>`;
   }
   return `<div class="sheet-back" data-close><div class="sheet" role="dialog" aria-modal="true">${body}<button data-close>Close</button></div></div>`;
 }
@@ -334,6 +342,8 @@ const keys = Object.keys(VARIANTS);
 document.getElementById("prev").onclick = () => setVariant(keys[(keys.indexOf(variant) + 2) % 3]);
 document.getElementById("next").onclick = () => setVariant(keys[(keys.indexOf(variant) + 1) % 3]);
 document.getElementById("spd").onclick = (e) => { const left = S && S.restEnd ? restLeft() : null; speed = speed === 1 ? 10 : 1; e.currentTarget.setAttribute("aria-pressed", String(speed === 10)); if (left !== null) S.restEnd = Date.now() + left * 1000 / speed; };
+document.addEventListener("input", (e) => { if (e.target.id !== "altq") return; const q = e.target.value.trim().toLowerCase();
+  document.querySelectorAll("#altlist [data-name]").forEach((b) => { b.hidden = q && !b.dataset.name.includes(q); }); });
 window.addEventListener("hashchange", () => { const v = location.hash.slice(1); if (VARIANTS[v] && v !== variant) { variant = v; render(); } });
 document.addEventListener("keydown", (e) => { if (e.target.closest("input,textarea,[contenteditable]")) return; if (e.key === "ArrowRight") document.getElementById("next").click(); if (e.key === "ArrowLeft") document.getElementById("prev").click(); });
 document.addEventListener("click", (e) => {
