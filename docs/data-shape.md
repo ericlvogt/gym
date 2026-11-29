@@ -8,7 +8,8 @@
   - Every Exercise has one permanent id (`lat-pulldown`). Sessions name Exercises by id, never by their place in a Day, so history follows the Exercise when it moves.
   - Renaming keeps the id.
 - **One Exercise per movement,** shared across Days and Workouts. The calf raise on Day 1 and Day 3 is one Exercise, and squats with Tarik share history with the main Workout. The Session's Location tells gym and office numbers apart.
-- **Different equipment means a different Exercise.** `dumbbell-shoulder-press` and `machine-shoulder-press` are separate Exercises.
+- **A different kind of equipment means a different Exercise.** `dumbbell-shoulder-press` and `machine-shoulder-press` are separate Exercises. The same kind of machine at another Location is the same Exercise: the office leg curl shares the seated leg curl's history, and its differences go in that Location's settings.
+- **Targets belong to the Day, not the Exercise.** Each place an Exercise appears has its own sets and rep range: the calf raise is 3 × 10–15 on the main Days and 2 × 30 with Tarik.
 - **Nothing is deleted or archived.** An Exercise that isn't in any Day and isn't anyone's Alternative still keeps its history; the overhead triceps extension is one.
 - **Alternatives:**
   - Each Exercise lists its Alternatives.

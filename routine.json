@@ -142,7 +142,9 @@
       "name": "Cable lateral raise",
       "load": "lbs",
       "perSide": true,
-      "alternatives": [],
+      "alternatives": [
+        "dumbbell-lateral-raise"
+      ],
       "settings": {
         "gym": "One below 14, cable behind the back, start with right"
       }
@@ -292,14 +294,6 @@
     {
       "id": "russian-twist-hold",
       "name": "Russian twist hold",
-      "load": "bodyweight",
-      "perSide": false,
-      "alternatives": [],
-      "settings": {}
-    },
-    {
-      "id": "calf-raise",
-      "name": "Standing calf raise",
       "load": "bodyweight",
       "perSide": false,
       "alternatives": [],
@@ -669,7 +663,7 @@
             },
             {
               "a": {
-                "exercise": "calf-raise",
+                "exercise": "calf-raise-leg-press",
                 "sets": 2,
                 "reps": [
                   30,

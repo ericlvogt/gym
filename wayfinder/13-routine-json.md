@@ -3,7 +3,7 @@ id: 13
 title: Write routine.json from routine v2
 parent: map
 labels: [wayfinder:task]
-status: open
+status: closed
 assignee:
 blocked_by: [12]
 ---
@@ -39,3 +39,20 @@ Eric reviews it.
   7. "Ab leg raise" is a lying leg raise; "Lat front bar raise" is a front raise with a bar, in lbs; shrugs are in lbs.
   8. Tarik's Supersets follow the log's blank-line pairs.
   9. Not added: the dumbbell lateral raise as an Alternative to the cable lateral raise, which the log hints at ("If switching to DBs, drop to 10lbs").
+
+## Resolution
+
+Eric reviewed [routine.json](../routine.json), which now has 38 Exercises. His answers:
+1. The Bayesian curl is two-handed.
+2. The RDL is a barbell lift. All weights are in lbs.
+3. Lunges use dumbbells, per hand.
+4. Tarik's hamstring curl shares the seated leg curl's history. Its machine differs at the office, and its sets and reps can differ too.
+5. Tarik's calf raise is the same Exercise as the leg-press calf raise: one Exercise, with different targets on different Days.
+6. The Russian twist hold is a separate Exercise.
+7. The lying leg raise, front bar raise and shrugs are as guessed.
+8. Tarik's pairs are right.
+9. The dumbbell lateral raise is now an Alternative to the cable lateral raise.
+
+Answers 4 and 5 refined [docs/data-shape.md](../docs/data-shape.md):
+- Only a different *kind* of equipment makes a different Exercise. The same machine type at another Location is the same Exercise.
+- Sets and rep ranges belong to each place an Exercise appears in a Day.
