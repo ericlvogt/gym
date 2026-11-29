@@ -1,0 +1,771 @@
+{
+  "schemaVersion": 1,
+  "routineVersion": "v2",
+  "locations": [
+    {
+      "id": "gym",
+      "name": "Gym"
+    },
+    {
+      "id": "office",
+      "name": "Office"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "barbell-squat",
+      "name": "Barbell squat",
+      "load": "lbs",
+      "perSide": false,
+      "alternatives": [],
+      "settings": {
+        "gym": "1 below 11",
+        "office": "Set to 3"
+      }
+    },
+    {
+      "id": "lat-pulldown",
+      "name": "Lat pulldown",
+      "load": "lbs",
+      "perSide": false,
+      "alternatives": [],
+      "settings": {}
+    },
+    {
+      "id": "flat-bench-press",
+      "name": "Flat bench press",
+      "load": "lbs",
+      "perSide": false,
+      "alternatives": [],
+      "settings": {
+        "gym": "1 below 6"
+      }
+    },
+    {
+      "id": "preacher-curl",
+      "name": "Preacher curl",
+      "load": "lbs",
+      "perSide": false,
+      "alternatives": [],
+      "settings": {
+        "gym": "Set at 7"
+      }
+    },
+    {
+      "id": "leg-extension",
+      "name": "Leg extension",
+      "load": "lbs",
+      "perSide": false,
+      "alternatives": [],
+      "settings": {
+        "gym": "Leg L, back 3"
+      }
+    },
+    {
+      "id": "calf-raise-leg-press",
+      "name": "Calf raise (leg press)",
+      "load": "lbs",
+      "perSide": false,
+      "alternatives": [],
+      "settings": {}
+    },
+    {
+      "id": "cable-crunch",
+      "name": "Cable crunch",
+      "load": "lbs",
+      "perSide": false,
+      "alternatives": [],
+      "settings": {}
+    },
+    {
+      "id": "one-arm-reverse-grip-pushdown",
+      "name": "One-arm reverse-grip cable pushdown",
+      "load": "lbs",
+      "perSide": true,
+      "alternatives": [],
+      "settings": {
+        "gym": "Pulley set at top"
+      }
+    },
+    {
+      "id": "romanian-deadlift",
+      "name": "Romanian deadlift",
+      "load": "lbs",
+      "perSide": false,
+      "alternatives": [],
+      "settings": {}
+    },
+    {
+      "id": "machine-shoulder-press",
+      "name": "Machine shoulder press",
+      "load": "lbs",
+      "perSide": false,
+      "alternatives": [
+        "dumbbell-shoulder-press"
+      ],
+      "settings": {
+        "gym": "Seat at 7"
+      }
+    },
+    {
+      "id": "banded-wide-grip-pull-up",
+      "name": "Banded wide-grip pull-up",
+      "load": "band",
+      "perSide": false,
+      "alternatives": [],
+      "settings": {
+        "gym": "Green band, from the knees"
+      }
+    },
+    {
+      "id": "cable-reverse-fly",
+      "name": "Cable reverse fly",
+      "load": "lbs",
+      "perSide": false,
+      "alternatives": [
+        "face-pull"
+      ],
+      "settings": {
+        "gym": "Pulleys at shoulder height, cables crossed"
+      }
+    },
+    {
+      "id": "hip-thrust",
+      "name": "Hip thrust",
+      "load": "lbs",
+      "perSide": false,
+      "alternatives": [],
+      "settings": {}
+    },
+    {
+      "id": "cable-lateral-raise",
+      "name": "Cable lateral raise",
+      "load": "lbs",
+      "perSide": true,
+      "alternatives": [],
+      "settings": {
+        "gym": "One below 14, cable behind the back, start with right"
+      }
+    },
+    {
+      "id": "seated-leg-curl",
+      "name": "Seated leg curl",
+      "load": "lbs",
+      "perSide": false,
+      "alternatives": [],
+      "settings": {
+        "gym": "Back 6, leg pad L, -1"
+      }
+    },
+    {
+      "id": "hanging-knee-raise",
+      "name": "Hanging knee raise",
+      "load": "bodyweight",
+      "perSide": false,
+      "alternatives": [],
+      "settings": {}
+    },
+    {
+      "id": "leg-press",
+      "name": "Leg press",
+      "load": "lbs",
+      "perSide": false,
+      "alternatives": [],
+      "settings": {
+        "gym": "Set at 3 showing"
+      }
+    },
+    {
+      "id": "dumbbell-incline-press",
+      "name": "Dumbbell incline press",
+      "load": "dumbbells-per-hand",
+      "perSide": false,
+      "alternatives": [],
+      "settings": {}
+    },
+    {
+      "id": "seated-machine-row",
+      "name": "Seated machine row",
+      "load": "lbs",
+      "perSide": false,
+      "alternatives": [],
+      "settings": {
+        "gym": "Chest pad 7, seat 7"
+      }
+    },
+    {
+      "id": "bulgarian-split-squat",
+      "name": "Bulgarian split squat, dumbbells at sides",
+      "load": "dumbbells-per-hand",
+      "perSide": true,
+      "alternatives": [],
+      "settings": {}
+    },
+    {
+      "id": "bayesian-cable-curl",
+      "name": "Bayesian cable curl",
+      "load": "lbs",
+      "perSide": false,
+      "alternatives": [],
+      "settings": {
+        "gym": "Set at 14"
+      }
+    },
+    {
+      "id": "cable-chest-fly",
+      "name": "Cable chest fly",
+      "load": "lbs",
+      "perSide": false,
+      "alternatives": [],
+      "settings": {
+        "gym": "12 visible"
+      }
+    },
+    {
+      "id": "cable-woodchop",
+      "name": "Cable woodchop, high to low",
+      "load": "lbs",
+      "perSide": true,
+      "alternatives": [
+        "russian-twist"
+      ],
+      "settings": {}
+    },
+    {
+      "id": "face-pull",
+      "name": "Face pull",
+      "load": "lbs",
+      "perSide": false,
+      "alternatives": [],
+      "settings": {}
+    },
+    {
+      "id": "russian-twist",
+      "name": "Russian twist",
+      "load": "lbs",
+      "perSide": false,
+      "alternatives": [],
+      "settings": {}
+    },
+    {
+      "id": "dumbbell-shoulder-press",
+      "name": "Dumbbell shoulder press",
+      "load": "dumbbells-per-hand",
+      "perSide": false,
+      "alternatives": [],
+      "settings": {}
+    },
+    {
+      "id": "overhead-cable-triceps-extension",
+      "name": "Overhead cable triceps extension",
+      "load": "lbs",
+      "perSide": false,
+      "alternatives": [],
+      "settings": {
+        "gym": "Set at 10"
+      }
+    },
+    {
+      "id": "bicycle-crunch",
+      "name": "Bicycle crunch",
+      "load": "bodyweight",
+      "perSide": false,
+      "alternatives": [],
+      "settings": {}
+    },
+    {
+      "id": "walking-lunge",
+      "name": "Walking lunge",
+      "load": "dumbbells-per-hand",
+      "perSide": false,
+      "alternatives": [],
+      "settings": {}
+    },
+    {
+      "id": "lying-leg-raise",
+      "name": "Leg raise",
+      "load": "bodyweight",
+      "perSide": false,
+      "alternatives": [],
+      "settings": {}
+    },
+    {
+      "id": "russian-twist-hold",
+      "name": "Russian twist hold",
+      "load": "bodyweight",
+      "perSide": false,
+      "alternatives": [],
+      "settings": {}
+    },
+    {
+      "id": "calf-raise",
+      "name": "Standing calf raise",
+      "load": "bodyweight",
+      "perSide": false,
+      "alternatives": [],
+      "settings": {}
+    },
+    {
+      "id": "front-bar-raise",
+      "name": "Front bar raise, close to body",
+      "load": "lbs",
+      "perSide": false,
+      "alternatives": [],
+      "settings": {}
+    },
+    {
+      "id": "dumbbell-lateral-raise",
+      "name": "Dumbbell lateral raise",
+      "load": "dumbbells-per-hand",
+      "perSide": false,
+      "alternatives": [],
+      "settings": {}
+    },
+    {
+      "id": "dumbbell-triceps-kickback",
+      "name": "Dumbbell triceps kickback",
+      "load": "dumbbells-per-hand",
+      "perSide": false,
+      "alternatives": [],
+      "settings": {}
+    },
+    {
+      "id": "seated-dumbbell-curl",
+      "name": "Seated dumbbell curl",
+      "load": "dumbbells-per-hand",
+      "perSide": false,
+      "alternatives": [],
+      "settings": {}
+    },
+    {
+      "id": "bench-dip",
+      "name": "Bench dip",
+      "load": "bodyweight",
+      "perSide": false,
+      "alternatives": [],
+      "settings": {}
+    },
+    {
+      "id": "shoulder-shrug",
+      "name": "Shoulder shrug",
+      "load": "lbs",
+      "perSide": false,
+      "alternatives": [],
+      "settings": {}
+    },
+    {
+      "id": "hammer-curl",
+      "name": "Hammer curl",
+      "load": "dumbbells-per-hand",
+      "perSide": false,
+      "alternatives": [],
+      "settings": {}
+    }
+  ],
+  "workouts": [
+    {
+      "id": "main",
+      "name": "Full body",
+      "weeklyTarget": 3,
+      "days": [
+        {
+          "id": "day-1",
+          "name": "Day 1",
+          "supersets": [
+            {
+              "a": {
+                "exercise": "barbell-squat",
+                "sets": 3,
+                "reps": [
+                  5,
+                  8
+                ]
+              },
+              "b": {
+                "exercise": "lat-pulldown",
+                "sets": 3,
+                "reps": [
+                  8,
+                  12
+                ]
+              }
+            },
+            {
+              "a": {
+                "exercise": "flat-bench-press",
+                "sets": 3,
+                "reps": [
+                  5,
+                  8
+                ]
+              },
+              "b": {
+                "exercise": "preacher-curl",
+                "sets": 3,
+                "reps": [
+                  10,
+                  15
+                ]
+              }
+            },
+            {
+              "a": {
+                "exercise": "leg-extension",
+                "sets": 3,
+                "reps": [
+                  10,
+                  15
+                ]
+              },
+              "b": {
+                "exercise": "calf-raise-leg-press",
+                "sets": 3,
+                "reps": [
+                  10,
+                  15
+                ]
+              }
+            },
+            {
+              "a": {
+                "exercise": "cable-crunch",
+                "sets": 3,
+                "reps": [
+                  12,
+                  15
+                ]
+              },
+              "b": {
+                "exercise": "one-arm-reverse-grip-pushdown",
+                "sets": 3,
+                "reps": [
+                  10,
+                  15
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "day-2",
+          "name": "Day 2",
+          "supersets": [
+            {
+              "a": {
+                "exercise": "romanian-deadlift",
+                "sets": 3,
+                "reps": [
+                  6,
+                  10
+                ]
+              },
+              "b": {
+                "exercise": "machine-shoulder-press",
+                "sets": 3,
+                "reps": [
+                  8,
+                  12
+                ]
+              }
+            },
+            {
+              "a": {
+                "exercise": "banded-wide-grip-pull-up",
+                "sets": 3,
+                "reps": [
+                  6,
+                  10
+                ]
+              },
+              "b": {
+                "exercise": "cable-reverse-fly",
+                "sets": 3,
+                "reps": [
+                  12,
+                  15
+                ]
+              }
+            },
+            {
+              "a": {
+                "exercise": "hip-thrust",
+                "sets": 3,
+                "reps": [
+                  8,
+                  12
+                ]
+              },
+              "b": {
+                "exercise": "cable-lateral-raise",
+                "sets": 3,
+                "reps": [
+                  12,
+                  15
+                ]
+              }
+            },
+            {
+              "a": {
+                "exercise": "seated-leg-curl",
+                "sets": 3,
+                "reps": [
+                  10,
+                  15
+                ]
+              },
+              "b": {
+                "exercise": "hanging-knee-raise",
+                "sets": 3,
+                "reps": [
+                  8,
+                  15
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "day-3",
+          "name": "Day 3",
+          "supersets": [
+            {
+              "a": {
+                "exercise": "leg-press",
+                "sets": 3,
+                "reps": [
+                  8,
+                  12
+                ]
+              },
+              "b": {
+                "exercise": "calf-raise-leg-press",
+                "sets": 3,
+                "reps": [
+                  10,
+                  15
+                ]
+              }
+            },
+            {
+              "a": {
+                "exercise": "dumbbell-incline-press",
+                "sets": 3,
+                "reps": [
+                  8,
+                  12
+                ]
+              },
+              "b": {
+                "exercise": "seated-machine-row",
+                "sets": 3,
+                "reps": [
+                  8,
+                  12
+                ]
+              }
+            },
+            {
+              "a": {
+                "exercise": "bulgarian-split-squat",
+                "sets": 3,
+                "reps": [
+                  8,
+                  12
+                ]
+              },
+              "b": {
+                "exercise": "bayesian-cable-curl",
+                "sets": 3,
+                "reps": [
+                  10,
+                  15
+                ]
+              }
+            },
+            {
+              "a": {
+                "exercise": "cable-chest-fly",
+                "sets": 3,
+                "reps": [
+                  12,
+                  15
+                ]
+              },
+              "b": {
+                "exercise": "cable-woodchop",
+                "sets": 3,
+                "reps": [
+                  10,
+                  15
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tarik",
+      "name": "Tarik",
+      "weeklyTarget": null,
+      "days": [
+        {
+          "id": "lower",
+          "name": "Lower",
+          "supersets": [
+            {
+              "a": {
+                "exercise": "barbell-squat",
+                "sets": 2,
+                "reps": [
+                  5,
+                  8
+                ]
+              },
+              "b": {
+                "exercise": "bicycle-crunch",
+                "sets": 2,
+                "reps": [
+                  20,
+                  20
+                ]
+              }
+            },
+            {
+              "a": {
+                "exercise": "walking-lunge",
+                "sets": 2,
+                "reps": [
+                  10,
+                  10
+                ]
+              },
+              "b": {
+                "exercise": "lying-leg-raise",
+                "sets": 2,
+                "reps": [
+                  15,
+                  15
+                ]
+              }
+            },
+            {
+              "a": {
+                "exercise": "seated-leg-curl",
+                "sets": 2,
+                "reps": [
+                  10,
+                  15
+                ]
+              },
+              "b": {
+                "exercise": "russian-twist-hold",
+                "sets": 2,
+                "reps": [
+                  20,
+                  20
+                ]
+              }
+            },
+            {
+              "a": {
+                "exercise": "calf-raise",
+                "sets": 2,
+                "reps": [
+                  30,
+                  30
+                ]
+              },
+              "b": {
+                "exercise": "leg-extension",
+                "sets": 2,
+                "reps": [
+                  12,
+                  12
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "upper",
+          "name": "Upper",
+          "supersets": [
+            {
+              "a": {
+                "exercise": "front-bar-raise",
+                "sets": 2,
+                "reps": [
+                  10,
+                  10
+                ]
+              },
+              "b": {
+                "exercise": "dumbbell-lateral-raise",
+                "sets": 2,
+                "reps": [
+                  10,
+                  10
+                ]
+              }
+            },
+            {
+              "a": {
+                "exercise": "dumbbell-shoulder-press",
+                "sets": 2,
+                "reps": [
+                  10,
+                  10
+                ]
+              },
+              "b": {
+                "exercise": "dumbbell-triceps-kickback",
+                "sets": 2,
+                "reps": [
+                  12,
+                  12
+                ]
+              }
+            },
+            {
+              "a": {
+                "exercise": "seated-dumbbell-curl",
+                "sets": 2,
+                "reps": [
+                  12,
+                  12
+                ]
+              },
+              "b": {
+                "exercise": "bench-dip",
+                "sets": 2,
+                "reps": [
+                  17,
+                  20
+                ]
+              }
+            },
+            {
+              "a": {
+                "exercise": "shoulder-shrug",
+                "sets": 2,
+                "reps": [
+                  12,
+                  12
+                ]
+              },
+              "b": {
+                "exercise": "hammer-curl",
+                "sets": 2,
+                "reps": [
+                  12,
+                  12
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

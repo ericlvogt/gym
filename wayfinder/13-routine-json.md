@@ -20,3 +20,12 @@ It holds:
 - the Tarik Workout's Days, as far as the old log shows them.
 
 Eric reviews it.
+
+## Progress
+
+- **2026-11-29, written:** [routine.json](../routine.json) has 39 Exercises.
+  - 23 are in routine v2.
+  - 4 are old Exercises with no Day: face pull, Russian twist, dumbbell shoulder press and overhead triceps extension. The dumbbell shoulder press is also on Tarik's Upper Day.
+  - 12 are new from the Tarik block.
+  - Tarik's Days are paired into Supersets following the blank-line groups in the log, at 2 sets, with rep ranges taken from what was logged.
+- **Waiting on Eric's review.** Guesses to check are listed in the conversation and below.
