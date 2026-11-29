@@ -50,6 +50,13 @@ button[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg)
 .stepper .u { display: block; font-family: var(--body); font-size: .75rem; font-weight: 500; color: var(--muted); }
 .stepper button { font-size: 1.4rem; padding: 0; }
 .exname { all: unset; cursor: pointer; border-bottom: 2px dotted var(--muted); } .exname:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; } .exname .caret { font-size: .7em; color: var(--muted); }
+.b-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.b-tab { display: grid; gap: 2px; text-align: left; font-weight: 500; position: relative; }
+.b-tab .dot { position: absolute; top: 8px; right: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.b-tab[aria-pressed="true"] .dot { background: var(--accent-fg); }
+.b-col { display: flex; flex-direction: column; min-height: 46vh; }
+.b-bottom { margin-top: auto; }
+.b-tips { border-top: 1px solid var(--line); padding-top: 8px; display: grid; gap: 4px; font-size: .88rem; }
 .calls { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
 .tips ul, .tips ol { margin: 0; padding-left: 1.1em; display: grid; gap: 3px; }
 .tips h3 { font-size: .95rem; text-transform: uppercase; color: var(--muted); }
@@ -118,6 +125,7 @@ const LAST = { "barbell-squat": [45, 6], "lat-pulldown": [130, 10], "flat-bench-
   "hip-thrust": [70, 12], "cable-lateral-raise": [10, 12], "dumbbell-lateral-raise": [10, 12], "seated-leg-curl": [80, 15], "hanging-knee-raise": [0, 12],
   "leg-press": [180, 10], "dumbbell-incline-press": [45, 8], "seated-machine-row": [100, 10], "bulgarian-split-squat": [15, 10], "bayesian-cable-curl": [22.5, 12],
   "cable-chest-fly": [15, 12], "cable-woodchop": [25, 12], "russian-twist": [10, 15] };
+const NOTES = {}; /* notes Eric adds, kept per Exercise so they show every time it comes up */
 const VARIANTS = { a: "Focus card", b: "Superset board", c: "Day checklist" };
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmt = (s) => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
@@ -155,7 +163,7 @@ function unit(id) { const l = EX[id].load; return l === "dumbbells-per-hand" ? "
 /* ---------- actions ---------- */
 function logSet() {
   const i = ssIdx(), st = nextStep(); if (!st) return;
-  logOf(i, st.p).push({ w: S.pending.w, r: S.pending.r });
+  logOf(i, st.p).push({ w: S.pending.w, r: S.pending.r }); S.view = null;
   const second = parts(i)[1];
   if (st.p === second) { S.restEnd = Date.now() + REST * 1000 / speed; S.cue1Fired = false; S.cue0Fired = false; }
   if (ssDone(i)) S.phase = "calls";
@@ -219,7 +227,8 @@ function callsHTML(i) {
 }
 function tipsHTML(id) {
   const t = EX[id].tips;
-  return `<div class="tips">${t.notes.length ? `<h3>Your notes</h3><ul>${t.notes.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+  const mine = [...(NOTES[id] || []), ...t.notes];
+  return `<div class="tips">${mine.length ? `<h3>Your notes</h3><ul>${mine.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
     ${(t.setup || []).length ? `<h3>Setup</h3><ol>${t.setup.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}
     ${t.cues.length ? `<h3>Cues</h3><ul>${t.cues.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="muted small">No tips yet.</p>`}
     ${Object.keys(EX[id].settings).length ? `<h3>Settings</h3><ul>${Object.entries(EX[id].settings).map(([k, v]) => `<li>${k === "gym" ? "Gym" : "Office"}: ${esc(v)}</li>`).join("")}</ul>` : ""}</div>`;
@@ -268,25 +277,33 @@ function renderA() {
 
 /* ---------- variant B: superset board ---------- */
 function renderB() {
-  const i = ssIdx(), st = nextStep();
+  const i = ssIdx(), st = nextStep(), [f, s] = parts(i);
+  const view = S.view && st ? S.view : st ? st.p : f;
   const strip = `<div class="b-strip">${S.order.map((j) => `<button class="${j === i ? "cur" : ssDone(j) ? "fin" : ""}" data-pick="${j}">${j + 1}<br>${esc(EX[S.day.supersets[j].a.exercise].name.split(" ").slice(-1)[0])}</button>`).join("")}</div>`;
+  const tab = (p) => { const id = exId(i, p), n = logOf(i, p).length, sets = ssObj(i)[p].sets;
+    return `<button data-view="${p}" aria-pressed="${p === view}" class="b-tab">${st && st.p === p ? '<span class="dot" aria-label="active"></span>' : ""}<span><b>${p.toUpperCase()}</b> ${esc(EX[id].name)}</span><span class="small">${isReady(i, p) ? n + "/" + sets + " sets" : "Set up"}</span></button>`; };
+  const setupBlock = (p) => { const id = exId(i, p), w = loadFor(i, p), set = EX[id].settings.gym, steps = EX[id].tips.setup;
+    return `${stepFor(id) ? `<div><span class="muted small">Load</span><div class="mono" style="font-size:1.7rem;font-weight:700">${w}<span class="muted small" style="font-family:var(--body)"> ${unit(id)}</span></div></div>` : `<div class="muted small">${unit(id)}</div>`}
+      ${set ? `<div class="small"><b>Settings:</b> ${esc(set)}</div>` : ""}
+      ${steps.length ? `<ol class="small" style="margin:0;padding-left:1.2em;display:grid;gap:3px">${steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}`; };
+  const inlineTips = (id) => { const notes = [...(NOTES[id] || []), ...EX[id].tips.notes], cues = EX[id].tips.cues.slice(0, 3);
+    return `<div class="tips b-tips">${notes.length ? `<h3>Your notes</h3><ul>${notes.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${cues.length ? `<h3>Cues</h3><ul>${cues.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div>`; };
   const col = (p) => { const id = exId(i, p), sets = ssObj(i)[p].sets, l = logOf(i, p), on = st && st.p === p;
-    if (!isReady(i, p)) { const w = loadFor(i, p), set = EX[id].settings.gym, steps = EX[id].tips.setup;
-      return `<div class="b-col ${on ? "on" : ""}"><span class="chip">${p.toUpperCase()} · Set up</span><h3>${nameHTML(i, p)}</h3>
-        ${stepFor(id) ? `<div><span class="muted small">Load</span><div class="mono" style="font-size:1.7rem;font-weight:700">${w}<span class="muted small" style="font-family:var(--body)"> ${unit(id)}</span></div></div>` : `<div class="muted small">${unit(id)}</div>`}
-        ${set ? `<div class="small"><b>Settings:</b> ${esc(set)}</div>` : ""}
-        ${steps.length ? `<ol class="small" style="margin:0;padding-left:1.2em;display:grid;gap:3px">${steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}
-        <button class="primary" data-ready="${i}${p}">Set up ✓</button>
-        <div class="row">${altButton(p)}</div></div>`; }
-    return `<div class="b-col ${on ? "on" : ""}"><span class="chip">${p.toUpperCase()} · ${ssObj(i)[p].reps.join("–")}</span><h3>${nameHTML(i, p)}</h3>
+    if (!isReady(i, p)) return `<div class="b-col ${on ? "on" : ""}"><span class="chip">${p.toUpperCase()} · Set up</span><h3>${nameHTML(i, p)}</h3>${setupBlock(p)}
+      <button class="primary b-bottom" data-ready="${i}${p}">Set up ✓</button></div>`;
+    return `<div class="b-col ${on ? "on" : ""}"><span class="chip">${p.toUpperCase()} · ${sets} × ${ssObj(i)[p].reps.join("–")}</span><h3>${nameHTML(i, p)}</h3>
       ${Array.from({ length: sets }, (_, k) => { const x = l[k]; const cur = on && st.k === k;
-        return `<div class="b-set ${x ? "d" : cur ? "c" : ""}"><span>${k + 1}</span><span>${x ? (stepFor(id) ? x.w + "×" : "") + x.r + " ✓" : cur ? (stepFor(id) ? S.pending.w + "×" : "") + S.pending.r : "—"}</span></div>`; }).join("")}
-      <div class="row">${altButton(p)}<button class="ghost small" data-sheet="tips-${p}">How to</button></div></div>`; };
-  const [f, s] = parts(i);
+        return `<div class="b-set ${x ? "d" : cur ? "c" : ""}"><span>Set ${k + 1}</span><span>${x ? (stepFor(id) ? x.w + " × " : "") + x.r + " ✓" : cur ? (stepFor(id) ? S.pending.w + " × " : "") + S.pending.r : "—"}</span></div>`; }).join("")}
+      ${inlineTips(id)}
+      <div class="row b-bottom"><button class="ghost small" data-sheet="setup-${p}">Setup</button><button class="ghost small" data-sheet="tips-${p}">How to</button><button class="ghost small" data-sheet="note-${p}">+ Note</button></div></div>`; };
+  const logPanel = S.phase === "calls" ? `<div class="panel"><h2>Next time?</h2>${callsHTML(i)}</div>`
+    : !isReady(i, st.p) ? `<div class="panel"><p class="muted small" style="text-align:center">Load the weight and set up ${esc(EX[exId(i, st.p)].name)}, then tap Set up ✓ to start logging reps.</p></div>`
+    : `<div class="panel">${view !== st.p ? `<p class="small muted" style="text-align:center">Logging ${st.p.toUpperCase()}: ${esc(EX[exId(i, st.p)].name)}, set ${st.k + 1}</p>` : ""}${stepperHTML(exId(i, st.p))}<button class="primary big-check" data-act="log">✓ Log ${st.p.toUpperCase()} set ${st.k + 1}</button></div>`;
   return headerHTML("", false) + strip + `<div class="panel">${timerHTML()}</div>
-    <div class="b-cols">${col(f)}${col(s)}</div>
+    <div class="b-tabs">${tab(f)}${tab(s)}</div>
+    ${col(view)}
     <div class="row" style="justify-content:center"><button class="ghost small" data-act="swap" ${logOf(i, "a").length || logOf(i, "b").length ? "disabled" : ""}>⇄ Swap A/B</button></div>
-    ${S.phase === "calls" ? `<div class="panel"><h2>Next time?</h2>${callsHTML(i)}</div>` : !isReady(i, st.p) ? `<div class="panel"><p class="muted small" style="text-align:center">Load the weight and set up ${esc(EX[exId(i, st.p)].name)}, then tap Set up ✓ to start logging reps.</p></div>` : `<div class="panel">${stepperHTML(exId(i, st.p))}<button class="primary big-check" data-act="log">✓ Log ${st.p.toUpperCase()} set ${st.k + 1}</button></div>`}`;
+    ${logPanel}`;
 }
 
 /* ---------- variant C: day checklist ---------- */
@@ -316,6 +333,14 @@ function sheetHTML() {
         return `<div class="ss-row"><b class="mono">${j + 1}</b><span>${esc(EX[exId(j, "a")].name)}<br><span class="muted small">${esc(EX[exId(j, "b")].name)}</span></span>${ssDone(j) ? '<span class="chip">Done</span>' : j === ssIdx() ? '<span class="chip go">Now</span>' : `<button class="small" data-pick="${j}">Do next</button>`}</div>`; }).join("");
   } else if (S.sheet.startsWith("tips-")) {
     const id = exId(ssIdx(), S.sheet.slice(5)); body = `<h2>${esc(EX[id].name)}</h2>${tipsHTML(id)}`;
+  } else if (S.sheet.startsWith("setup-")) {
+    const p = S.sheet.slice(6), id = exId(ssIdx(), p), w = loadFor(ssIdx(), p), set = EX[id].settings.gym, steps = EX[id].tips.setup;
+    body = `<h2>Setup: ${esc(EX[id].name)}</h2>${stepFor(id) ? `<p><span class="muted small">Load</span> <b class="mono">${w} ${unit(id)}</b></p>` : ""}${set ? `<p class="small"><b>Settings:</b> ${esc(set)}</p>` : ""}${steps.length ? `<ol class="small" style="margin:0;padding-left:1.2em;display:grid;gap:3px">${steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : `<p class="muted small">No setup steps yet.</p>`}`;
+  } else if (S.sheet.startsWith("note-")) {
+    const p = S.sheet.slice(5), id = exId(ssIdx(), p);
+    body = `<h2>Note for ${esc(EX[id].name)}</h2><p class="muted small">Saved to this Exercise, so it shows under Your notes every time it comes up.</p>
+      <textarea id="notein" rows="3" style="font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--sunk);color:var(--fg)" placeholder="e.g. Seat one notch lower felt better"></textarea>
+      <button class="primary" data-savenote="${id}">Save note</button>`;
   } else if (S.sheet.startsWith("alt-")) {
     const p = S.sheet.slice(4), base = ssObj()[p].exercise;
     const listed = [base, ...EX[base].alternatives], cur = exId(ssIdx(), p);
@@ -347,12 +372,14 @@ document.addEventListener("input", (e) => { if (e.target.id !== "altq") return; 
 window.addEventListener("hashchange", () => { const v = location.hash.slice(1); if (VARIANTS[v] && v !== variant) { variant = v; render(); } });
 document.addEventListener("keydown", (e) => { if (e.target.closest("input,textarea,[contenteditable]")) return; if (e.key === "ArrowRight") document.getElementById("next").click(); if (e.key === "ArrowLeft") document.getElementById("prev").click(); });
 document.addEventListener("click", (e) => {
-  const t = e.target.closest("[data-act],[data-day],[data-call],[data-pick],[data-sheet],[data-alt],[data-ready],[data-close]"); if (!t) return;
+  const t = e.target.closest("[data-act],[data-day],[data-call],[data-pick],[data-sheet],[data-alt],[data-ready],[data-view],[data-savenote],[data-close]"); if (!t) return;
   if (t.hasAttribute("data-close")) { if (e.target === t || t.tagName === "BUTTON") { S.sheet = null; render(); } return; }
   if (t.dataset.day) { newSession(+t.dataset.day); render(); return; }
   if (t.dataset.call) { const [id, c] = t.dataset.call.split("|"); setCall(id, c); return; }
   if (t.dataset.pick) { chooseNext(+t.dataset.pick); return; }
   if (t.dataset.sheet) { S.sheet = t.dataset.sheet; render(); return; }
+  if (t.dataset.view) { S.view = t.dataset.view; render(); return; }
+  if (t.dataset.savenote) { const v = (document.getElementById("notein") || {}).value || ""; if (v.trim()) (NOTES[t.dataset.savenote] = NOTES[t.dataset.savenote] || []).unshift(v.trim()); S.sheet = null; render(); return; }
   if (t.dataset.ready) { S.ready[t.dataset.ready] = true; render(); return; }
   if (t.dataset.alt) { const [p, id] = t.dataset.alt.split("|"); useAlt(p, id); return; }
   const a = t.dataset.act;
