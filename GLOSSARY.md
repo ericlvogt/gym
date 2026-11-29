@@ -31,4 +31,6 @@
 
 **Alternative**: Another Exercise listed on an Exercise as a ready choice to do instead of it for one Session, for any reason (busy equipment, Location, how he feels). Eric can also pick any other Exercise instead, listed or not. Whatever he does keeps its own history and Calls, and the main Exercise stays the default.
 
+**Exercise note**: A note Eric keeps on an Exercise that shows every time it comes up, unlike a note on one Session.
+
 **Setup**: How to arrange the equipment before an Exercise's first set (pulley height, attachment, bench angle, bar height, band). It applies at any Location; the numbers for one Location's machines are its settings.

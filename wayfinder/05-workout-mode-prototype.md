@@ -32,7 +32,7 @@ Use routine v2 data. Build it for whatever the app scope ticket decides workout 
 
 **Eric chose B, the Superset board.**
 - **Layout:**
-  - Both Exercises of the current Superset sit side by side, each with all its sets.
+  - One Exercise at a time, full width: the active one. A switch at the top shows A and B with their progress (Eric's comment). The board jumps back to the active Exercise after each logged set.
   - A strip of the Day's 4 Supersets runs across the top to jump between them.
   - The 2:00 timer bar sits above the columns, and one weight/reps stepper with a big ✓ logs the highlighted set.
 - **Shared parts, kept:**
@@ -43,3 +43,8 @@ Use routine v2 data. Build it for whatever the app scope ticket decides workout 
 - **Load and Setup first (Eric's comment on the mock-up):** before an Exercise's first set, its column shows the weight to load, its settings and its [Setup](15-equipment-setup.md) steps, with a **Set up ✓** button. Only then does it switch to the sets and the reps stepper.
 
 Prototype source: branch `prototype/workout-mode`, `prototypes/workout-mode-prototype.template.html`. Live mock-up: https://claude.ai/artifact/XXp2JkabwzxgFy56P1WcvE
+- **Later comments from Eric, all applied to the mock-up:**
+  - The **Set up ✓** button is pinned to the bottom of the column.
+  - A **Setup** button brings back the load, settings and setup steps after setup is done.
+  - Eric's notes and the first cues show **inline** under the sets, using the free space.
+  - A **+ Note** button saves a note to the **Exercise**, not the Session, so it shows under Your notes every time that Exercise comes up.

@@ -36,7 +36,8 @@
       "load": "lbs",
       "perSide": false,
       "alternatives": ["dumbbell-shoulder-press"],
-      "settings": { "gym": "Seat at 7" }
+      "settings": { "gym": "Seat at 7" },
+      "notes": ["Remember slow on eccentric"]
     },
     {
       "id": "dumbbell-shoulder-press",
@@ -83,6 +84,7 @@
 - **`perSide`:** true for one-sided Exercises (the reps count per side, logged as one entry).
 - **`reps`:** the target range `[low, high]`.
 - **`settings`:** free text, keyed by Location id.
+- **`notes`:** Eric's standing notes on the Exercise, newest first. Added from workout mode, they show every time the Exercise comes up. This is different from an entry's `note`, which belongs to one Session.
 - **Superset numbers:** a Superset's number is its position in the Day, starting at 1.
 - **`weeklyTarget`:** `null` means no weekly schedule, as for Tarik.
 
