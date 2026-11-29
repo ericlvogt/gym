@@ -72,7 +72,7 @@ Eric runs every Session from a personal Android app installed only on his phone.
 ## Not yet specified
 
 - **The Tarik Workout:** what its Days hold, and whether it gets workout mode or only logging. It has no fixed weekly schedule; its Days are done whenever.
-- **The build:** a Kotlin + Compose app, built from the command line on the laptop (JDK 17 and the SDK still to install) and installed over wireless adb. It includes the routine update and export flows, and the four phone checks from the research: YouTube Music ducks rather than pauses, cues stay on time under Doze, the lock-screen Live Update shows, and the Android 17 audio rules hold. A first real Session at the gym is the acceptance test.
+- **After v1:** the progress and history views (sidelined), the Tarik Workout's workout mode, and later releases.
 
 ## Out of scope
 

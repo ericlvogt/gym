@@ -5,7 +5,7 @@ parent: map
 labels: [wayfinder:prototype]
 status: open
 assignee: claude
-blocked_by: [05]
+blocked_by: [05, 16]
 ---
 
 ## Question
@@ -30,3 +30,4 @@ Link the prototype from this ticket.
     - A Week tab: an example week and a gentle 8-week streak.
     - A Routine tab: sets and rep ranges editable in place, with settings and Alternatives shown.
 - **Waiting on Eric's reaction.**
+- **Sidelined (2026-11-29):** Eric wants workout mode shipped first. This ticket waits until [Build and install workout mode v1](16-build-workout-mode.md) has passed at the gym.

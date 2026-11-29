@@ -1,0 +1,39 @@
+---
+id: 16
+title: Build and install workout mode v1
+parent: map
+labels: [wayfinder:task]
+status: open
+assignee: claude
+blocked_by: [05, 09, 10, 11, 12, 13, 14, 15]
+---
+
+## Question
+
+AFK build, then HITL at the gym. Build the first release of the Android app: **workout mode for the main Workout's 3 Days**. Install it on Eric's Pixel 8 Pro over wireless adb.
+
+Everything it needs is decided:
+- **Stack and install:** [How can Claude build and install a personal Android app on Eric's phone?](09-android-app-feasibility.md). Kotlin + Jetpack Compose, one module, built from the command line, `adb install`. The release keystore is backed up.
+- **Data:** [ADR 0002](../docs/adr/0002-the-app-holds-gym-data.md) and [docs/data-shape.md](../docs/data-shape.md).
+  - `routine.json`, `history.json` and [tips.md](../tips.md) are bundled and loaded on first install.
+  - Room storage on the phone.
+  - An export to `Documents/gym` after each Session.
+  - A "Share my logs" button.
+  - Android backup on.
+  - Routine updates accepted in the app.
+- **Screens:** [How should workout mode look and behave?](05-workout-mode-prototype.md). The Superset board as it stood after Eric's comments: one Exercise with an A/B switch, load and Setup first, editable Setup, inline notes and cues, Exercise notes, tap a name to do something else instead, the Superset strip, Swap before starting, Up / Could up with Next, and End workout.
+- **Timer:** the map's timer notes.
+  - A foreground service.
+  - Cues at 1:30 and 0:00.
+  - The kalimba cue rings 2 and 3 times, ducks YouTube Music, and vibrates.
+  - A lock-screen countdown that is promoted to a Live Update on Android 17.
+- **Colour:** periwinkle `#8F99FB`, as the map's Notes give it.
+
+**Not in v1:**
+- Progress and history views ([How should progress and history look?](06-progress-views-prototype.md) is sidelined).
+- The Tarik Workout.
+- Suggested Calls.
+
+**Acceptance:**
+1. **On the bench:** the research's four phone checks: YouTube Music ducks rather than pauses; cues stay on time under forced Doze; the Live Update shows the countdown; nothing breaks with Android 17 audio hardening on.
+2. **At the gym:** Eric does a real Session start to finish with the screen locked between sets, and the export lands in `Documents/gym`.
