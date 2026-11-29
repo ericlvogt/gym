@@ -29,3 +29,13 @@ Eric reviews it.
   - 12 are new from the Tarik block.
   - Tarik's Days are paired into Supersets following the blank-line groups in the log, at 2 sets, with rep ranges taken from what was logged.
 - **Waiting on Eric's review.** Guesses to check are listed in the conversation and below.
+- **Guesses to check:**
+  1. Bayesian cable curl, logged as two-handed (not per side).
+  2. Romanian deadlift: barbell, in lbs.
+  3. Walking lunges with Tarik: dumbbells, per hand.
+  4. Tarik's hamstring curl counted as the seated leg curl, sharing its history.
+  5. Tarik's calf raise is a standing bodyweight calf raise, separate from the leg-press calf raise.
+  6. "Russian twists ab hold" is its own bodyweight Exercise, separate from the weighted Russian twist.
+  7. "Ab leg raise" is a lying leg raise; "Lat front bar raise" is a front raise with a bar, in lbs; shrugs are in lbs.
+  8. Tarik's Supersets follow the log's blank-line pairs.
+  9. Not added: the dumbbell lateral raise as an Alternative to the cable lateral raise, which the log hints at ("If switching to DBs, drop to 10lbs").
