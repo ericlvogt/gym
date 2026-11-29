@@ -39,7 +39,7 @@ Eric runs every Session from a personal Android app installed only on his phone.
   - Alternatives: any Exercise can list Alternatives that Eric picks instead for one Session; each keeps its own history. Stand-ins came into scope with [What shape do routine.json, history.json and the export share?](12-data-shape.md).
 - **Logging, agreed:** each set is pre-filled with today's target; tap ✓ or adjust it.
 - **Progression, agreed:**
-  - The app doesn't suggest Calls. After every Exercise it offers Up, Could up and Hold, with a Next button beside them. Eric can also set any Call at any time.
+  - The app doesn't suggest Calls. After every Exercise it offers Up and Could up, with a Next button beside them. Picking neither means repeat the same weight and reps (there's no Hold); tapping a picked Call again clears it. Eric can also set any Call at any time.
 - **Consistency view, agreed:** a weekly 3-session view and a gentle week streak, with no badges.
 - **Tips, agreed:** Eric's notes come first, then researched form cues.
 - **History, agreed:**
@@ -63,7 +63,7 @@ Eric runs every Session from a personal Android app installed only on his phone.
 - [Write the form tips for each routine v2 Exercise](08-form-tips.md): [tips.md](../tips.md) has Eric's notes, 2–3 sourced cues and settings by Location for all 23 Exercises.
 - [What shape do routine.json, history.json and the export share?](12-data-shape.md): [docs/data-shape.md](../docs/data-shape.md). Permanent Exercise ids that history follows, one Exercise per movement, a weight and reps per Set, Alternatives instead of archiving, and undated imported Sessions numbered in order.
 - [Write routine.json from routine v2](13-routine-json.md): [routine.json](../routine.json) has 38 Exercises across the main and Tarik Workouts, with Alternatives and settings by Location. Eric reviewed it.
-- [When should the app suggest Up or Could up?](04-progression-rule.md): it doesn't, for now. After each Exercise the app always offers Up / Could up / Hold with a Next button.
+- [When should the app suggest Up or Could up?](04-progression-rule.md): it doesn't, for now. After each Exercise the app always offers Up / Could up with a Next button.
 - [Convert the old log to history.json](14-history-json.md): [history.json](../history.json) holds 71 undated Sessions, rebuilt by `scripts/import_old_log.py`. Eric reviewed every interpretation.
 - [How should workout mode look and behave?](05-workout-mode-prototype.md): B, the Superset board: A and B side by side with all their sets, a strip of the Day's Supersets on top, the timer bar above, and one stepper with ✓. Setup shows before an Exercise's first set.
 

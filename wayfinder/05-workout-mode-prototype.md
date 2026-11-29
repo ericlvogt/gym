@@ -39,7 +39,7 @@ Use routine v2 data. Build it for whatever the app scope ticket decides workout 
   - Swap A/B before a Superset starts.
   - The Day overview for doing another Superset next.
   - Alternatives and How-to sheets.
-  - Up / Could up / Hold with Next after each Superset.
+  - Up / Could up with Next after each Superset. Hold was dropped after Eric's comment: no Call means repeat.
 - **To add in the real app:** the Exercise's Setup, from [Write the equipment setup for each Exercise](15-equipment-setup.md), shown before its first set.
 
 Prototype source: branch `prototype/workout-mode`, `prototypes/workout-mode-prototype.template.html`. Live mock-up: https://claude.ai/artifact/XXp2JkabwzxgFy56P1WcvE

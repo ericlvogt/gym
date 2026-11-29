@@ -36,3 +36,5 @@ Load advice from the old log, which [tips.md](../tips.md) left out:
 **For now the app suggests nothing.** After every Exercise it always shows the three Calls (Up, Could up, Hold) with a Next button beside them. Eric picks a Call, or skips it, and moves on. Setting a Call any other time stays possible.
 
 The rest of this question is ruled out of scope for now and may return as a later effort: suggestion rules, weight steps, rep resets, misses, and catching plateaus such as the leg curl at 80 × 15 for about 8 Sessions. The map's Out of scope section has the line. The Calls history still records everything a later suggestion rule would need.
+
+**Later change (2026-11-29, Eric's comment on the mock-up):** Hold is gone. The app offers only Up and Could up with Next, and no Call means repeat.

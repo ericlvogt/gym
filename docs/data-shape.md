@@ -120,7 +120,7 @@
       "part": "a",
       "insteadOf": null,
       "sets": [{ "weight": 0, "reps": 8, "band": "green, from knees" }],
-      "call": "hold",
+      "call": null,
       "note": "Focus on eccentric"
     }
   ],
@@ -132,7 +132,7 @@
 - **`supersetOrder`:** the Superset numbers in the order Eric did them.
 - **`swapped`:** the Supersets where B was done before A.
 - **`insteadOf`:** set when an Alternative was done in place of the main Exercise.
-- **`call`:** one of `up`, `could-up` or `hold`, or `null` if no Call was set.
+- **`call`:** `up` or `could-up`, or `null` for no Call, which means repeat the same weight and reps. There is no Hold.
 - **Imported Sessions:** `"imported": true`, `"date": null` and `"startedAt": null`, with `seq` giving their order (1 is the oldest). They sort before every dated Session.
 
 ## The files
