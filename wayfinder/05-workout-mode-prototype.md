@@ -50,3 +50,5 @@ Prototype source: branch `prototype/workout-mode`, `prototypes/workout-mode-prot
   - A **+ Note** button saves a note to the **Exercise**, not the Session, so it shows under Your notes every time that Exercise comes up.
   - **Swap A/B** is hidden once either Exercise in the Superset has a logged set.
   - **End workout** sits in the header and takes a second tap to confirm. With sets logged, it ends the Session, saving them; with none, it goes back to the Day picker.
+  - **Edit setup** in the setup column and the Setup sheet: Setup steps (one per line) and the gym settings can be changed. Edits save to the Exercise, like a small routine edit.
+  - The setup column has no "A · Set up" chip; the name and A/B switch say enough.
