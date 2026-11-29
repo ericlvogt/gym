@@ -80,7 +80,7 @@
 ```
 
 **Field notes:**
-- **`load`:** one of `lbs` (the total), `plates-per-side` (the weight loaded on each side of a bar, as Eric counts his RDL), `dumbbells-per-hand`, `bodyweight` or `band`.
+- **`load`:** one of `lbs` (the total), `plates-per-side` (the plates on each side of a bar, not counting the bar, as Eric counts his barbell squat, bench, RDL and hip thrust), `dumbbells-per-hand`, `bodyweight` or `band`.
 - **`perSide`:** true for one-sided Exercises (the reps count per side, logged as one entry).
 - **`reps`:** the target range `[low, high]`.
 - **`settings`:** free text, keyed by Location id.

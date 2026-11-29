@@ -15,7 +15,7 @@
     {
       "id": "barbell-squat",
       "name": "Barbell squat",
-      "load": "lbs",
+      "load": "plates-per-side",
       "perSide": false,
       "alternatives": [],
       "settings": {
@@ -34,7 +34,7 @@
     {
       "id": "flat-bench-press",
       "name": "Flat bench press",
-      "load": "lbs",
+      "load": "plates-per-side",
       "perSide": false,
       "alternatives": [],
       "settings": {
@@ -132,7 +132,7 @@
     {
       "id": "hip-thrust",
       "name": "Hip thrust",
-      "load": "lbs",
+      "load": "plates-per-side",
       "perSide": false,
       "alternatives": [],
       "settings": {}
