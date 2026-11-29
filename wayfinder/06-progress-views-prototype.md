@@ -4,7 +4,7 @@ title: How should progress and history look?
 parent: map
 labels: [wayfinder:prototype]
 status: open
-assignee:
+assignee: claude
 blocked_by: [05]
 ---
 

@@ -37,3 +37,5 @@ Sources added: ACE (back squat, lat pulldown, chest press, leg press, seated row
 - RDL: starting from the rack at mid-thigh.
 - Hip thrust: bench braced, with a bar pad.
 - Safety heights for the squat and bench.
+
+Eric confirmed all eight guesses as written (2026-11-29).
