@@ -1,0 +1,73 @@
+---
+title: Gym tracker and routine v2
+labels: [wayfinder:map]
+status: open
+---
+
+# Gym tracker and routine v2
+
+## Destination
+
+Eric runs every Session from a personal Android app installed only on his phone. It runs workout mode on routine v2: the next set, the 2:00 superset timer, A/B Swap, tips, an overview of the Day and progression Calls. The timer keeps cueing with the screen locked, shows the time to go on the lock screen, and is heard over YouTube Music. The app is built last, once the routine and its behaviour are decided.
+
+*Redrawn 2026-11-29.* The first destination was a Claude artifact. [Check the unknowns on Eric's phone](07-phone-check.md) showed an artifact can't cue with the screen locked, so Eric chose a native app. Where the logs live is open: see [What does the Android app own, and where do the logs live?](10-app-scope.md).
+
+## Notes
+
+- **Domain:** the gym context. Vocabulary is in [gym/GLOSSARY.md](../GLOSSARY.md) and decisions in [gym/docs/adr/](../docs/adr/).
+- **Execution is in scope:** this map carries the build through to a working app on Eric's phone, not only a spec (Eric chose this). Keep the build until the routine and behaviour tickets have closed.
+- **Skills:** call `mattpocock-skills:grilling` and `mattpocock-skills:domain-modeling` for grilling tickets. Rough UI prototypes can still be throwaway artifacts; load `artifact-design` first.
+- **Tracker:** local markdown. This file is the map, and each `NN-*.md` beside it is a child ticket. Ticket frontmatter holds `labels`, `status` (open/closed), `assignee` (the claim) and `blocked_by` (ticket ids). The frontier is every open, unassigned ticket whose `blocked_by` tickets are all closed.
+- **Standing preferences:**
+  - Phone first.
+  - Exactly 3 full-body days a week, with at most 4 Supersets per Day; fewer is fine.
+  - Muscle size first, with strength and general fitness also valued. The routine exists for confidence and mental health: following it is what pulls Eric out of ruts, so consistency beats optimisation.
+  - Routine changes are proposals Eric approves.
+- **Timer, agreed:**
+  - After the second Exercise of a Superset, the timer counts down from 2:00.
+  - At 1:30 left it cues the first Exercise; Eric does it and logs it.
+  - At 0:00 it cues the second Exercise; Eric does it and logs it, and the timer restarts at 2:00.
+  - Rest is always 2:00.
+  - The timer must keep running and still cue with the phone's screen locked; keeping the screen on is not needed.
+  - Cues are a gentle sound, picked by Eric: the kalimba run, ringing at least twice, loud enough to hear over music.
+  - With the screen locked, the lock screen shows the time to go.
+  - Eric usually has YouTube Music playing. The timer must not pause it, and its cues must be heard over it (the music dips while a cue rings).
+- **Ordering, agreed:**
+  - Supersets can be done in any order when equipment is busy, but are never split up.
+  - A/B Swap applies to one Session only.
+- **Logging, agreed:** each set is pre-filled with today's target; tap ✓ or adjust it.
+- **Progression, agreed:**
+  - The app suggests Up or Could up, and Eric confirms it.
+  - Eric can set any Call himself at any time.
+- **Consistency view, agreed:** a weekly 3-session view and a gentle week streak, with no badges.
+- **Tips, agreed:** Eric's notes come first, then researched form cues.
+- **History, agreed:**
+  - The source is `C:\Users\ericl\Downloads\gym-routine.txt`, imported undated and in order.
+  - `W lbs N×(s×r)` means N Sessions of s×r at W.
+  - Dumbbell weight is per hand.
+  - One-sided reps are per side, in one entry.
+  - "Up" and "Could up" in the notes are Calls. Other remarks become notes on the Session they follow.
+
+## Decisions so far
+
+- Where the data lives: the artifact holds the routine and logs, and the repo gets a backup export. See [ADR 0001](../docs/adr/0001-artifact-holds-gym-data.md). *Under review since the redraw.*
+- [What can a claude.ai artifact do on Eric's Android phone?](02-artifact-on-phone.md): yes to saving data (`db`, synced across devices, plus a local outbox for dead zones) and to sound after one tap. No vibration; use a loud sound and a colour flash. Cues are reliable only with the screen on.
+- [What does the evidence say about the routine?](01-routine-evidence.md): the routine is already well balanced and well ordered. Proposals: swap face pull for reverse pec deck, Russian twist for cable woodchop, and the hanging raise for a captain's-chair raise; go back to the overhead triceps extension; add a 4th set of lateral raises and leg curls.
+- [Approve routine v2](03-approve-routine-v2.md): [routine v2](../routine-v2.md) is 3 Days × 4 Supersets, all at 3 sets. Face pull → cable reverse fly, Russian twist → woodchop, dumbbells on split squats. Day 2 regrouped by station. Pushdown and hanging knee raise stay.
+- **Destination redrawn:** from a Claude artifact to a native Android app, because of the phone check below.
+- [Check the unknowns on Eric's phone](07-phone-check.md): saving works on the phone. With the screen locked, neither the Claude app nor Chrome keeps cueing, a page can't make YouTube Music dip, and the lock screen can't show the time to go. Sound pick: kalimba, ringing at least twice.
+
+## Not yet specified
+
+- **Data shape and backup export:** how Workouts, Sessions, Sets and Calls are stored, and how and how often a backup reaches `gym/`. Depends on where the logs live.
+- **History import:** turning the old text log into Sessions. Routine v2 replaced face pulls and Russian twists, and moved Day 2 exercises between Supersets. History should follow the Exercise, not the Superset slot, and the replaced Exercises are kept as archived history.
+- **The Tarik Workout:** what its Days hold, and whether it gets workout mode or only logging.
+- **The build:** building the app and installing it on Eric's phone once the prototypes are agreed, then a first real Session at the gym as the acceptance test.
+
+## Out of scope
+
+- **Installable web app (PWA):** it would hit the same locked-screen limits as a web page, so it doesn't help.
+- **Publishing the app for anyone else**, including the Play Store. It's for Eric's phone only.
+- *(A native app was out of scope until the 2026-11-29 redraw.)*
+- **Splits other than 3-day full body.**
+- **Stand-in exercises when equipment is busy:** Eric reorders whole Supersets instead.
