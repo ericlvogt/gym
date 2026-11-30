@@ -169,16 +169,26 @@ fun Board(vm: AppVm, w: WorkoutState) {
             Column(Modifier.weight(1f)) { H(if (w.practice) "${w.day.name} · practice" else w.day.name, 26); T((if (w.practice) "Nothing is saved · " else "") + "Superset ${i + 1} of ${w.day.supersets.size} · ${w.doneCount()} done", 13, color = P.muted) }
             Btn(if (w.confirmEnd) "Tap again to end" else "End workout", small = true) { if (w.confirmEnd) vm.end() else { w.confirmEnd = true; vm.changed() } }
         }
-        // The Superset strip: the Day overview. Tap one to do it next.
+        // The Superset strip: the Day overview. Tap one to look at it; the current one takes you back.
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             w.order.forEach { j ->
-                val cur = j == i; val fin = w.ssDone(j)
-                Box(Modifier.weight(1f).clip(RoundedCornerShape(10.dp)).background(P.sunk).border(if (cur) 2.dp else 1.dp, if (cur) P.ink else P.line, RoundedCornerShape(10.dp))
-                    .clickable { w.chooseNext(j); vm.changed() }.padding(6.dp), contentAlignment = Alignment.Center) {
+                val cur = j == i; val fin = w.ssDone(j); val looking = w.peek == j
+                Box(Modifier.weight(1f).clip(RoundedCornerShape(10.dp)).background(if (looking) P.soft else P.sunk)
+                    .border(if (cur || looking) 2.dp else 1.dp, if (looking) P.accent else if (cur) P.ink else P.line, RoundedCornerShape(10.dp))
+                    .clickable { w.peek = if (cur) null else j; vm.changed() }.padding(6.dp), contentAlignment = Alignment.Center) {
                     T("${j + 1}\n${vm.store.routine.exercises[w.day.supersets[j].a.exercise]?.name?.split(" ")?.last()}", 12, FontWeight.SemiBold, if (fin) P.done else if (cur) P.ink else P.fg, align = TextAlign.Center)
                 }
             }
         }
+        val peek = w.peek
+        if (peek != null) {
+            Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) { PeekPanel(vm, w, peek) }
+            Panel {
+                if (w.ssDone(peek)) Btn("Back to Superset ${i + 1}", Modifier.fillMaxWidth().heightIn(min = 64.dp), primary = true) { w.peek = null; vm.changed() }
+                else Btn("Do next", Modifier.fillMaxWidth().heightIn(min = 64.dp), primary = true) { w.chooseNext(peek); w.peek = null; vm.changed() }
+            }
+            Spacer(Modifier.height(6.dp))
+        } else {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             if (w.phase == Phase.CALLS) {
                 // The Superset is done: its calls replace the timer and sets. No rest timer runs now.
@@ -205,6 +215,7 @@ fun Board(vm: AppVm, w: WorkoutState) {
         }
         BottomBar(vm, w, i, view)
         Spacer(Modifier.height(6.dp))
+        }
     }
     sheet?.let { Sheet(vm, w, i, it, open = { n -> sheet = n }) { sheet = null } }
 }
@@ -485,5 +496,30 @@ fun Settings(vm: AppVm) {
             CueSoundPanel(vm)
         }
         Btn("Done", Modifier.fillMaxWidth().heightIn(min = 64.dp), primary = true) { vm.settingsOpen = false }
+    }
+}
+
+/** Looking at another Superset from the strip: what was done (and next time's plan), or what's coming. */
+@Composable
+fun PeekPanel(vm: AppVm, w: WorkoutState, j: Int) = Panel {
+    vm.tick
+    val done = w.ssDone(j)
+    H("Superset ${j + 1}", 22)
+    T(when { w.wasSkipped(j) -> "Skipped"; done -> "Done"; w.started(j) -> "In progress"; else -> "Still to come" }, 13, color = P.muted)
+    listOf('a', 'b').forEach { p ->
+        val e = w.ex(j, p); val side = w.ss(j).side(p); val id = e.id; val l = w.logOf(j, p)
+        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(P.sunk).padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            T(e.name, 17, FontWeight.SemiBold)
+            T("${side.sets} × ${side.lo}–${side.hi}${if (e.perSide) " each side" else ""}", 13, color = P.muted, mono = true)
+            if (l.isNotEmpty()) {
+                l.forEachIndexed { k, x -> T("Set ${k + 1}   " + (if (weightStep(e.load) > 0) fmtW(x.weight) + " × " else "") + x.reps, 15, mono = true) }
+                if (w.calls[id] == "up") T("Next time: Up" + (w.nextWeight[id]?.let { " → ${fmtW(it)} ${unitOf(e.load)}" } ?: ""), 14, FontWeight.SemiBold, P.ink)
+                else if (done) T("Next time: repeat", 14, color = P.muted)
+            } else {
+                val (lw, _) = w.loadFor(j, p)
+                if (weightStep(e.load) > 0) T("Load ${fmtW(lw)} ${unitOf(e.load)}", 15, mono = true)
+                vm.store.lastEntry(id)?.let { last -> T("Last time: " + last.sets.joinToString(", ") { (if (weightStep(e.load) > 0) fmtW(it.weight) + "×" else "") + it.reps }, 13, color = P.muted, mono = true) }
+            }
+        }
     }
 }

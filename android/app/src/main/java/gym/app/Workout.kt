@@ -43,6 +43,9 @@ class WorkoutState(val store: Store, val workoutId: String, val day: Day, val pr
     }
     private val history = mutableListOf<Act>()
     private val skipped = mutableSetOf<Int>()
+    fun wasSkipped(i: Int) = i in skipped
+    /** A Superset being looked at from the strip, not the one in progress (null: none). */
+    var peek: Int? = null
     var confirmSkip = false
 
     init { loadPending() }
