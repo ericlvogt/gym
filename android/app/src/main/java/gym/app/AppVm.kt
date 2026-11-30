@@ -1,0 +1,120 @@
+package gym.app
+
+import android.app.Application
+import android.content.Intent
+import android.net.Uri
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.AndroidViewModel
+import org.json.JSONObject
+import java.io.File
+
+/** A routine offered from outside the app, waiting for Eric to accept it. */
+class RoutineUpdate(val routine: Routine, val added: List<String>, val removed: List<String>, val changed: List<String>)
+
+class AppVm(app: Application) : AndroidViewModel(app) {
+    val store = Store(app).also { it.load() }
+    val tips: Map<String, Tip> = Tips.parse(store.asset("tips.md"))
+    var workout by mutableStateOf<WorkoutState?>(null)
+    var update by mutableStateOf<RoutineUpdate?>(null)
+    var message by mutableStateOf<String?>(null)
+    /** Bumped after every change to plain (non-Compose) state so the screen redraws. */
+    var tick by mutableIntStateOf(0)
+    fun changed() { tick++ }
+
+    fun tipFor(id: String) = Tips.forExercise(tips, store.routine.exercises.getValue(id).name)
+    fun setupFor(id: String): List<String> = store.routine.exercises.getValue(id).setup ?: tipFor(id).setup
+
+    fun start(dayId: String) {
+        val main = store.routine.workout("main")
+        val day = main.days.first { it.id == dayId }
+        workout = WorkoutState(store, main.id, day)
+        RestTimerService.begin(getApplication(), day.name)
+        changed()
+    }
+
+    fun logSet() {
+        val w = workout ?: return
+        val end = w.logSet()
+        if (end != null) {
+            val nextI = if (w.phase == Phase.CALLS) w.order.drop(w.pos + 1).firstOrNull { !w.ssDone(it) } else w.cur()
+            val (f, s) = if (nextI != null) w.parts(nextI) else ('a' to 'b')
+            val first = nextI?.let { w.ex(it, f).name } ?: "Next Superset"
+            val second = nextI?.let { w.ex(it, s).name } ?: ""
+            RestTimerService.rest(getApplication(), end, first, second)
+        }
+        if (w.phase == Phase.DONE) finished()
+        changed()
+    }
+
+    fun nextSuperset() { workout?.nextSuperset(); if (workout?.phase == Phase.DONE) finished(); changed() }
+    fun end() { val w = workout ?: return; if (w.setCount() > 0) { w.finish(true); finished() } else { workout = null; RestTimerService.stop(getApplication()) }; changed() }
+    private fun finished() {
+        RestTimerService.stop(getApplication())
+        message = if (store.export() != null) "Saved. The export is in Documents/gym." else "Saved on the phone. The export to Documents/gym failed; use Share my logs."
+    }
+    fun home() { workout = null; changed() }
+
+    fun addNote(id: String, text: String) { if (text.isBlank()) return; store.routine.exercises.getValue(id).notes.add(0, text.trim()); store.save(); changed() }
+    fun saveSetup(id: String, steps: List<String>, gym: String) {
+        val e = store.routine.exercises.getValue(id)
+        e.setup = steps.map { it.trim() }.filter { it.isNotEmpty() }
+        if (gym.isBlank()) e.settings.remove("gym") else e.settings["gym"] = gym.trim()
+        store.save(); changed()
+    }
+
+    fun shareIntent(): Intent? {
+        val uri = store.lastExportUri ?: store.export() ?: return null
+        return Intent.createChooser(Intent(Intent.ACTION_SEND).setType("application/json").putExtra(Intent.EXTRA_STREAM, uri)
+            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION), "Share my logs")
+    }
+
+    /** A routine update shared from a phone chat, opened as a file, or pushed by Claude over adb. */
+    fun offer(text: String?) {
+        if (text.isNullOrBlank()) return
+        try {
+            val o = JSONObject(text)
+            val r = Json.routine(if (o.has("routine")) o.getJSONObject("routine") else o)
+            val old = store.routine
+            val added = r.exercises.keys.filter { it !in old.exercises }.map { r.exercises.getValue(it).name }
+            val removed = old.exercises.keys.filter { it !in r.exercises }.map { old.exercises.getValue(it).name }
+            val changed = mutableListOf<String>()
+            for (w in r.workouts) { val ow = old.workouts.firstOrNull { it.id == w.id }
+                for (d in w.days) { val od = ow?.days?.firstOrNull { it.id == d.id }
+                    if (od == null) { changed += "${w.name}: new ${d.name}"; continue }
+                    val sig = { x: Day -> x.supersets.joinToString { "${it.a.exercise}:${it.a.sets}:${it.a.lo}-${it.a.hi}/${it.b.exercise}:${it.b.sets}:${it.b.lo}-${it.b.hi}" } }
+                    if (sig(d) != sig(od)) changed += "${d.name} changed" } }
+            update = RoutineUpdate(r, added, removed, changed)
+        } catch (e: Exception) { message = "That file isn't a routine the app can read." }
+        changed()
+    }
+    fun offerUri(uri: Uri) = offer(getApplication<Application>().contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() })
+    fun handleIntent(i: Intent?) {
+        if (i == null) return
+        when (i.action) {
+            Intent.ACTION_SEND -> { @Suppress("DEPRECATION") val u = i.getParcelableExtra<Uri>(Intent.EXTRA_STREAM); if (u != null) offerUri(u) else offer(i.getStringExtra(Intent.EXTRA_TEXT)) }
+            Intent.ACTION_VIEW -> i.data?.let { offerUri(it) }
+        }
+    }
+    /** Claude on the laptop can `adb push` a file here: Android/data/gym.app/files/routine-update.json */
+    fun checkPushedUpdate() {
+        val f = File(getApplication<Application>().getExternalFilesDir(null), "routine-update.json")
+        if (f.exists()) offer(f.readText()) else { message = "No routine update waiting."; changed() }
+    }
+    fun acceptUpdate() {
+        val u = update ?: return
+        val old = store.routine
+        for ((id, e) in u.routine.exercises) old.exercises[id]?.let { o ->
+            if (e.notes.isEmpty()) e.notes += o.notes
+            if (e.setup == null) e.setup = o.setup
+        }
+        // Nothing is deleted: Exercises the update leaves out stay, with their history, outside any Day.
+        for ((id, o) in old.exercises) if (id !in u.routine.exercises) u.routine.exercises[id] = o
+        store.routine = u.routine; store.save()
+        File(getApplication<Application>().getExternalFilesDir(null), "routine-update.json").delete()
+        update = null; message = "Routine updated."; changed()
+    }
+    fun declineUpdate() { update = null; changed() }
+}
