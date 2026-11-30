@@ -12,7 +12,7 @@ enum class Phase { SET, CALLS, DONE }
  * possible before a Superset starts; any Exercise can be done instead of the planned one.
  * Every logged set is written to the Store at once, so nothing is lost if the app is killed.
  */
-class WorkoutState(val store: Store, val workoutId: String, val day: Day) {
+class WorkoutState(val store: Store, val workoutId: String, val day: Day, val practice: Boolean = false) {
     val session = Session(
         id = UUID.randomUUID().toString(), workout = workoutId, day = day.id, location = "gym",
         date = LocalDate.now().toString(), startedAt = OffsetDateTime.now().toString(),
@@ -84,7 +84,7 @@ class WorkoutState(val store: Store, val workoutId: String, val day: Day) {
         logOf(i, p) += SetLog(pendingW, pendingR, if (e.load == "band") e.settings["gym"] else null)
         view = null
         var restEnd: Long? = null
-        if (p == parts(i).second) restEnd = SystemClock.elapsedRealtime() + RestClock.REST_MS
+        if (p == parts(i).second) restEnd = SystemClock.elapsedRealtime() + RestClock.restMs
         if (ssDone(i)) phase = Phase.CALLS
         loadPending(); sync()
         return restEnd
@@ -129,6 +129,6 @@ class WorkoutState(val store: Store, val workoutId: String, val day: Day) {
             session.entries += Entry(id, i + 1, p.toString(), if (id != ss(i).side(p).exercise) ss(i).side(p).exercise else null,
                 l.toMutableList(), calls[id], "")
         }
-        if (session.entries.isNotEmpty()) store.upsert(session)
+        if (session.entries.isNotEmpty() && !practice) store.upsert(session)
     }
 }

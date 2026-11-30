@@ -27,10 +27,12 @@ class AppVm(app: Application) : AndroidViewModel(app) {
     fun tipFor(id: String) = Tips.forExercise(tips, store.routine.exercises.getValue(id).name)
     fun setupFor(id: String): List<String> = store.routine.exercises.getValue(id).setup ?: tipFor(id).setup
 
-    fun start(dayId: String) {
+    fun start(dayId: String, practice: Boolean = false, quick: Boolean = false) {
         val main = store.routine.workout("main")
         val day = main.days.first { it.id == dayId }
-        workout = WorkoutState(store, main.id, day)
+        RestClock.restMs = if (practice && quick) 20_000L else 120_000L
+        RestClock.cue1LeftMs = if (practice && quick) 15_000L else 90_000L
+        workout = WorkoutState(store, main.id, day, practice)
         RestTimerService.begin(getApplication(), day.name)
         changed()
     }
@@ -53,6 +55,7 @@ class AppVm(app: Application) : AndroidViewModel(app) {
     fun end() { val w = workout ?: return; if (w.setCount() > 0) { w.finish(true); finished() } else { workout = null; RestTimerService.stop(getApplication()) }; changed() }
     private fun finished() {
         RestTimerService.stop(getApplication())
+        if (workout?.practice == true) { message = "Practice done. Nothing was saved."; return }
         message = if (store.export() != null) "Saved. The export is in Documents/gym." else "Saved on the phone. The export to Documents/gym failed; use Share my logs."
     }
     fun home() { workout = null; changed() }

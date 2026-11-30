@@ -94,6 +94,7 @@ fun Home(vm: AppVm) {
                 T(d.supersets.joinToString(" · ") { s -> "${vm.store.routine.exercises[s.a.exercise]?.name} / ${vm.store.routine.exercises[s.b.exercise]?.name}" }, 13, color = P.muted)
             }
         }
+        PracticePanel(vm)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Btn("Share my logs", Modifier.weight(1f), small = true) { vm.shareIntent()?.let { ctx.startActivity(it) } ?: run { vm.message = "Couldn't make the export."; vm.changed() } }
             Btn("Check for routine update", Modifier.weight(1f), small = true) { vm.checkPushedUpdate() }
@@ -104,8 +105,8 @@ fun Home(vm: AppVm) {
 @Composable
 fun Done(vm: AppVm, w: WorkoutState) = Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.Center) {
     Panel {
-        H(if (w.endedEarly) "Workout ended" else "Day done", 30)
-        T("${w.setCount()} sets logged and saved.", color = P.muted)
+        H(if (w.practice) "Practice done" else if (w.endedEarly) "Workout ended" else "Day done", 30)
+        T(if (w.practice) "${w.setCount()} sets practised. Nothing was saved." else "${w.setCount()} sets logged and saved.", color = P.muted)
         Btn("Back to Days", Modifier.fillMaxWidth(), primary = true) { vm.home() }
     }
 }
@@ -120,13 +121,13 @@ fun RestBar(w: WorkoutState) {
         if (e == null) { Row(verticalAlignment = Alignment.CenterVertically) { T("2:00", 28, FontWeight.Bold, mono = true); Spacer(Modifier.width(12.dp)); T("Rest starts after the second Exercise's set", 13, color = P.muted) } }
         else {
             val left = e - now
-            val due = w.nextStep()?.let { (p, _) -> if (p == w.parts().first) "first Exercise at 1:30" else "second Exercise at 0:00" } ?: "next Superset at 1:30"
+            val due = w.nextStep()?.let { (p, _) -> if (p == w.parts().first) "first Exercise at ${fmt(RestClock.cue1LeftMs)}" else "second Exercise at 0:00" } ?: "next Superset at ${fmt(RestClock.cue1LeftMs)}"
             Row(verticalAlignment = Alignment.CenterVertically) {
-                T(if (left > 0) fmt(left) else "0:00", 28, FontWeight.Bold, if (left <= RestClock.CUE1_LEFT_MS) P.ink else P.fg, mono = true)
+                T(if (left > 0) fmt(left) else "0:00", 28, FontWeight.Bold, if (left <= RestClock.cue1LeftMs) P.ink else P.fg, mono = true)
                 Spacer(Modifier.width(12.dp)); T("Next: $due", 13, color = P.muted)
             }
             Box(Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(99.dp)).background(P.sunk)) {
-                Box(Modifier.fillMaxWidth((left.toFloat() / RestClock.REST_MS).coerceIn(0f, 1f)).fillMaxHeight().background(P.accent))
+                Box(Modifier.fillMaxWidth((left.toFloat() / RestClock.restMs).coerceIn(0f, 1f)).fillMaxHeight().background(P.accent))
             }
         }
     }
@@ -142,7 +143,7 @@ fun Board(vm: AppVm, w: WorkoutState) {
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) { H(w.day.name, 26); T("Superset ${i + 1} of ${w.day.supersets.size} · ${w.doneCount()} done", 13, color = P.muted) }
+            Column(Modifier.weight(1f)) { H(if (w.practice) "${w.day.name} · practice" else w.day.name, 26); T((if (w.practice) "Nothing is saved · " else "") + "Superset ${i + 1} of ${w.day.supersets.size} · ${w.doneCount()} done", 13, color = P.muted) }
             Btn(if (w.confirmEnd) "Tap again to end" else "End workout", small = true) { if (w.confirmEnd) vm.end() else { w.confirmEnd = true; vm.changed() } }
         }
         // The Superset strip: the Day overview. Tap one to do it next.
@@ -326,6 +327,24 @@ fun UpdateDialog(vm: AppVm, u: RoutineUpdate) = Dialog(onDismissRequest = { vm.d
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Btn("Not now", Modifier.weight(1f)) { vm.declineUpdate() }
             Btn("Accept", Modifier.weight(1f), primary = true) { vm.acceptUpdate() }
+        }
+    }
+}
+
+/** Practice runs the whole of workout mode, timer and cues included, without saving any Session. */
+@Composable
+fun PracticePanel(vm: AppVm) {
+    var quick by remember { mutableStateOf(true) }
+    val main = vm.store.routine.workout("main")
+    Panel {
+        H("Practice", 20)
+        T("Try workout mode without saving anything. Notes and setup edits still save.", 13, color = P.muted)
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Btn("Quick rest 0:20", Modifier.weight(1f), pressed = quick, small = true) { quick = true }
+            Btn("Full rest 2:00", Modifier.weight(1f), pressed = !quick, small = true) { quick = false }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            main.days.forEach { d -> Btn(d.name, Modifier.weight(1f), small = true) { vm.start(d.id, practice = true, quick = quick) } }
         }
     }
 }

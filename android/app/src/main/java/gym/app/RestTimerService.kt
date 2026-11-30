@@ -24,8 +24,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 /** What the UI reads to draw the rest countdown. Times are SystemClock.elapsedRealtime() ms. */
 object RestClock {
     val endAt = MutableStateFlow<Long?>(null)
-    const val REST_MS = 120_000L
-    const val CUE1_LEFT_MS = 90_000L
+    /** 2:00 with the first cue at 1:30, or 0:20 with it at 0:15 for a quick practice rest. */
+    @Volatile var restMs = 120_000L
+    @Volatile var cue1LeftMs = 90_000L
 }
 
 /**
@@ -93,10 +94,10 @@ class RestTimerService : Service() {
     private fun startRest(end: Long, first: String, second: String) {
         clearRest()
         RestClock.endAt.value = end
-        wake = getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "gym:rest").apply { acquire(RestClock.REST_MS + 15_000L) }
+        wake = getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "gym:rest").apply { acquire(RestClock.restMs + 15_000L) }
         val now = SystemClock.elapsedRealtime()
-        update("Rest · next: $first at 1:30", "Then $second at 0:00", end)
-        handler.postDelayed({ cue(true); update("Go: $first", "Then $second at 0:00", end) }, (end - RestClock.CUE1_LEFT_MS - now).coerceAtLeast(0))
+        update("Rest · next: $first at ${fmt(RestClock.cue1LeftMs)}", "Then $second at 0:00", end)
+        handler.postDelayed({ cue(true); update("Go: $first", "Then $second at 0:00", end) }, (end - RestClock.cue1LeftMs - now).coerceAtLeast(0))
         handler.postDelayed({ cue(false); update("Go: $second", "$day in progress", null) }, (end - now).coerceAtLeast(0))
         handler.postDelayed({ releaseWake() }, (end - now + 6_000L).coerceAtLeast(0))
     }
