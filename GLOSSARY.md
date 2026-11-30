@@ -8,7 +8,7 @@
 
 **Exercise**: One movement in a Superset, such as "Lat pulldowns", with its own set count and rep range.
 
-**Swap**: Doing B before A inside a Superset during one Session. The routine itself doesn't change. (Not the cooking glossary's Swap, which means a substitute ingredient.)
+**Swap**: Doing B before A inside a Superset during one Session. The routine itself doesn't change. In the app there is no Swap button: whichever Exercise Eric sets up first goes first. (Not the cooking glossary's Swap, which means a substitute ingredient.)
 
 **Session**: One visit to the gym where Eric does one Day of a Workout.
 
@@ -18,7 +18,7 @@
 
 **Call**: Eric's decision, after an Exercise, about what to do next time: Up or Could up. No Call means repeat the same weight and reps. Only Eric sets it; the app doesn't suggest one.
 
-**Up**: A Call that the next Session must increase weight or reps on that Exercise, however Eric feels.
+**Up**: A Call that the next Session must increase the weight on that Exercise, however Eric feels. The app suggests it only when every set reached the top of the rep range.
 
 **Could up**: A Call that the next Session may increase weight or reps if Eric feels good.
 

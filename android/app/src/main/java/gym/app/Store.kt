@@ -56,6 +56,8 @@ class Store(private val ctx: Context) {
         save()
     }
 
+    fun remove(id: String) { if (sessions.removeAll { it.id == id }) save() }
+
     /** Writes Documents/gym/gym-export.json, replacing the last one. Returns its uri, or null on failure. */
     fun export(): Uri? = try {
         val resolver = ctx.contentResolver

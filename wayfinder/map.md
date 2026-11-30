@@ -31,16 +31,17 @@ Eric runs every Session from a personal Android app installed only on his phone.
   - At 0:00 it cues the second Exercise; Eric does it and logs it, and the timer restarts at 2:00.
   - Rest is always 2:00.
   - The timer must keep running and still cue with the phone's screen locked; keeping the screen on is not needed.
-  - Cues are a gentle sound, picked by Eric: the kalimba run, ringing at least twice, loud enough to hear over music.
+  - Cues ring twice at 1:30 and three times at 0:00, and buzz to match. Eric picks the sound in the app: kalimba, soft chime, low bell, wood tok, short tick, or vibrate only.
   - With the screen locked, the lock screen shows the time to go.
   - Eric usually has YouTube Music playing. The timer must not pause it, and its cues must be heard over it (the music dips while a cue rings).
 - **Ordering, agreed:**
   - Supersets can be done in any order when equipment is busy, but are never split up.
-  - A/B Swap applies to one Session only.
+  - Whichever Exercise is set up first goes first in that Superset, for that Session (this replaced the Swap button).
   - Alternatives: any Exercise can list Alternatives that Eric picks instead for one Session; each keeps its own history. Stand-ins came into scope with [What shape do routine.json, history.json and the export share?](12-data-shape.md).
 - **Logging, agreed:** each set is pre-filled with today's target; tap ✓ or adjust it.
 - **Progression, agreed:**
-  - The app doesn't suggest Calls. After every Exercise it offers Up and Could up, with a Next button beside them. Picking neither means repeat the same weight and reps (there's no Hold); tapping a picked Call again clears it. Eric can also set any Call at any time.
+  - Every set aims for the top of the rep range, to failure (Eric, 2026-11-29); the app pre-fills the top of the range.
+  - After each Superset the app offers Up and Could up for both Exercises, with Next. It suggests Up (★) only when every set reached the top of the range. Picking neither means repeat (there's no Hold); tapping a picked Call again clears it. An Up makes next time's weight start one step heavier. Eric can also set any Call at any time.
 - **Consistency view, agreed:** a weekly 3-session view and a gentle week streak, with no badges.
 - **Tips, agreed:** Eric's notes come first, then researched form cues.
 - **History, agreed:**

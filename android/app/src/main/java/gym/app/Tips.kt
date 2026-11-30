@@ -8,7 +8,8 @@ object Tips {
 
     fun parse(md: String): Map<String, Tip> {
         val out = mutableMapOf<String, Tip>()
-        for (blk in md.split(Regex("(?m)^### ")).drop(1)) {
+        // tips.md can have Windows line endings on this PC; the patterns below expect LF only.
+        for (blk in md.replace("\r\n", "\n").split(Regex("(?m)^### ")).drop(1)) {
             val name = blk.substringBefore('\n').trim().lowercase()
             fun part(label: String): List<String> {
                 val m = Regex("""\*\*""" + Regex.escape(label) + """[^\n]*\n((?:(?:- |\d+\. ).*\n?)+)""").find(blk) ?: return emptyList()

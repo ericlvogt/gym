@@ -53,7 +53,7 @@ class RestTimerService : Service() {
 
     private val handler = Handler(Looper.getMainLooper())
     private lateinit var pool: SoundPool
-    private var soundFirst = 0; private var soundSecond = 0
+    private val sounds = mutableMapOf<Pair<String, Boolean>, Int>()
     private var wake: PowerManager.WakeLock? = null
     private var day = "Workout"
     private val attrs = AudioAttributes.Builder()
@@ -65,8 +65,9 @@ class RestTimerService : Service() {
     override fun onCreate() {
         super.onCreate()
         pool = SoundPool.Builder().setMaxStreams(2).setAudioAttributes(attrs).build()
-        soundFirst = pool.load(this, R.raw.cue_first, 1)
-        soundSecond = pool.load(this, R.raw.cue_second, 1)
+        for ((key, _) in Cues.options) for (first in listOf(true, false)) {
+            val id = Cues.res(this, key, first); if (id != 0) sounds[key to first] = pool.load(this, id, 1)
+        }
         getSystemService(NotificationManager::class.java).createNotificationChannel(
             NotificationChannel(CHANNEL, "Rest timer", NotificationManager.IMPORTANCE_DEFAULT).apply {
                 setSound(null, null); enableVibration(false); lockscreenVisibility = Notification.VISIBILITY_PUBLIC
@@ -106,14 +107,16 @@ class RestTimerService : Service() {
     private fun releaseWake() { wake?.let { if (it.isHeld) it.release() }; wake = null }
 
     private fun cue(first: Boolean) {
-        val am = getSystemService(AudioManager::class.java)
-        val focus = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK).setAudioAttributes(attrs).build()
-        am.requestAudioFocus(focus)
-        pool.play(if (first) soundFirst else soundSecond, 1f, 1f, 1, 0, 1f)
-        handler.postDelayed({ am.abandonAudioFocusRequest(focus) }, if (first) 3_100L else 4_200L)
-        val pulses = if (first) 2 else 3
-        val timings = LongArray(pulses * 2) { if (it % 2 == 0) (if (it == 0) 0L else 650L) else 220L }
-        getSystemService(VibratorManager::class.java).defaultVibrator.vibrate(VibrationEffect.createWaveform(timings, -1))
+        android.util.Log.i("GymTimer", "cue " + (if (first) "first" else "second") + " at " + SystemClock.elapsedRealtime() + " (rest ends " + RestClock.endAt.value + ")")
+        val key = Cues.current(this)
+        sounds[key to first]?.let { sid ->
+            val am = getSystemService(AudioManager::class.java)
+            val focus = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK).setAudioAttributes(attrs).build()
+            am.requestAudioFocus(focus)
+            pool.play(sid, 1f, 1f, 1, 0, 1f)
+            handler.postDelayed({ am.abandonAudioFocusRequest(focus) }, if (first) 3_100L else 4_200L)
+        }
+        Cues.vibrate(this, first)
     }
 
     private fun update(title: String, text: String, end: Long?) =

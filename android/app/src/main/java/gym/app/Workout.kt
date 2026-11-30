@@ -30,6 +30,8 @@ class WorkoutState(val store: Store, val workoutId: String, val day: Day, val pr
     var phase = Phase.SET
     var confirmEnd = false
     var endedEarly = false
+    /** The order sets were logged in, so Undo takes back the most recent one. */
+    private val logOrder = mutableListOf<Pair<Int, Char>>()
 
     init { loadPending() }
 
@@ -55,20 +57,30 @@ class WorkoutState(val store: Store, val workoutId: String, val day: Day, val pr
     }
     fun ssDone(i: Int) = nextStep(i) == null
 
-    /** The load to start from: this Session's last set, else last time's set k, else 0 and the bottom of the range. */
+    /**
+     * The set to pre-fill. Reps always aim for the top of the range (Eric trains each set to failure).
+     * Weight: this Session's last set, else last time's top weight, one step heavier if last time's Call was Up.
+     */
     fun loadFor(i: Int, p: Char): Pair<Double, Int> {
-        val id = exId(i, p)
-        logOf(i, p).lastOrNull()?.let { return it.weight to it.reps }
-        val k = logOf(i, p).size
-        val last = store.lastEntry(id)
-        val side = ss(i).side(p)
-        if (last != null) { val x = last.sets.getOrNull(k) ?: last.sets.last(); return x.weight to x.reps }
-        return 0.0 to side.lo
+        val id = exId(i, p); val side = ss(i).side(p); val e = ex(i, p)
+        logOf(i, p).lastOrNull()?.let { return it.weight to side.hi }
+        val last = store.lastEntry(id) ?: return 0.0 to side.hi
+        val top = last.sets.maxOf { it.weight }
+        return (if (last.call == "up") top + weightStep(e.load) else top) to side.hi
     }
+
+    /** Every set of this Exercise reached the top of its rep range: the only time the app suggests Up. */
+    fun hitTop(i: Int, p: Char): Boolean { val side = ss(i).side(p); val l = logOf(i, p)
+        return l.size >= side.sets && l.all { it.reps >= side.hi } }
 
     private fun loadPending() { nextStep()?.let { (p, _) -> val (w, r) = loadFor(cur(), p); pendingW = w; pendingR = r } }
 
-    fun markReady(i: Int, p: Char) { ready += "$i$p" }
+    /** Set up ✓. The first Exercise set up in a Superset becomes its first Exercise (this replaces Swap A/B). */
+    fun markReady(i: Int, p: Char) {
+        if (!touched(i) && p != parts(i).first) { swapped += i; session.swapped.clear(); session.swapped += swapped.map { it + 1 } }
+        ready += "$i$p"; view = null; loadPending()
+    }
+    fun touched(i: Int = cur()) = started(i) || "${i}a" in ready || "${i}b" in ready
 
     fun adjust(weight: Boolean, d: Int) {
         val (p, _) = nextStep() ?: return
@@ -82,12 +94,31 @@ class WorkoutState(val store: Store, val workoutId: String, val day: Day, val pr
         if (!started(i)) session.supersetOrder += i + 1
         val e = ex(i, p)
         logOf(i, p) += SetLog(pendingW, pendingR, if (e.load == "band") e.settings["gym"] else null)
+        logOrder += i to p
         view = null
         var restEnd: Long? = null
         if (p == parts(i).second) restEnd = SystemClock.elapsedRealtime() + RestClock.restMs
         if (ssDone(i)) phase = Phase.CALLS
         loadPending(); sync()
         return restEnd
+    }
+
+    /** Undo is for the current Superset: it takes back its most recent set and puts those numbers back in the stepper. */
+    fun canUndo() = logOrder.lastOrNull()?.first == cur()
+    fun undo() {
+        if (!canUndo()) return
+        val (i, p) = logOrder.removeAt(logOrder.size - 1)
+        val x = logOf(i, p).removeAt(logOf(i, p).size - 1)
+        if (!started(i)) session.supersetOrder.remove(i + 1)
+        phase = Phase.SET; view = p
+        pendingW = x.weight; pendingR = x.reps
+        sync()
+    }
+
+    /** Correct a logged set in place. */
+    fun editSet(i: Int, p: Char, k: Int, weight: Double, reps: Int) {
+        val l = logOf(i, p); if (k !in l.indices) return
+        l[k] = SetLog(weight.coerceAtLeast(0.0), reps.coerceAtLeast(0), l[k].band); sync()
     }
 
     fun toggleCall(exerciseId: String, call: String) { calls[exerciseId] = if (calls[exerciseId] == call) null else call; sync() }
@@ -129,6 +160,7 @@ class WorkoutState(val store: Store, val workoutId: String, val day: Day, val pr
             session.entries += Entry(id, i + 1, p.toString(), if (id != ss(i).side(p).exercise) ss(i).side(p).exercise else null,
                 l.toMutableList(), calls[id], "")
         }
-        if (session.entries.isNotEmpty() && !practice) store.upsert(session)
+        if (practice) return
+        if (session.entries.isNotEmpty()) store.upsert(session) else store.remove(session.id)
     }
 }

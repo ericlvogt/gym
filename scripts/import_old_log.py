@@ -111,7 +111,8 @@ TARIK = [
     ("Ab leg raise", "lying-leg-raise"),
     ("Hamstring curls", "seated-leg-curl"),
     ("Russian twists ab hold", "russian-twist-hold"),
-    ("Calf raise", "calf-raise-leg-press"),
+    # Tarik's calf raise is bodyweight, so it is not the leg-press calf raise (Eric, 2026-11-29).
+    ("Calf raise", "calf-raise"),
     ("Leg extensions", "leg-extension"),
     ("Lat front bar raise (close to body)", "front-bar-raise"),
     ("Dumbbell lat raise", "dumbbell-lateral-raise"),
@@ -402,6 +403,12 @@ def main():
     routine = json.loads((REPO / "routine.json").read_text(encoding="utf-8"))
     text = Path(args.log).read_text(encoding="utf-8-sig")
     sessions = build_sessions(parse_log(text, routine), args.align)
+    # The leg-press calf raise is always weighted (Eric, 2026-11-29). The log's "Weightless 30, 30, 30"
+    # Sessions under that header were the standing bodyweight calf raise, so they move to that Exercise.
+    for s in sessions:
+        for e in s["entries"]:
+            if e["exercise"] == "calf-raise-leg-press" and all(x["weight"] == 0 for x in e["sets"]):
+                e["exercise"] = "calf-raise"
     problems = validate(sessions, routine)
     if problems:
         sys.exit("\n".join(problems))

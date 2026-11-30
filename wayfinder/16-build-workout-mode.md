@@ -47,3 +47,20 @@ Everything it needs is decided:
   - **Not in v1 yet:** restoring a half-done Session's screen after the app is killed (its sets are already saved), and Tarik.
 - **Next:** install over wireless adb, then the four bench checks and a real gym Session.
 - **2026-11-29, installed** on the Pixel 8 Pro over wireless adb. It launches without errors, and notifications and promoted notifications are both granted. A **Practice** mode (nothing saved, optional 0:20 rest) was added so Eric can test without logging. The wireless adb connect port changes each time debugging is turned on, and mDNS discovery didn't find it, so Eric reads the IP:port off the Wireless debugging screen.
+- **2026-11-29, tested on the phone by Claude** (adb taps, screenshots and logs; Eric judges loudness):
+  - **All four bench checks pass:**
+    - Cues fire on time with the screen off and Doze forced: 1:30 within 10 ms and 0:00 within 7 ms on a full 2:00 rest, and the same on 0:20 practice rests.
+    - YouTube Music ducks (the player was turned down, then back up) and doesn't pause.
+    - The notification is promoted to a Live Update with a countdown.
+    - Cues still fire with Android 17 audio hardening set to throw.
+  - **Practice:** a full Day saved nothing (71 Sessions before and after).
+  - **A real Day 2:** saved one Session with 24 sets, the Call, the set-up order and the Exercise done instead, and wrote `Documents/gym/gym-export.json`. That test data was then wiped with `pm clear`.
+- **Eric's first-use changes, all built and checked:**
+  - **Set-up order:** no Swap button; the first Exercise set up goes first. Set up ✓, ✓ Log, Next Superset and Back to Days all sit in a bar pinned to the bottom.
+  - **Undo and fixes:** ↶ Undo takes back the Superset's last set, and tapping a logged set opens Fix set.
+  - **Notes** scroll in their own box.
+  - **Calls replace the timer and sets** at the end of a Superset, under a one-line rest countdown.
+  - **Reps and weight:** reps pre-fill at the top of the range, Up is suggested only when every set hit it, and weight starts one step up after an Up.
+  - **Setup screen** shows the target rep range.
+  - **Cue sound picker** with five sounds or vibrate only.
+- **Calf raise data:** Tarik's calf raise and the log's two "Weightless" Sessions moved to a separate bodyweight `calf-raise`, so the leg-press calf raise is always weighted (latest 250 lb).

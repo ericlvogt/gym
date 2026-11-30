@@ -83,6 +83,7 @@ fun App(vm: AppVm) {
 
 @Composable
 fun Home(vm: AppVm) {
+    vm.tick // redraw whenever the workout changes: its state is plain Kotlin, not Compose state
     val ctx = androidx.compose.ui.platform.LocalContext.current
     val main = vm.store.routine.workout("main")
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -94,6 +95,7 @@ fun Home(vm: AppVm) {
                 T(d.supersets.joinToString(" · ") { s -> "${vm.store.routine.exercises[s.a.exercise]?.name} / ${vm.store.routine.exercises[s.b.exercise]?.name}" }, 13, color = P.muted)
             }
         }
+        CueSoundPanel(vm)
         PracticePanel(vm)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Btn("Share my logs", Modifier.weight(1f), small = true) { vm.shareIntent()?.let { ctx.startActivity(it) } ?: run { vm.message = "Couldn't make the export."; vm.changed() } }
@@ -103,12 +105,14 @@ fun Home(vm: AppVm) {
 }
 
 @Composable
-fun Done(vm: AppVm, w: WorkoutState) = Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.Center) {
-    Panel {
-        H(if (w.practice) "Practice done" else if (w.endedEarly) "Workout ended" else "Day done", 30)
-        T(if (w.practice) "${w.setCount()} sets practised. Nothing was saved." else "${w.setCount()} sets logged and saved.", color = P.muted)
-        Btn("Back to Days", Modifier.fillMaxWidth(), primary = true) { vm.home() }
+fun Done(vm: AppVm, w: WorkoutState) = Column(Modifier.fillMaxSize().padding(14.dp)) {
+    Column(Modifier.weight(1f), verticalArrangement = Arrangement.Center) {
+        Panel {
+            H(if (w.practice) "Practice done" else if (w.endedEarly) "Workout ended" else "Day done", 30)
+            T(if (w.practice) "${w.setCount()} sets practised. Nothing was saved." else "${w.setCount()} sets logged and saved.", color = P.muted)
+        }
     }
+    Panel { Btn("Back to Days", Modifier.fillMaxWidth().heightIn(min = 64.dp), primary = true) { vm.home() } }
 }
 
 @Composable
@@ -135,13 +139,15 @@ fun RestBar(w: WorkoutState) {
 
 @Composable
 fun Board(vm: AppVm, w: WorkoutState) {
+    vm.tick // redraw whenever the workout changes: its state is plain Kotlin, not Compose state
     BackHandler { vm.message = "Use End workout to leave."; vm.changed() }
     var sheet by remember { mutableStateOf<String?>(null) }
     val i = w.cur(); val st = w.nextStep(i); val (f, s) = w.parts(i)
     val view = w.view?.takeIf { st != null } ?: st?.first ?: f
-    LaunchedEffect(w.confirmEnd) { if (w.confirmEnd) { delay(3000); w.confirmEnd = false; vm.changed() } }
+    LaunchedEffect(w.confirmEnd) { if (w.confirmEnd) { delay(4000); w.confirmEnd = false; vm.changed() } }
 
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(Modifier.fillMaxSize().padding(horizontal = 14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Spacer(Modifier.height(4.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) { H(if (w.practice) "${w.day.name} · practice" else w.day.name, 26); T((if (w.practice) "Nothing is saved · " else "") + "Superset ${i + 1} of ${w.day.supersets.size} · ${w.doneCount()} done", 13, color = P.muted) }
             Btn(if (w.confirmEnd) "Tap again to end" else "End workout", small = true) { if (w.confirmEnd) vm.end() else { w.confirmEnd = true; vm.changed() } }
@@ -156,30 +162,69 @@ fun Board(vm: AppVm, w: WorkoutState) {
                 }
             }
         }
-        RestBar(w)
-        // The A/B switch: the active Exercise is marked with a dot.
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            listOf(f, s).forEach { p ->
-                val sel = p == view; val e = w.ex(i, p)
-                Column(Modifier.weight(1f).clip(RoundedCornerShape(10.dp)).background(if (sel) P.accent else P.sunk).border(1.dp, if (sel) P.accent else P.line, RoundedCornerShape(10.dp))
-                    .clickable { w.view = p; vm.changed() }.padding(10.dp)) {
-                    Row { T("${p.uppercaseChar()}${if (st?.first == p) " •" else ""}", 14, FontWeight.Bold, if (sel) P.onAccent else P.fg); Spacer(Modifier.width(6.dp)); T(e.name, 14, color = if (sel) P.onAccent else P.fg) }
-                    T(if (w.isReady(i, p)) "${w.logOf(i, p).size}/${w.ss(i).side(p).sets} sets" else "Set up", 12, color = if (sel) P.onAccent else P.muted)
+        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            if (w.phase == Phase.CALLS) {
+                // The Superset is done: its calls replace the timer and sets.
+                RestLine(w)
+                CallsPanel(vm, w, i)
+            } else {
+                RestBar(w)
+                // The A/B switch. The first Exercise set up becomes the first Exercise of the Superset.
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    listOf(f, s).forEach { p ->
+                        val sel = p == view; val e = w.ex(i, p)
+                        Column(Modifier.weight(1f).clip(RoundedCornerShape(10.dp)).background(if (sel) P.accent else P.sunk).border(1.dp, if (sel) P.accent else P.line, RoundedCornerShape(10.dp))
+                            .clickable { w.view = p; vm.changed() }.padding(10.dp)) {
+                            Row { T("${if (w.touched(i)) (if (p == f) "1st" else "2nd") else p.uppercaseChar().toString()}${if (w.touched(i) && st?.first == p) " •" else ""}", 14, FontWeight.Bold, if (sel) P.onAccent else P.fg); Spacer(Modifier.width(6.dp)); T(e.name, 14, color = if (sel) P.onAccent else P.fg) }
+                            T(if (w.isReady(i, p)) "${w.logOf(i, p).size}/${w.ss(i).side(p).sets} sets" else "Set up", 12, color = if (sel) P.onAccent else P.muted)
+                        }
+                    }
                 }
+                if (!w.touched(i)) T("Set up whichever is free first: it goes first.", 12, color = P.muted, align = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+                ExerciseColumn(vm, w, i, view) { sheet = it }
             }
+            Spacer(Modifier.height(4.dp))
         }
-        ExerciseColumn(vm, w, i, view) { sheet = it }
-        if (!w.started(i)) Btn("⇄ Swap A/B", Modifier.align(Alignment.CenterHorizontally), small = true) { w.swap(); vm.changed() }
-        LogPanel(vm, w, i, view)
-        Spacer(Modifier.height(24.dp))
+        BottomBar(vm, w, i, view)
+        Spacer(Modifier.height(6.dp))
     }
     sheet?.let { Sheet(vm, w, i, it, open = { n -> sheet = n }) { sheet = null } }
 }
 
+/** One-line rest countdown shown above the Calls while the rest keeps running. */
+@Composable
+fun RestLine(w: WorkoutState) {
+    val end by RestClock.endAt.collectAsState()
+    var now by remember { mutableLongStateOf(SystemClock.elapsedRealtime()) }
+    LaunchedEffect(end) { while (true) { now = SystemClock.elapsedRealtime(); delay(250) } }
+    end?.let { e -> val left = e - now
+        T(if (left > 0) "Rest ${fmt(left)} · next Superset at ${fmt(RestClock.cue1LeftMs)}" else "Rest over", 14, FontWeight.SemiBold, P.ink, mono = true) }
+}
+
+@Composable
+fun CallsPanel(vm: AppVm, w: WorkoutState, i: Int) = Panel {
+    vm.tick
+    H("Next time?", 22)
+    T("Pick nothing to repeat the same next time.", 13, color = P.muted)
+    listOf(w.parts(i).first, w.parts(i).second).forEach { p ->
+        val id = w.exId(i, p); val e = w.ex(i, p); val side = w.ss(i).side(p); val top = w.hitTop(i, p)
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            T(e.name, 17, FontWeight.SemiBold)
+            T(w.logOf(i, p).joinToString(", ") { (if (weightStep(e.load) > 0) fmtW(it.weight) + "×" else "") + it.reps } + "  (aim ${side.hi})", 13, color = P.muted, mono = true)
+            if (top) T("You hit ${side.hi} on every set. Up is suggested.", 13, FontWeight.SemiBold, P.ink)
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Btn(if (top && w.calls[id] == null) "Up ★" else "Up", Modifier.weight(1f), pressed = w.calls[id] == "up") { w.toggleCall(id, "up"); vm.changed() }
+                Btn("Could up", Modifier.weight(1f), pressed = w.calls[id] == "could-up") { w.toggleCall(id, "could-up"); vm.changed() }
+            }
+        }
+    }
+}
+
 @Composable
 fun ExerciseColumn(vm: AppVm, w: WorkoutState, i: Int, p: Char, open: (String) -> Unit) {
+    vm.tick // redraw whenever the workout changes: its state is plain Kotlin, not Compose state
     val e = w.ex(i, p); val side = w.ss(i).side(p); val locked = w.logOf(i, p).isNotEmpty()
-    Panel(Modifier.heightIn(min = 320.dp)) {
+    Panel {
         // Tap the name to do something else instead, this Session.
         Text(e.name + if (locked) "" else " ▾", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = P.fg,
             textDecoration = if (locked) null else TextDecoration.Underline,
@@ -188,18 +233,18 @@ fun ExerciseColumn(vm: AppVm, w: WorkoutState, i: Int, p: Char, open: (String) -
             val (lw, _) = w.loadFor(i, p)
             if (weightStep(e.load) > 0) Column { T("Load", 12, color = P.muted); Row(verticalAlignment = Alignment.Bottom) { T(fmtW(lw), 30, FontWeight.Bold, mono = true); T("  " + unitOf(e.load), 13, color = P.muted) } }
             else T(unitOf(e.load), 13, color = P.muted)
+            T("Target: ${side.sets} × ${side.lo}–${side.hi}${if (e.perSide) " each side" else ""}, aiming for ${side.hi} every set", 14, FontWeight.SemiBold)
             e.settings["gym"]?.let { T("Settings: $it", 14) }
             val steps = vm.setupFor(e.id)
             if (steps.isNotEmpty()) Bullets(steps, numbered = true) else T("No setup steps yet.", 13, color = P.muted)
             Btn("Edit setup", small = true) { open("edit:$p") }
-            Spacer(Modifier.weight(1f, fill = false))
-            Btn("Set up ✓", Modifier.fillMaxWidth(), primary = true) { w.markReady(i, p); vm.changed() }
         } else {
             T("${side.sets} × ${side.lo}–${side.hi}${if (e.perSide) " each side" else ""}", 13, color = P.muted)
             val st = w.nextStep(i)
             for (k in 0 until side.sets) {
                 val x = w.logOf(i, p).getOrNull(k); val cur = st?.first == p && st.second == k
-                Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(if (cur) P.soft else P.sunk).padding(horizontal = 10.dp, vertical = 8.dp)) {
+                Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(if (cur) P.soft else P.sunk)
+                    .then(if (x != null) Modifier.clickable { open("fix:$p:$k") } else Modifier).padding(horizontal = 10.dp, vertical = 10.dp)) {
                     T("Set ${k + 1}", 14, color = if (x != null) P.done else if (cur) P.ink else P.fg, modifier = Modifier.weight(1f))
                     val txt = when { x != null -> (if (weightStep(e.load) > 0) fmtW(x.weight) + " × " else "") + x.reps + " ✓"
                         cur -> (if (weightStep(e.load) > 0) fmtW(w.pendingW) + " × " else "") + w.pendingR; else -> "—" }
@@ -207,8 +252,12 @@ fun ExerciseColumn(vm: AppVm, w: WorkoutState, i: Int, p: Char, open: (String) -
                 }
             }
             val tip = vm.tipFor(e.id); val notes = e.notes + tip.notes
-            if (notes.isNotEmpty()) { T("YOUR NOTES", 12, FontWeight.Bold, P.muted); Bullets(notes) }
-            if (tip.cues.isNotEmpty()) { T("CUES", 12, FontWeight.Bold, P.muted); Bullets(tip.cues.take(3)) }
+            if (notes.isNotEmpty() || tip.cues.isNotEmpty())
+                Column(Modifier.fillMaxWidth().heightIn(max = 170.dp).clip(RoundedCornerShape(8.dp)).background(P.sunk).verticalScroll(rememberScrollState()).padding(10.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    if (notes.isNotEmpty()) { T("YOUR NOTES", 12, FontWeight.Bold, P.muted); Bullets(notes) }
+                    if (tip.cues.isNotEmpty()) { T("CUES", 12, FontWeight.Bold, P.muted); Bullets(tip.cues.take(3)) }
+                }
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Btn("Setup", small = true) { open("setup:$p") }; Btn("How to", small = true) { open("how:$p") }; Btn("+ Note", small = true) { open("note:$p") }
             }
@@ -216,33 +265,35 @@ fun ExerciseColumn(vm: AppVm, w: WorkoutState, i: Int, p: Char, open: (String) -
     }
 }
 
+/** Pinned to the bottom: every step's main button is always in the same spot, with Undo beside it. */
 @Composable
-fun LogPanel(vm: AppVm, w: WorkoutState, i: Int, view: Char) {
+fun BottomBar(vm: AppVm, w: WorkoutState, i: Int, view: Char) {
+    vm.tick // redraw whenever the workout changes: its state is plain Kotlin, not Compose state
     val st = w.nextStep(i)
+    @Composable fun Main(label: String, onClick: () -> Unit) = Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        if (w.canUndo()) Btn("↶ Undo", Modifier.heightIn(min = 64.dp)) { w.undo(); vm.changed() }
+        Btn(label, Modifier.weight(1f).heightIn(min = 64.dp), primary = true, onClick = onClick)
+    }
     Panel {
         when {
-            w.phase == Phase.CALLS -> {
-                H("Next time?", 20)
-                listOf(w.parts(i).first, w.parts(i).second).forEach { p ->
-                    val id = w.exId(i, p)
-                    T(w.ex(i, p).name, 15, FontWeight.SemiBold); T("Pick nothing to repeat the same next time.", 12, color = P.muted)
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Btn("Up", Modifier.weight(1f), pressed = w.calls[id] == "up") { w.toggleCall(id, "up"); vm.changed() }
-                        Btn("Could up", Modifier.weight(1f), pressed = w.calls[id] == "could-up") { w.toggleCall(id, "could-up"); vm.changed() }
-                    }
-                }
-                Btn("Next Superset →", Modifier.fillMaxWidth(), primary = true) { vm.nextSuperset() }
-            }
+            w.phase == Phase.CALLS -> Main("Next Superset →") { vm.nextSuperset() }
             st == null -> {}
-            !w.isReady(i, st.first) -> T("Load the weight and set up ${w.ex(i, st.first).name}, then tap Set up ✓ to start logging reps.", 13, color = P.muted, align = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+            !w.isReady(i, view) && w.logOf(i, view).size < w.ss(i).side(view).sets -> {
+                T(if (w.touched(i)) "Load ${w.ex(i, view).name} and set it up." else "Set up whichever Exercise is free: it goes first.", 13, color = P.muted, align = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+                Main("Set up ✓  ${w.ex(i, view).name}") { w.markReady(i, view); vm.changed() }
+            }
+            !w.isReady(i, st.first) -> {
+                T("Next is ${w.ex(i, st.first).name}: set it up first.", 13, color = P.muted, align = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+                Main("Go to ${w.ex(i, st.first).name}") { w.view = st.first; vm.changed() }
+            }
             else -> {
                 val e = w.ex(i, st.first)
-                if (view != st.first) T("Logging ${st.first.uppercaseChar()}: ${e.name}, set ${st.second + 1}", 13, color = P.muted, align = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+                T("${if (st.first == w.parts(i).first) "1st" else "2nd"} · ${e.name} · set ${st.second + 1}", 13, color = if (view != st.first) P.ink else P.muted, align = TextAlign.Center, modifier = Modifier.fillMaxWidth())
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (weightStep(e.load) > 0) Stepper(Modifier.weight(1f), fmtW(w.pendingW), unitOf(e.load)) { d -> w.adjust(true, d); vm.changed() }
                     Stepper(Modifier.weight(1f), w.pendingR.toString(), "reps" + if (e.perSide) " each side" else "") { d -> w.adjust(false, d); vm.changed() }
                 }
-                Btn("✓ Log ${st.first.uppercaseChar()} set ${st.second + 1}", Modifier.fillMaxWidth().heightIn(min = 64.dp), primary = true) { vm.logSet() }
+                Main("✓ Log set ${st.second + 1}") { vm.logSet() }
             }
         }
     }
@@ -264,6 +315,7 @@ fun Field(value: String, onChange: (String) -> Unit, modifier: Modifier = Modifi
 
 @Composable
 fun Sheet(vm: AppVm, w: WorkoutState, i: Int, which: String, open: (String) -> Unit, close: () -> Unit) {
+    vm.tick // redraw whenever the workout changes: its state is plain Kotlin, not Compose state
     val (kind, pc) = which.split(":"); val p = pc[0]; val e = w.ex(i, p)
     Dialog(onDismissRequest = close) {
         Column(Modifier.fillMaxWidth().heightIn(max = 640.dp).clip(RoundedCornerShape(18.dp)).background(P.panel).verticalScroll(rememberScrollState()).padding(16.dp),
@@ -279,6 +331,17 @@ fun Sheet(vm: AppVm, w: WorkoutState, i: Int, which: String, open: (String) -> U
                     Field(q, { q = it }, hint = "Search Exercises")
                     vm.store.routine.exercises.values.filter { it.id !in listed && (q.isBlank() || it.name.contains(q.trim(), ignoreCase = true)) }.sortedBy { it.name }.forEach { x ->
                         Btn(x.name, Modifier.fillMaxWidth(), small = true) { w.doInstead(p, x.id); vm.changed(); close() }
+                    }
+                }
+                "fix" -> {
+                    val k = which.split(":")[2].toInt(); val x = w.logOf(i, p).getOrNull(k)
+                    if (x != null) {
+                        var fw by remember { mutableStateOf(x.weight) }; var fr by remember { mutableStateOf(x.reps) }
+                        H("Fix set ${k + 1}: ${e.name}", 20)
+                        if (weightStep(e.load) > 0) Stepper(Modifier.fillMaxWidth(), fmtW(fw), unitOf(e.load)) { d -> fw = (fw + d * weightStep(e.load)).coerceAtLeast(0.0) }
+                        Stepper(Modifier.fillMaxWidth(), fr.toString(), "reps") { d -> fr = (fr + d).coerceAtLeast(0) }
+                        Btn("Save set ${k + 1}", Modifier.fillMaxWidth(), primary = true) { w.editSet(i, p, k, fw, fr); vm.changed(); close() }
+                        T("To remove the last set instead, use ↶ Undo.", 12, color = P.muted)
                     }
                 }
                 "setup" -> {
@@ -334,6 +397,7 @@ fun UpdateDialog(vm: AppVm, u: RoutineUpdate) = Dialog(onDismissRequest = { vm.d
 /** Practice runs the whole of workout mode, timer and cues included, without saving any Session. */
 @Composable
 fun PracticePanel(vm: AppVm) {
+    vm.tick // redraw whenever the workout changes: its state is plain Kotlin, not Compose state
     var quick by remember { mutableStateOf(true) }
     val main = vm.store.routine.workout("main")
     Panel {
@@ -347,4 +411,17 @@ fun PracticePanel(vm: AppVm) {
             main.days.forEach { d -> Btn(d.name, Modifier.weight(1f), small = true) { vm.start(d.id, practice = true, quick = quick) } }
         }
     }
+}
+
+/** Pick the rest-timer cue. Tapping one plays its 1:30 cue (rings twice); the 0:00 cue rings three times. */
+@Composable
+fun CueSoundPanel(vm: AppVm) = Panel {
+    H("Cue sound", 20)
+    T("Tap one to hear it. The 1:30 cue rings twice, the 0:00 cue three times, and both also buzz.", 13, color = P.muted)
+    Cues.options.chunked(3).forEach { row ->
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            row.forEach { (key, name) -> Btn(name, Modifier.weight(1f), pressed = vm.cueSound == key, small = true) { vm.pickCue(key) } }
+        }
+    }
+    Btn("Play the 0:00 cue", small = true) { vm.previewCue(vm.cueSound, false) }
 }

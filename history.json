@@ -6484,7 +6484,7 @@
           "note": ""
         },
         {
-          "exercise": "calf-raise-leg-press",
+          "exercise": "calf-raise",
           "superset": 3,
           "part": "b",
           "insteadOf": null,
@@ -7075,7 +7075,7 @@
           "note": ""
         },
         {
-          "exercise": "calf-raise-leg-press",
+          "exercise": "calf-raise",
           "superset": 3,
           "part": "b",
           "insteadOf": null,
@@ -7751,7 +7751,7 @@
           "note": ""
         },
         {
-          "exercise": "calf-raise-leg-press",
+          "exercise": "calf-raise",
           "superset": 4,
           "part": "a",
           "insteadOf": null,

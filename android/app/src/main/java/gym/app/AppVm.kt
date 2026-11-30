@@ -24,6 +24,18 @@ class AppVm(app: Application) : AndroidViewModel(app) {
     var tick by mutableIntStateOf(0)
     fun changed() { tick++ }
 
+    /** Cue sound, kept on the phone. "vibrate" means no sound, buzz only. */
+    private val prefs = app.getSharedPreferences("gym", android.content.Context.MODE_PRIVATE)
+    var cueSound by mutableStateOf(prefs.getString("cue", "kalimba") ?: "kalimba")
+    fun pickCue(key: String) { cueSound = key; prefs.edit().putString("cue", key).apply(); previewCue(key, true) }
+    private var preview: android.media.MediaPlayer? = null
+    fun previewCue(key: String, first: Boolean) {
+        preview?.release(); preview = null
+        if (key == "vibrate") { Cues.vibrate(getApplication(), first); return }
+        val id = Cues.res(getApplication(), key, first); if (id == 0) return
+        preview = android.media.MediaPlayer.create(getApplication(), id)?.also { it.start() }
+    }
+
     fun tipFor(id: String) = Tips.forExercise(tips, store.routine.exercises.getValue(id).name)
     fun setupFor(id: String): List<String> = store.routine.exercises.getValue(id).setup ?: tipFor(id).setup
 

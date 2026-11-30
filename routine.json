@@ -300,6 +300,14 @@
       "settings": {}
     },
     {
+      "id": "calf-raise",
+      "name": "Standing calf raise",
+      "load": "bodyweight",
+      "perSide": false,
+      "alternatives": [],
+      "settings": {}
+    },
+    {
       "id": "front-bar-raise",
       "name": "Front bar raise, close to body",
       "load": "lbs",
@@ -663,7 +671,7 @@
             },
             {
               "a": {
-                "exercise": "calf-raise-leg-press",
+                "exercise": "calf-raise",
                 "sets": 2,
                 "reps": [
                   30,
