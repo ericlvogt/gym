@@ -26,7 +26,7 @@ Eric runs every Session from a personal Android app installed only on his phone.
   - Muscle size first, with strength and general fitness also valued. The routine exists for confidence and mental health: following it is what pulls Eric out of ruts, so consistency beats optimisation.
   - Routine changes are proposals Eric approves.
 - **Timer, agreed:**
-  - After the second Exercise of a Superset, the timer counts down from 2:00.
+  - After the second Exercise of a Superset, the timer counts down from 2:00. No rest runs after a Superset's last set; the next Superset starts with setup.
   - At 1:30 left it cues the first Exercise; Eric does it and logs it.
   - At 0:00 it cues the second Exercise; Eric does it and logs it, and the timer restarts at 2:00.
   - Rest is always 2:00.
@@ -41,7 +41,7 @@ Eric runs every Session from a personal Android app installed only on his phone.
 - **Logging, agreed:** each set is pre-filled with today's target; tap ✓ or adjust it.
 - **Progression, agreed:**
   - Every set aims for the top of the rep range, to failure (Eric, 2026-11-29); the app pre-fills the top of the range.
-  - After each Superset the app offers Up and Could up for both Exercises, with Next. It suggests Up (★) only when every set reached the top of the range. Picking neither means repeat (there's no Hold); tapping a picked Call again clears it. An Up makes next time's weight start one step heavier. Eric can also set any Call at any time.
+  - After each Superset the app offers Up for each Exercise, with Next. It suggests Up (★) only when every set reached the top of the range. Up asks for next time's starting weight: +5 lb for per-side and per-hand lifts, +10 lb where one weight covers both sides, and adjustable. No Up means repeat. Could up and Hold are gone. Eric can also set any Call at any time.
 - **Consistency view, agreed:** a weekly 3-session view and a gentle week streak, with no badges.
 - **Tips, agreed:** Eric's notes come first, then researched form cues.
 - **History, agreed:**

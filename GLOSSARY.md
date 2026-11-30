@@ -16,11 +16,11 @@
 
 **Location**: Where a Session happens (gym or office). Machine settings, like seat height, belong to an Exercise *at* a Location.
 
-**Call**: Eric's decision, after an Exercise, about what to do next time: Up or Could up. No Call means repeat the same weight and reps. Only Eric sets it; the app doesn't suggest one.
+**Call**: Eric's decision, after an Exercise, about what to do next time: Up, with the weight to start at next time. No Call means repeat the same weight. Only Eric sets it; the app doesn't suggest one.
 
 **Up**: A Call that the next Session must increase the weight on that Exercise, however Eric feels. The app suggests it only when every set reached the top of the rep range.
 
-**Could up**: A Call that the next Session may increase weight or reps if Eric feels good.
+**Could up**: An older Call, found only in imported history: the next Session may increase if Eric feels good. The app no longer offers it.
 
 
 **Default routine**: The routine the app is built with and loads on first install, kept in the repo. After that, the routine on the phone is the master.
