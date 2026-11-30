@@ -66,12 +66,13 @@ fun fmt(ms: Long): String { val s = ((ms + 999) / 1000).coerceAtLeast(0); return
 }
 
 @Composable
-fun App(vm: AppVm) {
+fun App(vm: AppVm, locked: Boolean = false, unlock: () -> Unit = {}) {
     CompositionLocalProvider(LocalPal provides if (isSystemInDarkTheme()) DarkPal else LightPal) {
         @Suppress("UNUSED_VARIABLE") val t = vm.tick
         Box(Modifier.fillMaxSize().background(P.bg).systemBarsPadding().imePadding()) {
             val w = vm.workout
             when {
+                w != null && w.phase != Phase.DONE && locked -> LockView(vm, w, unlock)
                 w == null && vm.settingsOpen -> Settings(vm)
                 w == null -> Home(vm)
                 w.phase == Phase.DONE -> Done(vm, w)
@@ -145,6 +146,33 @@ fun RestBar(w: WorkoutState, vm: AppVm) {
             Box(Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(99.dp)).background(P.sunk)) {
                 Box(Modifier.fillMaxWidth((left.toFloat() / maxOf(RestClock.restMs, left)).coerceIn(0f, 1f)).fillMaxHeight().background(P.accent))
             }
+        }
+    }
+}
+
+/** Over the lock screen: the rest countdown, as big as the screen allows, and what's next. Logging waits for unlock. */
+@Composable
+fun LockView(vm: AppVm, w: WorkoutState, unlock: () -> Unit) {
+    vm.tick
+    val end by RestClock.endAt.collectAsState()
+    var now by remember { mutableLongStateOf(SystemClock.elapsedRealtime()) }
+    LaunchedEffect(end) { while (true) { now = SystemClock.elapsedRealtime(); delay(200) } }
+    val i = w.cur(); val st = w.nextStep(i)
+    val e = end; val left = if (e == null) 0L else e - now
+    Column(Modifier.fillMaxSize().padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(Modifier.weight(1f).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically)) {
+            T("SUPERSET ${i + 1}", 16, FontWeight.Bold, P.muted)
+            if (e != null) {
+                T(if (left > 0) fmt(left) else "0:00", 128, FontWeight.Bold, if (left <= RestClock.cue1LeftMs) P.ink else P.fg, mono = true)
+                Box(Modifier.fillMaxWidth().height(10.dp).clip(RoundedCornerShape(99.dp)).background(P.sunk)) {
+                    Box(Modifier.fillMaxWidth((left.toFloat() / maxOf(RestClock.restMs, left)).coerceIn(0f, 1f)).fillMaxHeight().background(P.accent))
+                }
+            } else T("No rest running", 22, color = P.muted)
+            st?.let { (p, k) -> T("Next: ${w.ex(i, p).name} · set ${k + 1}", 22, FontWeight.SemiBold, align = TextAlign.Center) }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            if (e != null && left > 0) Btn("+30s", Modifier.weight(1f).heightIn(min = 64.dp)) { vm.addThirty() }
+            Btn("Unlock to log", Modifier.weight(1f).heightIn(min = 64.dp), primary = true) { unlock() }
         }
     }
 }
