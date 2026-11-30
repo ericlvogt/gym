@@ -26,6 +26,8 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import kotlinx.coroutines.delay
 
 /* Periwinkle #8F99FB for fills, with deeper periwinkles for text (map Notes). */
@@ -148,7 +150,14 @@ fun Board(vm: AppVm, w: WorkoutState) {
 
     Column(Modifier.fillMaxSize().padding(horizontal = 14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Spacer(Modifier.height(4.dp))
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            // Undo, top left: takes back the Superset's last logged set. Dimmed when there's nothing to undo.
+            val can = w.canUndo()
+            Box(Modifier.size(48.dp).clip(RoundedCornerShape(10.dp)).background(P.sunk).border(1.dp, P.line, RoundedCornerShape(10.dp))
+                .clickable(enabled = can) { w.undo(); vm.changed(); vm.message = "Set taken back. Its numbers are in the stepper." }
+                .semantics { contentDescription = "Undo last set" }, contentAlignment = Alignment.Center) {
+                T("↶", 24, FontWeight.Bold, if (can) P.fg else P.line)
+            }
             Column(Modifier.weight(1f)) { H(if (w.practice) "${w.day.name} · practice" else w.day.name, 26); T((if (w.practice) "Nothing is saved · " else "") + "Superset ${i + 1} of ${w.day.supersets.size} · ${w.doneCount()} done", 13, color = P.muted) }
             Btn(if (w.confirmEnd) "Tap again to end" else "End workout", small = true) { if (w.confirmEnd) vm.end() else { w.confirmEnd = true; vm.changed() } }
         }
@@ -271,7 +280,6 @@ fun BottomBar(vm: AppVm, w: WorkoutState, i: Int, view: Char) {
     vm.tick // redraw whenever the workout changes: its state is plain Kotlin, not Compose state
     val st = w.nextStep(i)
     @Composable fun Main(label: String, onClick: () -> Unit) = Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-        if (w.canUndo()) Btn("↶ Undo", Modifier.heightIn(min = 64.dp)) { w.undo(); vm.changed() }
         Btn(label, Modifier.weight(1f).heightIn(min = 64.dp), primary = true, onClick = onClick)
     }
     Panel {
