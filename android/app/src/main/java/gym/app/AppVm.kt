@@ -94,6 +94,14 @@ class AppVm(app: Application) : AndroidViewModel(app) {
     }
     fun home() { workout = null; changed() }
 
+    /** Eric's notes on an Exercise: his edited list, or his added notes plus the ones from the old log. */
+    fun notesFor(id: String): List<String> { val e = store.routine.exercises.getValue(id); return if (e.notesEdited) e.notes else e.notes + tipFor(id).notes }
+    fun saveNotes(id: String, lines: List<String>) {
+        val e = store.routine.exercises.getValue(id)
+        e.notes.clear(); e.notes += lines.map { it.trim() }.filter { it.isNotEmpty() }; e.notesEdited = true
+        store.save(); changed()
+    }
+
     fun addNote(id: String, text: String) { if (text.isBlank()) return; store.routine.exercises.getValue(id).notes.add(0, text.trim()); store.save(); changed() }
     fun saveSetup(id: String, steps: List<String>, gym: String) {
         val e = store.routine.exercises.getValue(id)

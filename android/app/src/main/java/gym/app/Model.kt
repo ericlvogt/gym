@@ -19,6 +19,8 @@ class Exercise(
     val settings: MutableMap<String, String>,
     val notes: MutableList<String>,
     var setup: List<String>?,
+    /** True once Eric has edited the notes in the app: they then replace the notes from tips.md. */
+    var notesEdited: Boolean = false,
 )
 
 class Routine(
@@ -78,6 +80,7 @@ object Json {
                 settings = st.keys().asSequence().associateWith { st.getString(it) }.toMutableMap(),
                 notes = e.optJSONArray("notes")?.strings()?.toMutableList() ?: mutableListOf(),
                 setup = e.optJSONArray("setup")?.strings(),
+                notesEdited = e.optBoolean("notesEdited", false),
             )
         }
         val ws = o.getJSONArray("workouts")
@@ -115,6 +118,7 @@ object Json {
                     put("settings", JSONObject(e.settings as Map<*, *>))
                     if (e.notes.isNotEmpty()) put("notes", JSONArray(e.notes))
                     e.setup?.let { put("setup", JSONArray(it)) }
+                    if (e.notesEdited) put("notesEdited", true)
                 })
             }
         })

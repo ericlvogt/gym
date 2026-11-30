@@ -128,7 +128,7 @@ fun RestBar(w: WorkoutState, vm: AppVm) {
     LaunchedEffect(w.confirmSkip) { if (w.confirmSkip) { delay(4000); w.confirmSkip = false; vm.changed() } }
     Panel {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            T("Superset ${w.cur() + 1}", 12, FontWeight.Bold, P.muted, modifier = Modifier.weight(1f))
+            Spacer(Modifier.weight(1f))
             Btn(if (w.confirmSkip) "Tap again to skip" else "Skip Superset ⏭", small = true) { if (w.confirmSkip) vm.skip() else { w.confirmSkip = true; vm.changed() } }
         }
         val e = end
@@ -166,7 +166,7 @@ fun Board(vm: AppVm, w: WorkoutState) {
                 .semantics { contentDescription = "Undo last set" }, contentAlignment = Alignment.Center) {
                 T("↶", 24, FontWeight.Bold, if (can) P.fg else P.line)
             }
-            Column(Modifier.weight(1f)) { H(if (w.practice) "${w.day.name} · practice" else w.day.name, 26); T((if (w.practice) "Nothing is saved · " else "") + "Superset ${i + 1} of ${w.day.supersets.size} · ${w.doneCount()} done", 13, color = P.muted) }
+            Column(Modifier.weight(1f)) { H(if (w.practice) "${w.day.name} · practice" else w.day.name, 26); if (w.practice) T("Nothing is saved", 13, color = P.muted) }
             Btn(if (w.confirmEnd) "Tap again to end" else "End workout", small = true) { if (w.confirmEnd) vm.end() else { w.confirmEnd = true; vm.changed() } }
         }
         // The Superset strip: the Day overview. Tap one to look at it; the current one takes you back.
@@ -189,15 +189,15 @@ fun Board(vm: AppVm, w: WorkoutState) {
             }
             Spacer(Modifier.height(6.dp))
         } else {
-        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            if (w.phase == Phase.CALLS) {
-                // The Superset is done: its calls replace the timer and sets. No rest timer runs now.
-                CallsPanel(vm, w, i)
-            } else {
+        if (w.phase == Phase.CALLS) {
+            // The Superset is done: its calls replace the timer and sets. No rest timer runs now.
+            Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) { CallsPanel(vm, w, i) }
+        } else {
+            // No page scroll: the timer and the Exercise card stay put; only long notes or setup steps scroll inside the card.
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 RestBar(w, vm)
-                ExerciseColumn(vm, w, i, view) { sheet = it }
+                ExerciseColumn(vm, w, i, view, Modifier.weight(1f)) { sheet = it }
             }
-            Spacer(Modifier.height(4.dp))
         }
         if (w.phase != Phase.CALLS) {
         // The A/B switch. The first Exercise set up becomes the first Exercise of the Superset.
@@ -252,10 +252,10 @@ fun CallsPanel(vm: AppVm, w: WorkoutState, i: Int) = Panel {
 }
 
 @Composable
-fun ExerciseColumn(vm: AppVm, w: WorkoutState, i: Int, p: Char, open: (String) -> Unit) {
+fun ExerciseColumn(vm: AppVm, w: WorkoutState, i: Int, p: Char, modifier: Modifier = Modifier, open: (String) -> Unit) {
     vm.tick // redraw whenever the workout changes: its state is plain Kotlin, not Compose state
     val e = w.ex(i, p); val side = w.ss(i).side(p); val locked = w.logOf(i, p).isNotEmpty()
-    Panel {
+    Panel(modifier) {
         // Tap the name to do something else instead, this Session.
         Text(e.name + if (locked) "" else " ▾", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = P.fg,
             textDecoration = if (locked) null else TextDecoration.Underline,
@@ -278,7 +278,9 @@ fun ExerciseColumn(vm: AppVm, w: WorkoutState, i: Int, p: Char, open: (String) -
             }
             e.settings["gym"]?.let { T("Settings: $it", 14) }
             val steps = vm.setupFor(e.id)
-            if (steps.isNotEmpty()) Bullets(steps, numbered = true) else T("No setup steps yet.", 13, color = P.muted)
+            Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
+                if (steps.isNotEmpty()) Bullets(steps, numbered = true) else T("No setup steps yet.", 13, color = P.muted)
+            }
             Btn("Edit setup", small = true) { open("edit:$p") }
         } else {
             T("${side.sets} × ${side.lo}–${side.hi}${if (e.perSide) " each side" else ""}", 13, color = P.muted)
@@ -293,15 +295,16 @@ fun ExerciseColumn(vm: AppVm, w: WorkoutState, i: Int, p: Char, open: (String) -
                     T(txt, 14, FontWeight.SemiBold, if (x != null) P.done else if (cur) P.ink else P.fg, mono = true)
                 }
             }
-            val tip = vm.tipFor(e.id); val notes = e.notes + tip.notes
-            if (notes.isNotEmpty() || tip.cues.isNotEmpty())
-                Column(Modifier.fillMaxWidth().heightIn(max = 170.dp).clip(RoundedCornerShape(8.dp)).background(P.sunk).verticalScroll(rememberScrollState()).padding(10.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    if (notes.isNotEmpty()) { T("YOUR NOTES", 12, FontWeight.Bold, P.muted); Bullets(notes) }
-                    if (tip.cues.isNotEmpty()) { T("CUES", 12, FontWeight.Bold, P.muted); Bullets(tip.cues.take(3)) }
+            val tip = vm.tipFor(e.id); val notes = vm.notesFor(e.id)
+            // Tap the notes for the full how-to (notes, setup, cues, settings); Edit changes the notes.
+            Column(Modifier.fillMaxWidth().weight(1f, fill = false).clip(RoundedCornerShape(8.dp)).background(P.sunk).clickable { open("how:$p") }
+                .verticalScroll(rememberScrollState()).padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    T("YOUR NOTES", 12, FontWeight.Bold, P.muted, modifier = Modifier.weight(1f))
+                    T("Edit", 13, FontWeight.SemiBold, P.ink, modifier = Modifier.clip(RoundedCornerShape(6.dp)).clickable { open("notes:$p") }.padding(horizontal = 8.dp, vertical = 4.dp))
                 }
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Btn("Setup", small = true) { open("setup:$p") }; Btn("How to", small = true) { open("how:$p") }; Btn("+ Note", small = true) { open("note:$p") }
+                if (notes.isNotEmpty()) Bullets(notes) else T("No notes yet. Tap Edit to add one.", 13, color = P.muted)
+                if (tip.cues.isNotEmpty()) { T("CUES", 12, FontWeight.Bold, P.muted); Bullets(tip.cues.take(3)) }
             }
         }
     }
@@ -426,13 +429,22 @@ fun Sheet(vm: AppVm, w: WorkoutState, i: Int, which: String, open: (String) -> U
                     Field(text, { text = it }, minLines = 3, hint = "e.g. Seat one notch lower felt better")
                     Btn("Save note", Modifier.fillMaxWidth(), primary = true) { vm.addNote(e.id, text); close() }
                 }
+                "notes" -> {
+                    var text by remember { mutableStateOf(vm.notesFor(e.id).joinToString("\n")) }
+                    H("Notes: ${e.name}", 20); T("One note per line. They show every time this Exercise comes up.", 13, color = P.muted)
+                    Field(text, { text = it }, minLines = 6, hint = "e.g. Seat one notch lower felt better")
+                    Btn("Save notes", Modifier.fillMaxWidth(), primary = true) { vm.saveNotes(e.id, text.lines()); close() }
+                }
                 "how" -> {
                     val tip = vm.tipFor(e.id); H(e.name, 20)
-                    val notes = e.notes + tip.notes
+                    val notes = vm.notesFor(e.id)
                     if (notes.isNotEmpty()) { T("YOUR NOTES", 12, FontWeight.Bold, P.muted); Bullets(notes) }
                     vm.setupFor(e.id).takeIf { it.isNotEmpty() }?.let { T("SETUP", 12, FontWeight.Bold, P.muted); Bullets(it, numbered = true) }
                     if (tip.cues.isNotEmpty()) { T("CUES", 12, FontWeight.Bold, P.muted); Bullets(tip.cues) }
                     if (e.settings.isNotEmpty()) { T("SETTINGS", 12, FontWeight.Bold, P.muted); Bullets(e.settings.map { (k, v) -> (if (k == "gym") "Gym: " else "Office: ") + v }) }
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Btn("Edit notes", small = true) { open("notes:$p") }; Btn("Edit setup", small = true) { open("edit:$p") }
+                    }
                 }
             }
             Btn("Close", Modifier.fillMaxWidth(), small = true) { close() }
