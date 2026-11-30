@@ -76,6 +76,13 @@ class AppVm(app: Application) : AndroidViewModel(app) {
         changed()
     }
 
+    fun addThirty() {
+        val end = RestClock.endAt.value ?: return
+        val now = android.os.SystemClock.elapsedRealtime(); if (end <= now) return
+        RestClock.endAt.value = end + 30_000L
+        RestTimerService.extend(getApplication(), end + 30_000L)
+    }
+
     fun skip() {
         val w = workout ?: return
         w.skip(RestClock.endAt.value)

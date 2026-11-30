@@ -132,18 +132,18 @@ fun RestBar(w: WorkoutState, vm: AppVm) {
     Panel {
         val e = end
         if (e == null) Row(verticalAlignment = Alignment.CenterVertically) {
-            T("2:00", 28, FontWeight.Bold, mono = true); Spacer(Modifier.width(12.dp))
-            T("Rest starts after the second Exercise's set", 13, color = P.muted, modifier = Modifier.weight(1f)); SkipLink()
+            T("2:00", 28, FontWeight.Bold, mono = true); Spacer(Modifier.weight(1f)); SkipLink()
         }
         else {
             val left = e - now
-            val due = w.nextStep()?.let { (p, _) -> if (p == w.parts().first) "first Exercise at ${fmt(RestClock.cue1LeftMs)}" else "second Exercise at 0:00" } ?: "next Superset at ${fmt(RestClock.cue1LeftMs)}"
             Row(verticalAlignment = Alignment.CenterVertically) {
                 T(if (left > 0) fmt(left) else "0:00", 28, FontWeight.Bold, if (left <= RestClock.cue1LeftMs) P.ink else P.fg, mono = true)
-                Spacer(Modifier.width(12.dp)); T("Next: $due", 13, color = P.muted, modifier = Modifier.weight(1f)); SkipLink()
+                Spacer(Modifier.weight(1f))
+                if (left > 0) T("+30s", 13, FontWeight.SemiBold, P.muted, modifier = Modifier.clip(RoundedCornerShape(6.dp)).clickable { vm.addThirty() }.padding(horizontal = 8.dp, vertical = 10.dp))
+                SkipLink()
             }
             Box(Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(99.dp)).background(P.sunk)) {
-                Box(Modifier.fillMaxWidth((left.toFloat() / RestClock.restMs).coerceIn(0f, 1f)).fillMaxHeight().background(P.accent))
+                Box(Modifier.fillMaxWidth((left.toFloat() / maxOf(RestClock.restMs, left)).coerceIn(0f, 1f)).fillMaxHeight().background(P.accent))
             }
         }
     }
