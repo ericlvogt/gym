@@ -178,21 +178,23 @@ fun Board(vm: AppVm, w: WorkoutState) {
                 CallsPanel(vm, w, i)
             } else {
                 RestBar(w)
-                // The A/B switch. The first Exercise set up becomes the first Exercise of the Superset.
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    listOf(f, s).forEach { p ->
-                        val sel = p == view; val e = w.ex(i, p)
-                        Column(Modifier.weight(1f).clip(RoundedCornerShape(10.dp)).background(if (sel) P.accent else P.sunk).border(1.dp, if (sel) P.accent else P.line, RoundedCornerShape(10.dp))
-                            .clickable { w.view = p; vm.changed() }.padding(10.dp)) {
-                            Row { T("${if (w.touched(i)) (if (p == f) "1st" else "2nd") else p.uppercaseChar().toString()}${if (w.touched(i) && st?.first == p) " •" else ""}", 14, FontWeight.Bold, if (sel) P.onAccent else P.fg); Spacer(Modifier.width(6.dp)); T(e.name, 14, color = if (sel) P.onAccent else P.fg) }
-                            T(if (w.isReady(i, p)) "${w.logOf(i, p).size}/${w.ss(i).side(p).sets} sets" else "Set up", 12, color = if (sel) P.onAccent else P.muted)
-                        }
-                    }
-                }
-                if (!w.touched(i)) T("Set up whichever is free first: it goes first.", 12, color = P.muted, align = TextAlign.Center, modifier = Modifier.fillMaxWidth())
                 ExerciseColumn(vm, w, i, view) { sheet = it }
             }
             Spacer(Modifier.height(4.dp))
+        }
+        if (w.phase != Phase.CALLS) {
+        // The A/B switch. The first Exercise set up becomes the first Exercise of the Superset.
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            listOf(f, s).forEach { p ->
+                val sel = p == view; val e = w.ex(i, p)
+                Column(Modifier.weight(1f).clip(RoundedCornerShape(10.dp)).background(if (sel) P.accent else P.sunk).border(1.dp, if (sel) P.accent else P.line, RoundedCornerShape(10.dp))
+                    .clickable { w.view = p; vm.changed() }.padding(10.dp)) {
+                    Row { T("${if (w.touched(i)) (if (p == f) "1st" else "2nd") else p.uppercaseChar().toString()}${if (w.touched(i) && st?.first == p) " •" else ""}", 14, FontWeight.Bold, if (sel) P.onAccent else P.fg); Spacer(Modifier.width(6.dp)); T(e.name, 14, color = if (sel) P.onAccent else P.fg) }
+                    T(if (w.isReady(i, p)) "${w.logOf(i, p).size}/${w.ss(i).side(p).sets} sets" else "Set up", 12, color = if (sel) P.onAccent else P.muted)
+                }
+            }
+        }
+        if (!w.touched(i)) T("Set up whichever is free first: it goes first.", 12, color = P.muted, align = TextAlign.Center, modifier = Modifier.fillMaxWidth())
         }
         BottomBar(vm, w, i, view)
         Spacer(Modifier.height(6.dp))
