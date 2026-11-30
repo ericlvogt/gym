@@ -46,3 +46,4 @@ Everything it needs is decided:
   - **Signing:** v1 is a debug build signed with `~/.android/debug.keystore`. Back that file up; updates need the same key.
   - **Not in v1 yet:** restoring a half-done Session's screen after the app is killed (its sets are already saved), and Tarik.
 - **Next:** install over wireless adb, then the four bench checks and a real gym Session.
+- **2026-11-29, installed** on the Pixel 8 Pro over wireless adb. It launches without errors, and notifications and promoted notifications are both granted. A **Practice** mode (nothing saved, optional 0:20 rest) was added so Eric can test without logging. The wireless adb connect port changes each time debugging is turned on, and mDNS discovery didn't find it, so Eric reads the IP:port off the Wireless debugging screen.
