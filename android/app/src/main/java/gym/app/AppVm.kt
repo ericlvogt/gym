@@ -26,7 +26,8 @@ class AppVm(app: Application) : AndroidViewModel(app) {
 
     /** Cue sound, kept on the phone. "vibrate" means no sound, buzz only. */
     private val prefs = app.getSharedPreferences("gym", android.content.Context.MODE_PRIVATE)
-    var cueSound by mutableStateOf(prefs.getString("cue", "kalimba") ?: "kalimba")
+    var cueSound by mutableStateOf(prefs.getString("cue", "tick") ?: "tick")
+    var settingsOpen by mutableStateOf(false)
     fun pickCue(key: String) { cueSound = key; prefs.edit().putString("cue", key).apply(); previewCue(key, true) }
     private var preview: android.media.MediaPlayer? = null
     fun previewCue(key: String, first: Boolean) {
@@ -51,14 +52,34 @@ class AppVm(app: Application) : AndroidViewModel(app) {
 
     fun logSet() {
         val w = workout ?: return
-        val end = w.logSet()
-        if (end != null) {
-            val nextI = if (w.phase == Phase.CALLS) w.order.drop(w.pos + 1).firstOrNull { !w.ssDone(it) } else w.cur()
-            val (f, s) = if (nextI != null) w.parts(nextI) else ('a' to 'b')
-            val first = nextI?.let { w.ex(it, f).name } ?: "Next Superset"
-            val second = nextI?.let { w.ex(it, s).name } ?: ""
-            RestTimerService.rest(getApplication(), end, first, second)
+        val end = w.logSet(RestClock.endAt.value)
+        if (end != null) startRest(w, end)
+        if (w.phase == Phase.CALLS) RestTimerService.cancelRest(getApplication())
+        if (w.phase == Phase.DONE) finished()
+        changed()
+    }
+
+    private fun startRest(w: WorkoutState, end: Long) {
+        val (f, s) = w.parts()
+        RestTimerService.rest(getApplication(), end, w.ex(w.cur(), f).name, w.ex(w.cur(), s).name)
+    }
+
+    /** Undo puts the rest clock back as it was before that set: the earlier rest if it's still running, else none. */
+    fun undo() {
+        val w = workout ?: return
+        val u = w.undo() ?: return
+        if (u.changeClock) {
+            val before = u.restEnd
+            if (before != null && before > android.os.SystemClock.elapsedRealtime()) startRest(w, before)
+            else RestTimerService.cancelRest(getApplication())
         }
+        changed()
+    }
+
+    fun skip() {
+        val w = workout ?: return
+        w.skip(RestClock.endAt.value)
+        RestTimerService.cancelRest(getApplication())
         if (w.phase == Phase.DONE) finished()
         changed()
     }
@@ -67,8 +88,9 @@ class AppVm(app: Application) : AndroidViewModel(app) {
     fun end() { val w = workout ?: return; if (w.setCount() > 0) { w.finish(true); finished() } else { workout = null; RestTimerService.stop(getApplication()) }; changed() }
     private fun finished() {
         RestTimerService.stop(getApplication())
-        if (workout?.practice == true) { message = "Practice done. Nothing was saved."; return }
-        message = if (store.export() != null) "Saved. The export is in Documents/gym." else "Saved on the phone. The export to Documents/gym failed; use Share my logs."
+        if (workout?.practice == true) return
+        // Only a failure gets a message; a working save is silent.
+        if (store.export() == null) message = "Saved on the phone, but the export to Documents/gym failed. Use Share my logs."
     }
     fun home() { workout = null; changed() }
 
@@ -78,6 +100,18 @@ class AppVm(app: Application) : AndroidViewModel(app) {
         e.setup = steps.map { it.trim() }.filter { it.isNotEmpty() }
         if (gym.isBlank()) e.settings.remove("gym") else e.settings["gym"] = gym.trim()
         store.save(); changed()
+    }
+
+    /** A new Exercise made in the app. It gets a permanent id from its name, and can be saved as an Alternative. */
+    fun newExercise(name: String, load: String, perSide: Boolean, alternativeTo: String?): String? {
+        val n = name.trim(); if (n.isEmpty()) return null
+        val ex = store.routine.exercises
+        val base = n.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-').ifEmpty { "exercise" }
+        var id = base; var k = 2; while (id in ex) id = "$base-${k++}"
+        ex[id] = Exercise(id, n, load, perSide, mutableListOf(), mutableMapOf(), mutableListOf(), null)
+        alternativeTo?.let { ex[it]?.alternatives?.add(id) }
+        store.save(); changed()
+        return id
     }
 
     fun shareIntent(): Intent? {
@@ -129,7 +163,7 @@ class AppVm(app: Application) : AndroidViewModel(app) {
         for ((id, o) in old.exercises) if (id !in u.routine.exercises) u.routine.exercises[id] = o
         store.routine = u.routine; store.save()
         File(getApplication<Application>().getExternalFilesDir(null), "routine-update.json").delete()
-        update = null; message = "Routine updated."; changed()
+        update = null; changed()
     }
     fun declineUpdate() { update = null; changed() }
 }

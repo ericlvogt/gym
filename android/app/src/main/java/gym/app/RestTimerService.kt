@@ -40,6 +40,7 @@ class RestTimerService : Service() {
         const val ACTION_BEGIN = "gym.BEGIN"
         const val ACTION_REST = "gym.REST"
         const val ACTION_STOP = "gym.STOP"
+        const val ACTION_CANCEL_REST = "gym.CANCEL_REST"
         const val EXTRA_END = "end"; const val EXTRA_FIRST = "first"; const val EXTRA_SECOND = "second"; const val EXTRA_DAY = "day"
         private const val CHANNEL = "rest"; private const val NOTE_ID = 1
 
@@ -48,6 +49,7 @@ class RestTimerService : Service() {
         fun rest(ctx: Context, endAt: Long, first: String, second: String) =
             ctx.startService(Intent(ctx, RestTimerService::class.java).setAction(ACTION_REST)
                 .putExtra(EXTRA_END, endAt).putExtra(EXTRA_FIRST, first).putExtra(EXTRA_SECOND, second))
+        fun cancelRest(ctx: Context) = ctx.startService(Intent(ctx, RestTimerService::class.java).setAction(ACTION_CANCEL_REST))
         fun stop(ctx: Context) = ctx.startService(Intent(ctx, RestTimerService::class.java).setAction(ACTION_STOP))
     }
 
@@ -87,6 +89,7 @@ class RestTimerService : Service() {
                 val second = intent.getStringExtra(EXTRA_SECOND) ?: "second Exercise"
                 startRest(end, first, second)
             }
+            ACTION_CANCEL_REST -> { clearRest(); RestClock.endAt.value = null; update("$day in progress", "Superset done. Set up the next one when you're ready.", null) }
             ACTION_STOP -> { clearRest(); RestClock.endAt.value = null; stopForeground(STOP_FOREGROUND_REMOVE); stopSelf() }
         }
         return START_NOT_STICKY
@@ -98,8 +101,11 @@ class RestTimerService : Service() {
         wake = getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "gym:rest").apply { acquire(RestClock.restMs + 15_000L) }
         val now = SystemClock.elapsedRealtime()
         update("Rest · next: $first at ${fmt(RestClock.cue1LeftMs)}", "Then $second at 0:00", end)
-        handler.postDelayed({ cue(true); update("Go: $first", "Then $second at 0:00", end) }, (end - RestClock.cue1LeftMs - now).coerceAtLeast(0))
-        handler.postDelayed({ cue(false); update("Go: $second", "$day in progress", null) }, (end - now).coerceAtLeast(0))
+        // A rest restored by Undo may be partway through: cues whose time has passed don't fire late.
+        val d1 = end - RestClock.cue1LeftMs - now; val d2 = end - now
+        if (d1 >= 0) handler.postDelayed({ cue(true); update("Go: $first", "Then $second at 0:00", end) }, d1)
+        else update("Go: $first", "Then $second at 0:00", end)
+        if (d2 >= 0) handler.postDelayed({ cue(false); update("Go: $second", "$day in progress", null) }, d2)
         handler.postDelayed({ releaseWake() }, (end - now + 6_000L).coerceAtLeast(0))
     }
 

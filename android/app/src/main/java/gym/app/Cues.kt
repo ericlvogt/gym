@@ -19,7 +19,7 @@ object Cues {
     fun res(ctx: Context, key: String, first: Boolean): Int =
         ctx.resources.getIdentifier("cue_${key}_${if (first) 1 else 2}", "raw", ctx.packageName)
 
-    fun current(ctx: Context) = ctx.getSharedPreferences("gym", Context.MODE_PRIVATE).getString("cue", "kalimba") ?: "kalimba"
+    fun current(ctx: Context) = ctx.getSharedPreferences("gym", Context.MODE_PRIVATE).getString("cue", "tick") ?: "tick"
 
     fun vibrate(ctx: Context, first: Boolean) {
         val pulses = if (first) 2 else 3

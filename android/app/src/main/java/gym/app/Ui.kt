@@ -72,6 +72,7 @@ fun App(vm: AppVm) {
         Box(Modifier.fillMaxSize().background(P.bg).systemBarsPadding().imePadding()) {
             val w = vm.workout
             when {
+                w == null && vm.settingsOpen -> Settings(vm)
                 w == null -> Home(vm)
                 w.phase == Phase.DONE -> Done(vm, w)
                 else -> Board(vm, w)
@@ -89,7 +90,10 @@ fun Home(vm: AppVm) {
     val ctx = androidx.compose.ui.platform.LocalContext.current
     val main = vm.store.routine.workout("main")
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        H("Workout mode", 30)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.weight(1f)) { H("Workout mode", 30) }
+            Btn("Settings", small = true) { vm.settingsOpen = true }
+        }
         T("This week: ${vm.store.sessionsThisWeek()} of ${main.weeklyTarget ?: 3} Sessions", color = P.muted)
         main.days.forEach { d ->
             Panel(Modifier.clickable { vm.start(d.id) }) {
@@ -97,7 +101,6 @@ fun Home(vm: AppVm) {
                 T(d.supersets.joinToString(" · ") { s -> "${vm.store.routine.exercises[s.a.exercise]?.name} / ${vm.store.routine.exercises[s.b.exercise]?.name}" }, 13, color = P.muted)
             }
         }
-        CueSoundPanel(vm)
         PracticePanel(vm)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Btn("Share my logs", Modifier.weight(1f), small = true) { vm.shareIntent()?.let { ctx.startActivity(it) } ?: run { vm.message = "Couldn't make the export."; vm.changed() } }
@@ -118,11 +121,16 @@ fun Done(vm: AppVm, w: WorkoutState) = Column(Modifier.fillMaxSize().padding(14.
 }
 
 @Composable
-fun RestBar(w: WorkoutState) {
+fun RestBar(w: WorkoutState, vm: AppVm) {
     val end by RestClock.endAt.collectAsState()
     var now by remember { mutableLongStateOf(SystemClock.elapsedRealtime()) }
     LaunchedEffect(end) { while (true) { now = SystemClock.elapsedRealtime(); delay(200) } }
+    LaunchedEffect(w.confirmSkip) { if (w.confirmSkip) { delay(4000); w.confirmSkip = false; vm.changed() } }
     Panel {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            T("Superset ${w.cur() + 1}", 12, FontWeight.Bold, P.muted, modifier = Modifier.weight(1f))
+            Btn(if (w.confirmSkip) "Tap again to skip" else "Skip Superset ⏭", small = true) { if (w.confirmSkip) vm.skip() else { w.confirmSkip = true; vm.changed() } }
+        }
         val e = end
         if (e == null) { Row(verticalAlignment = Alignment.CenterVertically) { T("2:00", 28, FontWeight.Bold, mono = true); Spacer(Modifier.width(12.dp)); T("Rest starts after the second Exercise's set", 13, color = P.muted) } }
         else {
@@ -142,7 +150,7 @@ fun RestBar(w: WorkoutState) {
 @Composable
 fun Board(vm: AppVm, w: WorkoutState) {
     vm.tick // redraw whenever the workout changes: its state is plain Kotlin, not Compose state
-    BackHandler { vm.message = "Use End workout to leave."; vm.changed() }
+    BackHandler { /* Back does nothing mid-workout: End workout is the way out. */ }
     var sheet by remember { mutableStateOf<String?>(null) }
     val i = w.cur(); val st = w.nextStep(i); val (f, s) = w.parts(i)
     val view = w.view?.takeIf { st != null } ?: st?.first ?: f
@@ -154,7 +162,7 @@ fun Board(vm: AppVm, w: WorkoutState) {
             // Undo, top left: takes back the Superset's last logged set. Dimmed when there's nothing to undo.
             val can = w.canUndo()
             Box(Modifier.size(48.dp).clip(RoundedCornerShape(10.dp)).background(P.sunk).border(1.dp, P.line, RoundedCornerShape(10.dp))
-                .clickable(enabled = can) { w.undo(); vm.changed(); vm.message = "Set taken back. Its numbers are in the stepper." }
+                .clickable(enabled = can) { vm.undo() }
                 .semantics { contentDescription = "Undo last set" }, contentAlignment = Alignment.Center) {
                 T("↶", 24, FontWeight.Bold, if (can) P.fg else P.line)
             }
@@ -173,11 +181,10 @@ fun Board(vm: AppVm, w: WorkoutState) {
         }
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             if (w.phase == Phase.CALLS) {
-                // The Superset is done: its calls replace the timer and sets.
-                RestLine(w)
+                // The Superset is done: its calls replace the timer and sets. No rest timer runs now.
                 CallsPanel(vm, w, i)
             } else {
-                RestBar(w)
+                RestBar(w, vm)
                 ExerciseColumn(vm, w, i, view) { sheet = it }
             }
             Spacer(Modifier.height(4.dp))
@@ -216,16 +223,18 @@ fun RestLine(w: WorkoutState) {
 fun CallsPanel(vm: AppVm, w: WorkoutState, i: Int) = Panel {
     vm.tick
     H("Next time?", 22)
-    T("Pick nothing to repeat the same next time.", 13, color = P.muted)
+    T("Leave Up off to repeat the same next time.", 13, color = P.muted)
     listOf(w.parts(i).first, w.parts(i).second).forEach { p ->
-        val id = w.exId(i, p); val e = w.ex(i, p); val side = w.ss(i).side(p); val top = w.hitTop(i, p)
+        val id = w.exId(i, p); val e = w.ex(i, p); val side = w.ss(i).side(p); val top = w.hitTop(i, p); val up = w.calls[id] == "up"
+        if (w.logOf(i, p).isEmpty()) return@forEach
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             T(e.name, 17, FontWeight.SemiBold)
             T(w.logOf(i, p).joinToString(", ") { (if (weightStep(e.load) > 0) fmtW(it.weight) + "×" else "") + it.reps } + "  (aim ${side.hi})", 13, color = P.muted, mono = true)
-            if (top) T("You hit ${side.hi} on every set. Up is suggested.", 13, FontWeight.SemiBold, P.ink)
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Btn(if (top && w.calls[id] == null) "Up ★" else "Up", Modifier.weight(1f), pressed = w.calls[id] == "up") { w.toggleCall(id, "up"); vm.changed() }
-                Btn("Could up", Modifier.weight(1f), pressed = w.calls[id] == "could-up") { w.toggleCall(id, "could-up"); vm.changed() }
+            if (top && !up) T("You hit ${side.hi} on every set. Up is suggested.", 13, FontWeight.SemiBold, P.ink)
+            Btn(if (top && !up) "Up ★" else "Up", Modifier.fillMaxWidth(), pressed = up) { w.toggleUp(i, p); vm.changed() }
+            if (up && weightStep(e.load) > 0) Column {
+                T("Start next time at", 12, color = P.muted)
+                Stepper(Modifier.fillMaxWidth(), fmtW(w.nextWeight[id] ?: 0.0), unitOf(e.load)) { d -> w.adjustNext(i, p, d); vm.changed() }
             }
         }
     }
@@ -242,9 +251,20 @@ fun ExerciseColumn(vm: AppVm, w: WorkoutState, i: Int, p: Char, open: (String) -
             modifier = if (locked) Modifier else Modifier.clickable { open("instead:$p") })
         if (!w.isReady(i, p)) {
             val (lw, _) = w.loadFor(i, p)
-            if (weightStep(e.load) > 0) Column { T("Load", 12, color = P.muted); Row(verticalAlignment = Alignment.Bottom) { T(fmtW(lw), 30, FontWeight.Bold, mono = true); T("  " + unitOf(e.load), 13, color = P.muted) } }
-            else T(unitOf(e.load), 13, color = P.muted)
-            T("Target: ${side.sets} × ${side.lo}–${side.hi}${if (e.perSide) " each side" else ""}, aiming for ${side.hi} every set", 14, FontWeight.SemiBold)
+            val target = "${side.sets} × ${side.lo}–${side.hi}${if (e.perSide) " each side" else ""}"
+            Column {
+                T(if (weightStep(e.load) > 0) "Load" else unitOf(e.load).replaceFirstChar { it.uppercase() }, 12, color = P.muted)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    if (weightStep(e.load) > 0) {
+                        // Change the load here if the equipment can't do the planned weight.
+                        Btn("−", Modifier.width(48.dp), small = true) { w.adjustLoad(i, p, -1); vm.changed() }
+                        Column(Modifier.padding(horizontal = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) { T(fmtW(lw), 30, FontWeight.Bold, mono = true); T(unitOf(e.load), 11, color = P.muted) }
+                        Btn("+", Modifier.width(48.dp), small = true) { w.adjustLoad(i, p, 1); vm.changed() }
+                        T("   ·   ", 20, color = P.muted)
+                    }
+                    T(target, if (weightStep(e.load) > 0) 22 else 30, FontWeight.Bold, mono = true)
+                }
+            }
             e.settings["gym"]?.let { T("Settings: $it", 14) }
             val steps = vm.setupFor(e.id)
             if (steps.isNotEmpty()) Bullets(steps, numbered = true) else T("No setup steps yet.", 13, color = P.muted)
@@ -337,10 +357,30 @@ fun Sheet(vm: AppVm, w: WorkoutState, i: Int, which: String, open: (String) -> U
                     H("Do instead, this Session", 20); T("Each Exercise keeps its own history.", 13, color = P.muted)
                     listed.forEach { id -> Btn(vm.store.routine.exercises.getValue(id).name + if (id == base) " (main)" else "", Modifier.fillMaxWidth(), pressed = w.exId(i, p) == id, small = true) { w.doInstead(p, id); vm.changed(); close() } }
                     if (listed.size == 1) T("No Alternatives set up yet.", 13, color = P.muted)
+                    Btn("+ New Exercise", Modifier.fillMaxWidth(), small = true) { open("new:$p") }
                     T("ANY OTHER EXERCISE", 12, FontWeight.Bold, P.muted)
                     Field(q, { q = it }, hint = "Search Exercises")
                     vm.store.routine.exercises.values.filter { it.id !in listed && (q.isBlank() || it.name.contains(q.trim(), ignoreCase = true)) }.sortedBy { it.name }.forEach { x ->
                         Btn(x.name, Modifier.fillMaxWidth(), small = true) { w.doInstead(p, x.id); vm.changed(); close() }
+                    }
+                }
+                "new" -> {
+                    val base = w.ss(i).side(p).exercise
+                    var name by remember { mutableStateOf("") }
+                    var load by remember { mutableStateOf("lbs") }
+                    var perSide by remember { mutableStateOf(false) }
+                    var asAlt by remember { mutableStateOf(true) }
+                    H("New Exercise", 20)
+                    Field(name, { name = it }, hint = "e.g. Smith machine squat")
+                    T("How the weight is counted", 13, FontWeight.SemiBold)
+                    listOf("lbs" to "One weight (machine, cable)", "plates-per-side" to "Plates per side (barbell)", "dumbbells-per-hand" to "Per hand (dumbbells)",
+                        "bodyweight" to "Bodyweight", "band" to "Band").forEach { (k, label) ->
+                        Btn(label, Modifier.fillMaxWidth(), pressed = load == k, small = true) { load = k } }
+                    Btn(if (perSide) "One side at a time ✓" else "One side at a time", Modifier.fillMaxWidth(), pressed = perSide, small = true) { perSide = !perSide }
+                    Btn(if (asAlt) "Save as an Alternative to ${vm.store.routine.exercises.getValue(base).name} ✓" else "Save as an Alternative to ${vm.store.routine.exercises.getValue(base).name}",
+                        Modifier.fillMaxWidth(), pressed = asAlt, small = true) { asAlt = !asAlt }
+                    Btn("Add and do it now", Modifier.fillMaxWidth(), primary = true, enabled = name.isNotBlank()) {
+                        vm.newExercise(name, load, perSide, if (asAlt) base else null)?.let { id -> w.doInstead(p, id); vm.changed() }; close()
                     }
                 }
                 "fix" -> {
@@ -434,4 +474,16 @@ fun CueSoundPanel(vm: AppVm) = Panel {
         }
     }
     Btn("Play the 0:00 cue", small = true) { vm.previewCue(vm.cueSound, false) }
+}
+
+@Composable
+fun Settings(vm: AppVm) {
+    BackHandler { vm.settingsOpen = false }
+    Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            H("Settings", 30)
+            CueSoundPanel(vm)
+        }
+        Btn("Done", Modifier.fillMaxWidth().heightIn(min = 64.dp), primary = true) { vm.settingsOpen = false }
+    }
 }

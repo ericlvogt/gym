@@ -40,6 +40,8 @@ class Entry(
     val sets: MutableList<SetLog>,
     var call: String?,
     var note: String,
+    /** With an Up: the weight to start at next time. */
+    var nextWeight: Double? = null,
 )
 
 class Session(
@@ -162,6 +164,7 @@ object Json {
                     sets = (0 until ss.length()).map { k -> val x = ss.getJSONObject(k); SetLog(x.getDouble("weight"), x.getInt("reps"), x.optStr("band")) }.toMutableList(),
                     call = e.optStr("call"),
                     note = e.optString("note", ""),
+                    nextWeight = if (e.has("nextWeight") && !e.isNull("nextWeight")) e.getDouble("nextWeight") else null,
                 )
             }.toMutableList(),
             note = o.optString("note", ""),
@@ -180,6 +183,7 @@ object Json {
                     put("insteadOf", e.insteadOf ?: JSONObject.NULL)
                     put("sets", JSONArray().apply { e.sets.forEach { x -> put(JSONObject().apply { put("weight", x.weight); put("reps", x.reps); x.band?.let { b -> put("band", b) } }) } })
                     put("call", e.call ?: JSONObject.NULL); put("note", e.note)
+                    e.nextWeight?.let { put("nextWeight", it) }
                 })
             }
         })
@@ -195,6 +199,13 @@ fun unitOf(load: String) = when (load) {
     "bodyweight" -> "bodyweight"
     "band" -> "band"
     else -> "lb"
+}
+
+/** Default jump after an Up: 5 lb on each side for per-side lifts, 10 lb where one weight covers both sides. */
+fun upStep(load: String) = when (load) {
+    "plates-per-side", "dumbbells-per-hand" -> 5.0
+    "bodyweight", "band" -> 0.0
+    else -> 10.0
 }
 
 fun weightStep(load: String) = when (load) {
