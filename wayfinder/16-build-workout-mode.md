@@ -37,3 +37,12 @@ Everything it needs is decided:
 **Acceptance:**
 1. **On the bench:** the research's four phone checks: YouTube Music ducks rather than pauses; cues stay on time under forced Doze; the Live Update shows the countdown; nothing breaks with Android 17 audio hardening on.
 2. **At the gym:** Eric does a real Session start to finish with the screen locked between sets, and the export lands in `Documents/gym`.
+
+## Progress
+
+- **2026-11-29, built:** the app is in [android/](../android/). It is Kotlin + Compose, built with `android\gradlew.bat assembleDebug` (JDK 17 at `%LOCALAPPDATA%\Programs`, SDK at `%LOCALAPPDATA%\Android\Sdk`, compileSdk 37 because Compose requires it, targetSdk 36).
+  - **Storage:** one JSON file in app storage, in the shape of [docs/data-shape.md](../docs/data-shape.md), written atomically after every logged set. This replaces Room: the data is small and already JSON, and the export is the same file.
+  - **Cues:** [android/tools/make_cues.py](../android/tools/make_cues.py) makes `cue_first.wav` (kalimba ×2) and `cue_second.wav` (×3).
+  - **Signing:** v1 is a debug build signed with `~/.android/debug.keystore`. Back that file up; updates need the same key.
+  - **Not in v1 yet:** restoring a half-done Session's screen after the app is killed (its sets are already saved), and Tarik.
+- **Next:** install over wireless adb, then the four bench checks and a real gym Session.
