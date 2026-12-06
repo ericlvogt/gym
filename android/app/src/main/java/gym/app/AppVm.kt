@@ -40,12 +40,21 @@ class AppVm(app: Application) : AndroidViewModel(app) {
     fun tipFor(id: String) = Tips.forExercise(tips, store.routine.exercises.getValue(id).name)
     fun setupFor(id: String): List<String> = store.routine.exercises.getValue(id).setup ?: tipFor(id).setup
 
-    fun start(dayId: String, practice: Boolean = false, quick: Boolean = false) {
+    /** A workout the app was closed in the middle of (e.g. the phone killed it): Save or Discard it from Home. */
+    var draft by mutableStateOf(store.loadDraft())
+    fun keepDraft(save: Boolean) {
+        val d = draft ?: return
+        if (save) { store.upsert(d); if (store.export() == null) message = "Saved on the phone, but the export to Documents/gym failed. Use Share my logs." }
+        store.clearDraft(); draft = null; changed()
+    }
+
+    fun start(dayId: String) {
+        if (draft != null) keepDraft(true) // starting a new Day keeps the unfinished one
         val main = store.routine.workout("main")
         val day = main.days.first { it.id == dayId }
-        RestClock.restMs = if (practice && quick) 20_000L else 120_000L
-        RestClock.cue1LeftMs = if (practice && quick) 15_000L else 90_000L
-        workout = WorkoutState(store, main.id, day, practice)
+        RestClock.restMs = 120_000L
+        RestClock.cue1LeftMs = 90_000L
+        workout = WorkoutState(store, main.id, day)
         RestTimerService.begin(getApplication(), day.name)
         changed()
     }
@@ -55,7 +64,6 @@ class AppVm(app: Application) : AndroidViewModel(app) {
         val end = w.logSet(RestClock.endAt.value)
         if (end != null) startRest(w, end)
         if (w.phase == Phase.CALLS) RestTimerService.cancelRest(getApplication())
-        if (w.phase == Phase.DONE) finished()
         changed()
     }
 
@@ -87,15 +95,19 @@ class AppVm(app: Application) : AndroidViewModel(app) {
         val w = workout ?: return
         w.skip(RestClock.endAt.value)
         RestTimerService.cancelRest(getApplication())
-        if (w.phase == Phase.DONE) finished()
         changed()
     }
 
-    fun nextSuperset() { workout?.nextSuperset(); if (workout?.phase == Phase.DONE) finished(); changed() }
-    fun end() { val w = workout ?: return; if (w.setCount() > 0) { w.finish(true); finished() } else { workout = null; RestTimerService.stop(getApplication()) }; changed() }
+    fun nextSuperset() { workout?.nextSuperset(); changed() }
+    /** End workout. With nothing logged there is nothing to save, so it goes straight back to the Days. */
+    fun end(save: Boolean) {
+        val w = workout ?: return
+        if (w.setCount() == 0) { store.clearDraft(); workout = null; RestTimerService.stop(getApplication()); changed(); return }
+        w.finish(save); finished(); changed()
+    }
     private fun finished() {
         RestTimerService.stop(getApplication())
-        if (workout?.practice == true) return
+        if (workout?.saved != true) return
         // Only a failure gets a message; a working save is silent.
         if (store.export() == null) message = "Saved on the phone, but the export to Documents/gym failed. Use Share my logs."
     }

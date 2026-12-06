@@ -24,7 +24,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 /** What the UI reads to draw the rest countdown. Times are SystemClock.elapsedRealtime() ms. */
 object RestClock {
     val endAt = MutableStateFlow<Long?>(null)
-    /** 2:00 with the first cue at 1:30, or 0:20 with it at 0:15 for a quick practice rest. */
+    /** 2:00 with the first cue at 1:30. */
     @Volatile var restMs = 120_000L
     @Volatile var cue1LeftMs = 90_000L
 }

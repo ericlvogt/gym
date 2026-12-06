@@ -5,14 +5,16 @@ import java.time.LocalDate
 import java.time.OffsetDateTime
 import java.util.UUID
 
-enum class Phase { SET, CALLS, DONE }
+/** FINISHED: every Superset is done or skipped, waiting for End workout. */
+enum class Phase { SET, CALLS, FINISHED, DONE }
 
 /**
  * One Session of workout mode on the Superset board. Supersets are never split; Swap is only
  * possible before a Superset starts; any Exercise can be done instead of the planned one.
- * Every logged set is written to the Store at once, so nothing is lost if the app is killed.
+ * Every logged set is written to the Store's draft at once, so nothing is lost if the app is killed;
+ * the Session joins the saved Sessions only when Eric ends the workout and chooses Save.
  */
-class WorkoutState(val store: Store, val workoutId: String, val day: Day, val practice: Boolean = false) {
+class WorkoutState(val store: Store, val workoutId: String, val day: Day) {
     val session = Session(
         id = UUID.randomUUID().toString(), workout = workoutId, day = day.id, location = "gym",
         date = LocalDate.now().toString(), startedAt = OffsetDateTime.now().toString(),
@@ -34,6 +36,7 @@ class WorkoutState(val store: Store, val workoutId: String, val day: Day, val pr
     var phase = Phase.SET
     var confirmEnd = false
     var endedEarly = false
+    var saved = false
     /** The order sets were logged in, so Undo takes back the most recent one. */
     /** Everything Undo can take back, newest last, with the rest clock as it stood before. */
     private sealed class Act(val i: Int) {
@@ -183,8 +186,11 @@ class WorkoutState(val store: Store, val workoutId: String, val day: Day, val pr
         nextWeight[id] = (cur + d * weightStep(ex(i, p).load)).coerceAtLeast(0.0); sync()
     }
 
+    /** True when no Superset after this one is left to do. */
+    fun isLast() = order.drop(pos + 1).none { !ssDone(it) }
+
     fun nextSuperset() {
-        if (order.drop(pos + 1).none { !ssDone(it) }) { finish(false); return }
+        if (isLast()) { phase = Phase.FINISHED; return }
         pos++; while (pos < order.size && ssDone(order[pos])) pos++
         phase = Phase.SET; loadPending()
     }
@@ -207,12 +213,24 @@ class WorkoutState(val store: Store, val workoutId: String, val day: Day, val pr
         if (id == ss(i).side(p).exercise) instead.remove("$i$p") else instead["$i$p"] = id
         ready -= "$i$p"; loadPending() }
 
-    fun finish(early: Boolean) { phase = Phase.DONE; endedEarly = early; sync() }
+    /** End workout: Save adds the Session to the saved Sessions; Discard drops it. Either way the draft goes. */
+    fun finish(save: Boolean) {
+        endedEarly = phase != Phase.FINISHED && !(phase == Phase.CALLS && isLast())
+        phase = Phase.DONE; build()
+        saved = save && session.entries.isNotEmpty()
+        if (saved) store.upsert(session)
+        store.clearDraft()
+    }
 
     fun setCount() = log.values.sumOf { it.size }
 
-    /** Rebuilds the Session's entries from what has been logged and saves it. */
+    /** Rebuilds the Session's entries from what has been logged and saves it as the draft. */
     private fun sync() {
+        build()
+        if (session.entries.isNotEmpty()) store.saveDraft(session) else store.clearDraft()
+    }
+
+    private fun build() {
         session.entries.clear()
         for (i in order) for (p in listOf('a', 'b')) {
             val l = logOf(i, p); if (l.isEmpty()) continue
@@ -220,7 +238,5 @@ class WorkoutState(val store: Store, val workoutId: String, val day: Day, val pr
             session.entries += Entry(id, i + 1, p.toString(), if (id != ss(i).side(p).exercise) ss(i).side(p).exercise else null,
                 l.toMutableList(), calls[id], "", if (calls[id] == "up") nextWeight[id] else null)
         }
-        if (practice) return
-        if (session.entries.isNotEmpty()) store.upsert(session) else store.remove(session.id)
     }
 }

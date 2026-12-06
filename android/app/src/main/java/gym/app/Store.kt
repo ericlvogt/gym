@@ -56,6 +56,16 @@ class Store(private val ctx: Context) {
         save()
     }
 
+    /** The workout in progress, kept apart from the saved Sessions until it is ended with Save. */
+    private val draftFile = File(ctx.filesDir, "draft.json")
+    fun saveDraft(s: Session) {
+        val tmp = File(ctx.filesDir, "draft.json.tmp")
+        tmp.writeText(Json.session(s).toString())
+        if (!tmp.renameTo(draftFile)) { draftFile.delete(); tmp.renameTo(draftFile) }
+    }
+    fun clearDraft() { draftFile.delete() }
+    fun loadDraft(): Session? = try { if (draftFile.exists()) Json.session(JSONObject(draftFile.readText())) else null } catch (e: Exception) { null }
+
     fun remove(id: String) { if (sessions.removeAll { it.id == id }) save() }
 
     /** Writes Documents/gym/gym-export.json, replacing the last one. Returns its uri, or null on failure. */
