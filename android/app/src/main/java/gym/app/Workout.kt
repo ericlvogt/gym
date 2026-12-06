@@ -74,12 +74,13 @@ class WorkoutState(val store: Store, val workoutId: String, val day: Day, val pr
     fun ssDone(i: Int) = nextStep(i) == null
 
     /**
-     * The set to pre-fill. Reps always aim for the top of the range (Eric trains each set to failure).
+     * The set to pre-fill. The first set aims for the top of the range; later sets start at the reps
+     * of this Session's last set, since a set to failure rarely beats the one before (issue #4).
      * Weight: this Session's last set, else last time's top weight, one step heavier if last time's Call was Up.
      */
     fun loadFor(i: Int, p: Char): Pair<Double, Int> {
         val id = exId(i, p); val side = ss(i).side(p); val e = ex(i, p)
-        logOf(i, p).lastOrNull()?.let { return it.weight to side.hi }
+        logOf(i, p).lastOrNull()?.let { return it.weight to it.reps }
         loadOverride["$i$p"]?.let { return it to side.hi }
         val last = store.lastEntry(id) ?: return 0.0 to side.hi
         val top = last.sets.maxOf { it.weight }

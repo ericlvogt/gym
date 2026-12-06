@@ -212,8 +212,8 @@ fun upStep(load: String) = when (load) {
     else -> 10.0
 }
 
+/** The +/− step for weight: 2.5 lb for every load, dumbbells included (issue #2). */
 fun weightStep(load: String) = when (load) {
-    "dumbbells-per-hand" -> 5.0
     "bodyweight", "band" -> 0.0
     else -> 2.5
 }
