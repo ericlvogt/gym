@@ -1,8 +1,8 @@
 # Gym glossary
 
-**Workout**: A named plan Eric follows, made of Days. The main one is the 3-day full-body routine. The sessions with Tarik at the office are a separate Workout (Lower / Upper), not part of the main one. The main Workout aims for 3 Sessions a week; the Tarik Workout has no weekly schedule, and its Days are done whenever.
+**Workout**: A named plan Eric follows, made of Days. The main one is the 3-day full-body routine. The sessions at the office are a separate Workout (Lower / Upper), not part of the main one. The main Workout aims for 3 Sessions a week; the Office Workout has no weekly schedule, and its Days are done whenever.
 
-**Day**: One of a Workout's days (Day 1, 2, 3 in the main Workout; Lower, Upper with Tarik). It is made of Supersets in order.
+**Day**: One of a Workout's days (Day 1, 2, 3 in the main Workout; Lower, Upper in the Office Workout). It is made of Supersets in order.
 
 **Superset**: Two Exercises, A and B, done alternately with rest between them. Its number (1–4) is its place in the Day. The two are chosen to work different muscles on equipment close together, so a Superset is never split up. When equipment is busy, Eric does a different Superset first and comes back.
 

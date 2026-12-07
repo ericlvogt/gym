@@ -1,7 +1,7 @@
 # Routine evidence review (v1 → v2 proposals)
 
 Researched 2026-11-29 against the Day 1–3 sections of the current 3-day full-body routine
-(the "With Tarik @ office" block is out of scope). Everything below is a **proposal**, not a
+(the "@ office" block is out of scope). Everything below is a **proposal**, not a
 decision. Sources are listed at the end; claims carry a bracketed source key.
 
 **Constraints the proposals respect:** 3 full-body days a week; at most 4 supersets (A/B) per

@@ -38,7 +38,7 @@ Eric decided, in [ADR 0002](../docs/adr/0002-the-app-holds-gym-data.md):
   - A "Share my logs" button attaches it to a phone chat.
   - Android backup to Eric's Google account is on.
 - **Stack:** Kotlin + Jetpack Compose, one module, built from the command line and installed over wireless adb.
-- **Tarik:** the same app, as a separate Workout. It has no fixed weekly routine: its Days are done whenever, with no weekly target or streak. The rest is decided later.
+- **Office:** the same app, as a separate Workout. It has no fixed weekly routine: its Days are done whenever, with no weekly target or streak. The rest is decided later.
 - **The Gym Phone Check artifact is retired.** ADR 0001 is superseded.
 
 New tickets: [What shape do routine.json, history.json and the export share?](12-data-shape.md), [Write routine.json from routine v2](13-routine-json.md) and [Convert the old log to history.json](14-history-json.md).

@@ -31,7 +31,7 @@ Everything it needs is decided:
 
 **Not in v1:**
 - Progress and history views ([How should progress and history look?](06-progress-views-prototype.md) is sidelined).
-- The Tarik Workout.
+- The Office Workout.
 - Suggested Calls.
 
 **Acceptance:**
@@ -44,7 +44,7 @@ Everything it needs is decided:
   - **Storage:** one JSON file in app storage, in the shape of [docs/data-shape.md](../docs/data-shape.md), written atomically after every logged set. This replaces Room: the data is small and already JSON, and the export is the same file.
   - **Cues:** [android/tools/make_cues.py](../android/tools/make_cues.py) makes `cue_first.wav` (kalimba ×2) and `cue_second.wav` (×3).
   - **Signing:** v1 is a debug build signed with `~/.android/debug.keystore`. Back that file up; updates need the same key.
-  - **Not in v1 yet:** restoring a half-done Session's screen after the app is killed (its sets are already saved), and Tarik.
+  - **Not in v1 yet:** restoring a half-done Session's screen after the app is killed (its sets are already saved), and the Office Workout.
 - **Next:** install over wireless adb, then the four bench checks and a real gym Session.
 - **2026-11-29, installed** on the Pixel 8 Pro over wireless adb. It launches without errors, and notifications and promoted notifications are both granted. A **Practice** mode (nothing saved, optional 0:20 rest) was added so Eric can test without logging. The wireless adb connect port changes each time debugging is turned on, and mDNS discovery didn't find it, so Eric reads the IP:port off the Wireless debugging screen.
 - **2026-11-29, tested on the phone by Claude** (adb taps, screenshots and logs; Eric judges loudness):
@@ -63,4 +63,4 @@ Everything it needs is decided:
   - **Reps and weight:** reps pre-fill at the top of the range, Up is suggested only when every set hit it, and weight starts one step up after an Up.
   - **Setup screen** shows the target rep range.
   - **Cue sound picker** with five sounds or vibrate only.
-- **Calf raise data:** Tarik's calf raise and the log's two "Weightless" Sessions moved to a separate bodyweight `calf-raise`, so the leg-press calf raise is always weighted (latest 250 lb).
+- **Calf raise data:** The office calf raise and the log's two "Weightless" Sessions moved to a separate bodyweight `calf-raise`, so the leg-press calf raise is always weighted (latest 250 lb).

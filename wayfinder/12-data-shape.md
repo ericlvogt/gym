@@ -18,7 +18,7 @@ Decide:
 - **Undated history:** how imported history is marked when it has an order but no dates.
 - **Per-Location settings:** where machine settings live.
 - **Versioning:** a schema version, and how a routine update is matched to the current routine so the app can show what's changing.
-- **Tarik:** whether its Days fit the same shape with no weekly schedule.
+- **Office:** whether its Days fit the same shape with no weekly schedule.
 
 ## Resolution
 

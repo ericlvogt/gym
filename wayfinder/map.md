@@ -61,10 +61,10 @@ Eric runs every Session from a personal Android app installed only on his phone.
 - [Check the unknowns on Eric's phone](07-phone-check.md): saving works on the phone. With the screen locked, neither the Claude app nor Chrome keeps cueing, a page can't make YouTube Music dip, and the lock screen can't show the time to go. Sound pick: kalimba, ringing at least twice.
 - [How can Claude build and install a personal Android app on Eric's phone?](09-android-app-feasibility.md): a native app can do every timer need: a foreground service, a lock-screen countdown (a Live Update on Android 17), cues that duck YouTube Music, and vibration. Build from the command line and install with adb. No native access to the artifact's data. Proposed stack: Kotlin + Compose.
 - [Get Eric's phone ready for a sideloaded app](11-phone-details.md): Pixel 8 Pro on Android 17, paired with this PC over wireless adb.
-- [What does the Android app own, and where do the logs live?](10-app-scope.md): the app holds everything on the phone, and the repo keeps `routine.json` and `history.json` as defaults plus copied Exports ([ADR 0002](../docs/adr/0002-the-app-holds-gym-data.md)). Routine updates are accepted in the app. Kotlin + Compose. Tarik is a separate Workout with no weekly schedule.
+- [What does the Android app own, and where do the logs live?](10-app-scope.md): the app holds everything on the phone, and the repo keeps `routine.json` and `history.json` as defaults plus copied Exports ([ADR 0002](../docs/adr/0002-the-app-holds-gym-data.md)). Routine updates are accepted in the app. Kotlin + Compose. The Office Workout is a separate one with no weekly schedule.
 - [Write the form tips for each routine v2 Exercise](08-form-tips.md): [tips.md](../tips.md) has Eric's notes, 2–3 sourced cues and settings by Location for all 23 Exercises.
 - [What shape do routine.json, history.json and the export share?](12-data-shape.md): [docs/data-shape.md](../docs/data-shape.md). Permanent Exercise ids that history follows, one Exercise per movement, a weight and reps per Set, Alternatives instead of archiving, and undated imported Sessions numbered in order.
-- [Write routine.json from routine v2](13-routine-json.md): [routine.json](../routine.json) has 38 Exercises across the main and Tarik Workouts, with Alternatives and settings by Location. Eric reviewed it.
+- [Write routine.json from routine v2](13-routine-json.md): [routine.json](../routine.json) has 38 Exercises across the main and Office Workouts, with Alternatives and settings by Location. Eric reviewed it.
 - [When should the app suggest Up or Could up?](04-progression-rule.md): it doesn't, for now. After each Exercise the app always offers Up / Could up with a Next button.
 - [Convert the old log to history.json](14-history-json.md): [history.json](../history.json) holds 71 undated Sessions, rebuilt by `scripts/import_old_log.py`. Eric reviewed every interpretation.
 - [How should workout mode look and behave?](05-workout-mode-prototype.md): B, the Superset board: the active Exercise full width with an A/B switch on top, its sets, inline notes and cues, and Exercise notes, a strip of the Day's Supersets on top, the timer bar above, and one stepper with ✓. Each Exercise first shows its load weight and Setup with a Set up ✓ button, then its reps.
@@ -72,8 +72,8 @@ Eric runs every Session from a personal Android app installed only on his phone.
 
 ## Not yet specified
 
-- **The Tarik Workout:** what its Days hold, and whether it gets workout mode or only logging. It has no fixed weekly schedule; its Days are done whenever.
-- **After v1:** the progress and history views (sidelined), the Tarik Workout's workout mode, and later releases.
+- **The Office Workout:** what its Days hold, and whether it gets workout mode or only logging. It has no fixed weekly schedule; its Days are done whenever.
+- **After v1:** the progress and history views (sidelined), the Office Workout's workout mode, and later releases.
 
 ## Out of scope
 

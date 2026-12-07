@@ -20,20 +20,20 @@ Follow the map's history rules:
 - "Up" and "Could up" are Calls.
 - Other remarks become notes on the Session they follow.
 
-Tarik office sessions go to the Tarik Workout. List anything ambiguous for Eric rather than guessing silently.
+Office sessions go to the Office Workout. List anything ambiguous for Eric rather than guessing silently.
 
 ## Progress
 
 - **2026-11-29:** drafted [history.json](../history.json), built by [scripts/import_old_log.py](../scripts/import_old_log.py) (`python -I scripts/import_old_log.py`). It holds 48 undated Sessions:
   - Main Workout: Day 1 21, Day 2 16, Day 3 8.
-  - Tarik: Lower 2, Upper 1.
+  - Office: Lower 2, Upper 1.
 - Every log line is placed and every Exercise matches an id in `routine.json`.
 - **Ordering:** each Exercise is lined up from its *last* entry, since several Exercises were added later ("Baseline needed"). The start-aligned version is `--align left`.
 - **Waiting on Eric:** the interpretations he needs to decide are listed in the conversation.
 
 ## Resolution
 
-Eric reviewed it. [history.json](../history.json) now holds **71 undated Sessions**: Day 1 21, Day 2 39, Day 3 8, Tarik Lower 2, Upper 1.
+Eric reviewed it. [history.json](../history.json) now holds **71 undated Sessions**: Day 1 21, Day 2 39, Day 3 8, Office Lower 2, Upper 1.
 
 His answers:
 - **Pull-ups `30x(3x8)`** is not a typo: 30 Sessions of 3 × 8 while he struggled to progress. This is why Day 2 has 39 Sessions; with the log lined up on each Exercise's latest entry, its oldest Sessions hold only pull-ups.
@@ -45,6 +45,6 @@ His answers:
   - the Sessions split as read;
   - the stray remarks stay as notes, and unfinished entries stay as shorter Sessions.
 - **Dumbbell incline press** uses two dumbbells, with weight per hand, as drafted.
-- **Tarik Sessions have no meaningful order.** They keep a `seq` only because the shape needs one.
+- **Office Sessions have no meaningful order.** They keep a `seq` only because the shape needs one.
 
 Rebuild with `python -I scripts/import_old_log.py`.

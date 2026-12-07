@@ -15,7 +15,7 @@ How the log is read
   later ("Baseline needed"). Days are lined up the same way, so Day 3's few
   Sessions sit at the end, next to the latest Day 1 and Day 2 Sessions.
   --align left lines everything up on the first entry instead.
-- Sessions are ordered by round, then Day (Day 1, Day 2, Day 3), and the Tarik
+- Sessions are ordered by round, then Day (Day 1, Day 2, Day 3), and the Office
   Sessions (Lower, Upper) come after all main Sessions.
 - Text: `W lbs N x(s x r)` = N Sessions of s x r at W, placed before the explicit
   entries that follow. `10, 10, 10.` = one Session. A weight carries forward
@@ -103,15 +103,15 @@ LINES = {
     "Russian twists 10-15reps baseline 20 reps (40 touches) unweighted": ("switch", "russian-twist"),
 }
 
-# Tarik Workout: line prefix -> Exercise id (slot comes from routine.json).
-TARIK = [
+# Office Workout: line prefix -> Exercise id (slot comes from routine.json).
+OFFICE = [
     ("Squats set at 3", "barbell-squat"),
     ("Crunch Leg bicycles", "bicycle-crunch"),
     ("Walking Lunges", "walking-lunge"),
     ("Ab leg raise", "lying-leg-raise"),
     ("Hamstring curls", "seated-leg-curl"),
     ("Russian twists ab hold", "russian-twist-hold"),
-    # Tarik's calf raise is bodyweight, so it is not the leg-press calf raise (Eric, 2026-11-29).
+    # The office calf raise is bodyweight, so it is not the leg-press calf raise (Eric, 2026-11-29).
     ("Calf raise", "calf-raise"),
     ("Leg extensions", "leg-extension"),
     ("Lat front bar raise (close to body)", "front-bar-raise"),
@@ -123,14 +123,14 @@ TARIK = [
     ("Shoulder shrugs", "shoulder-shrug"),
     ("Hammer curls", "hammer-curl"),
 ]
-# Notes taken from a Tarik line's name part.
-TARIK_NOTES = {"bench-dip": "Unweighted, to failure"}
+# Notes taken from an office line's name part.
+OFFICE_NOTES = {"bench-dip": "Unweighted, to failure"}
 
 # Extra fields on every Set of an Exercise (main Workout).
 SET_EXTRA = {"banded-wide-grip-pull-up": {"band": "green, from knees"}}
 
-DAY_ORDER = {"main": ["day-1", "day-2", "day-3"], "tarik": ["lower", "upper"]}
-LOCATION = {"main": "gym", "tarik": "office"}
+DAY_ORDER = {"main": ["day-1", "day-2", "day-3"], "office": ["lower", "upper"]}
+LOCATION = {"main": "gym", "office": "office"}
 
 TOKEN = re.compile(
     r"(?P<short>(?P<n>\d+)x\((?P<s>\d+)x(?P<r>\d+)\))"
@@ -249,11 +249,11 @@ def parse_log(text, routine):
             sys.exit(f"rewrite target not found exactly once: {old!r}")
         text = text.replace(old, new)
 
-    tarik_slots = {}
-    for day in next(w for w in routine["workouts"] if w["id"] == "tarik")["days"]:
+    office_slots = {}
+    for day in next(w for w in routine["workouts"] if w["id"] == "office")["days"]:
         for i, ss in enumerate(day["supersets"], 1):
             for part in ("a", "b"):
-                tarik_slots[(day["id"], ss[part]["exercise"])] = (i, part)
+                office_slots[(day["id"], ss[part]["exercise"])] = (i, part)
 
     days = {}  # (workout, day) -> {(superset, part): Slot}
     workout, day, slot, seen_data = "main", None, None, False
@@ -265,10 +265,10 @@ def parse_log(text, routine):
         if m:
             workout, day, slot = "main", f"day-{m[1]}", None
             continue
-        if line == "With Tarik @ office":
-            workout, day, slot = "tarik", None, None
+        if line.startswith("With ") and line.endswith("@ office"):
+            workout, day, slot = "office", None, None
             continue
-        if workout == "tarik" and line in ("Lower", "Upper"):
+        if workout == "office" and line in ("Lower", "Upper"):
             day, slot = line.lower(), None
             continue
         slots = days.setdefault((workout, day), {})
@@ -305,29 +305,29 @@ def parse_log(text, routine):
                 sys.exit(f"unclassified line after entries: {line!r}")
             continue  # form note or setting under a header
 
-        # Tarik
-        for prefix, ex in TARIK:
+        # Office
+        for prefix, ex in OFFICE:
             if line.startswith(prefix):
-                ss, part = tarik_slots[(day, ex)]
+                ss, part = office_slots[(day, ex)]
                 slot = slots.setdefault((ss, part), Slot(ss, part, ex))
                 slot.weight = 0.0
                 before = len(slot.entries)
                 parse_data(slot, line[len(prefix):])
                 for e in slot.entries[before:]:
-                    if ex in TARIK_NOTES:
-                        e["notes"].insert(0, TARIK_NOTES[ex])
+                    if ex in OFFICE_NOTES:
+                        e["notes"].insert(0, OFFICE_NOTES[ex])
                 break
         else:
             if slot is not None and is_data(line):
                 parse_data(slot, line)
             else:
-                sys.exit(f"unclassified Tarik line: {line!r}")
+                sys.exit(f"unclassified office line: {line!r}")
     return days
 
 
 def build_sessions(days, align):
     placed = []  # (workout rank, round, day rank, session dict)
-    for w_rank, workout in enumerate(("main", "tarik")):
+    for w_rank, workout in enumerate(("main", "office")):
         counts = {d: max((len(s.entries) for s in days.get((workout, d), {}).values()), default=0)
                   for d in DAY_ORDER[workout]}
         rounds = max(counts.values())

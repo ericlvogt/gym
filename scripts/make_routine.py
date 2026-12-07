@@ -36,7 +36,7 @@ e("face-pull", "Face pull")
 e("russian-twist", "Russian twist")
 e("dumbbell-shoulder-press", "Dumbbell shoulder press", load=D)
 e("overhead-cable-triceps-extension", "Overhead cable triceps extension", gym="Set at 10")
-# Tarik office Exercises
+# Office Exercises
 e("bicycle-crunch", "Bicycle crunch", load=BW)
 e("walking-lunge", "Walking lunge", load=D)
 e("lying-leg-raise", "Leg raise", load=BW)
@@ -68,7 +68,7 @@ main = [
     ss(("bulgarian-split-squat", 3, [8, 12]), ("bayesian-cable-curl", 3, [10, 15])),
     ss(("cable-chest-fly", 3, [12, 15]), ("cable-woodchop", 3, [10, 15]))]),
 ]
-tarik = [
+office = [
   ("lower", "Lower", [
     ss(("barbell-squat", 2, [5, 8]), ("bicycle-crunch", 2, [20, 20])),
     ss(("walking-lunge", 2, [10, 10]), ("lying-leg-raise", 2, [15, 15])),
@@ -85,7 +85,7 @@ r = {"schemaVersion": 1, "routineVersion": "v2",
      "locations": [{"id": "gym", "name": "Gym"}, {"id": "office", "name": "Office"}],
      "exercises": ex,
      "workouts": [{"id": "main", "name": "Full body", "weeklyTarget": 3, "days": days(main)},
-                  {"id": "tarik", "name": "Tarik", "weeklyTarget": None, "days": days(tarik)}]}
+                  {"id": "office", "name": "Office", "weeklyTarget": None, "days": days(office)}]}
 # checks
 ids = [x["id"] for x in ex]; assert len(ids) == len(set(ids))
 for x in ex:

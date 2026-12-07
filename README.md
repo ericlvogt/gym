@@ -8,3 +8,7 @@ Eric's 3-day full-body routine and the personal Android app that runs it.
 - [research/](research/): research findings behind the routine and the app.
 
 Split out of the `home` repo on 2026-11-29, with history.
+
+## License
+
+[MIT](LICENSE).
