@@ -9,6 +9,10 @@ Eric's 3-day full-body routine and the personal Android app that runs it.
 
 Split out of the `home` repo on 2026-11-29, with history.
 
+## Contributing
+
+This is a personal project, built for my own use. You're welcome to fork it and make it your own, but I'm not taking issues, bug reports, feature requests or pull requests.
+
 ## License
 
 [MIT](LICENSE).
