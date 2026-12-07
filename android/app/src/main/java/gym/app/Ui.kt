@@ -43,8 +43,9 @@ val Mono = FontFamily.Monospace
 
 fun fmt(ms: Long): String { val s = ((ms + 999) / 1000).coerceAtLeast(0); return "${s / 60}:${(s % 60).toString().padStart(2, '0')}" }
 
-@Composable fun T(text: String, size: Int = 15, weight: FontWeight = FontWeight.Normal, color: Color = P.fg, mono: Boolean = false, modifier: Modifier = Modifier, align: TextAlign? = null) =
-    Text(text, modifier = modifier, fontSize = size.sp, fontWeight = weight, color = color, fontFamily = if (mono) Mono else null, textAlign = align)
+@Composable fun T(text: String, size: Int = 15, weight: FontWeight = FontWeight.Normal, color: Color = P.fg, mono: Boolean = false, modifier: Modifier = Modifier, align: TextAlign? = null, maxLines: Int = Int.MAX_VALUE) =
+    Text(text, modifier = modifier, fontSize = size.sp, fontWeight = weight, color = color, fontFamily = if (mono) Mono else null, textAlign = align,
+        maxLines = maxLines, overflow = if (maxLines == Int.MAX_VALUE) androidx.compose.ui.text.style.TextOverflow.Clip else androidx.compose.ui.text.style.TextOverflow.Ellipsis)
 
 @Composable fun H(text: String, size: Int = 24) = T(text.uppercase(), size, FontWeight.Bold)
 
@@ -71,10 +72,20 @@ fun App(vm: AppVm, locked: Boolean = false, unlock: () -> Unit = {}) {
         @Suppress("UNUSED_VARIABLE") val t = vm.tick
         Box(Modifier.fillMaxSize().background(P.bg).systemBarsPadding().imePadding()) {
             val w = vm.workout
+            val scr = vm.stack.lastOrNull()
             when {
                 w != null && w.phase != Phase.DONE && locked -> LockView(vm, w, unlock)
                 w == null && vm.settingsOpen -> Settings(vm)
-                w == null -> Home(vm)
+                // Outside a workout: the tabs, with any pushed screen (a Session, an Exercise) above them.
+                w == null -> Column(Modifier.fillMaxSize()) {
+                    Box(Modifier.weight(1f)) {
+                        if (scr != null) StackScreen(vm, scr)
+                        else when (vm.tab) { Tab.HOME -> Home(vm); Tab.SESSIONS -> SessionsScreen(vm); Tab.EXERCISES -> ExercisesScreen(vm) }
+                    }
+                    Tabs(vm)
+                }
+                // Mid-workout, History opens an Exercise over the board; Back returns to it.
+                scr != null -> StackScreen(vm, scr)
                 w.phase == Phase.DONE -> Done(vm, w)
                 else -> Board(vm, w)
             }
@@ -89,17 +100,17 @@ fun App(vm: AppVm, locked: Boolean = false, unlock: () -> Unit = {}) {
 fun Home(vm: AppVm) {
     vm.tick // redraw whenever the workout changes: its state is plain Kotlin, not Compose state
     val ctx = androidx.compose.ui.platform.LocalContext.current
-    val main = vm.store.routine.workout("main")
+    val r = vm.store.routine
+    val dated = vm.store.ordered().filter { it.date != null }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.weight(1f)) { H("Workout mode", 30) }
+            Column(Modifier.weight(1f)) { H("Workout", 30); T("Tap a Day to start.", 13, color = P.muted) }
             Btn("Settings", small = true) { vm.settingsOpen = true }
         }
-        T("This week: ${vm.store.sessionsThisWeek()} of ${main.weeklyTarget ?: 3} Sessions", color = P.muted)
         vm.draft?.let { d ->
             Panel {
                 H("Unfinished workout", 20)
-                T("${main.days.firstOrNull { it.id == d.day }?.name ?: d.day} on ${d.date}: ${d.entries.sumOf { it.sets.size }} sets. The app closed before you ended it.", 13, color = P.muted)
+                T("${r.dayName(d)} on ${d.date}: ${d.entries.sumOf { it.sets.size }} sets. The app closed before you ended it.", 13, color = P.muted)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     var sure by remember { mutableStateOf(false) }
                     Btn(if (sure) "Tap again to discard" else "Discard", Modifier.weight(1f)) { if (sure) vm.keepDraft(false) else sure = true }
@@ -107,10 +118,25 @@ fun Home(vm: AppVm) {
                 }
             }
         }
-        main.days.forEach { d ->
-            Panel(Modifier.clickable { vm.start(d.id) }) {
-                H(d.name, 22)
-                T(d.supersets.joinToString(" · ") { s -> "${vm.store.routine.exercises[s.a.exercise]?.name} / ${vm.store.routine.exercises[s.b.exercise]?.name}" }, 13, color = P.muted)
+        // One card per routine, a full-width row per Day. Up next: the Day after the last one done, for a weekly rotation.
+        r.workouts.forEach { wk ->
+            val mine = dated.filter { it.workout == wk.id }; val last = mine.lastOrNull()
+            val next = if (wk.weeklyTarget == null) -1 else if (last == null) 0 else (wk.days.indexOfFirst { it.id == last.day } + 1) % wk.days.size
+            Panel {
+                T(wk.name, 18, FontWeight.Bold)
+                wk.days.forEachIndexed { i, d ->
+                    val up = i == next; val lastD = mine.lastOrNull { it.day == d.id }; val doneWk = mine.any { it.day == d.id && it.thisWeek() }
+                    val fg = if (up) P.onAccent else P.fg
+                    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(if (up) P.accent else P.sunk)
+                        .border(1.dp, if (up) P.accent else P.line, RoundedCornerShape(12.dp)).clickable { vm.start(wk.id, d.id) }
+                        .heightIn(min = 56.dp).padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Row { T(d.name, 17, FontWeight.Bold, fg); if (doneWk) T("  ✓", 17, FontWeight.Bold, if (up) fg else P.done) }
+                            T((if (up) "Up next · " else "") + (lastD?.let { "Last " + dateLabel(it, true) } ?: "Not done in the app yet"), 13, color = if (up) fg else P.muted)
+                        }
+                        T("Start ›", 15, FontWeight.Bold, if (up) fg else P.ink)
+                    }
+                }
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -203,7 +229,7 @@ fun Board(vm: AppVm, w: WorkoutState) {
             Box(Modifier.size(48.dp).clip(RoundedCornerShape(10.dp)).background(P.sunk).border(1.dp, P.line, RoundedCornerShape(10.dp))
                 .clickable(enabled = can) { vm.undo() }
                 .semantics { contentDescription = "Undo last set" }, contentAlignment = Alignment.Center) {
-                T("↶", 24, FontWeight.Bold, if (can) P.fg else P.line)
+                BackArrow(if (can) P.fg else P.line)
             }
             Column(Modifier.weight(1f)) { H(w.day.name, 26) }
             Btn("End workout", small = true) { w.confirmEnd = true; vm.changed() }
@@ -320,9 +346,13 @@ fun ExerciseColumn(vm: AppVm, w: WorkoutState, i: Int, p: Char, modifier: Modifi
     val e = w.ex(i, p); val side = w.ss(i).side(p); val locked = w.logOf(i, p).isNotEmpty()
     Panel(modifier) {
         // Tap the name to do something else instead, this Session.
-        Text(e.name + if (locked) "" else " ▾", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = P.fg,
-            textDecoration = if (locked) null else TextDecoration.Underline,
-            modifier = if (locked) Modifier else Modifier.clickable { open("instead:$p") })
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(e.name + if (locked) "" else " ▾", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = P.fg,
+                textDecoration = if (locked) null else TextDecoration.Underline,
+                modifier = Modifier.weight(1f).then(if (locked) Modifier else Modifier.clickable { open("instead:$p") }))
+            // History: this Exercise over time, opened over the board; Back returns here.
+            HistoryBtn { vm.open(Screen.Ex(e.id)) }
+        }
         if (!w.isReady(i, p)) {
             val (lw, _) = w.loadFor(i, p)
             val target = "${side.sets} × ${side.lo}–${side.hi}${if (e.perSide) " each side" else ""}"
@@ -470,7 +500,7 @@ fun Sheet(vm: AppVm, w: WorkoutState, i: Int, which: String, open: (String) -> U
                         if (weightStep(e.load) > 0) Stepper(Modifier.fillMaxWidth(), fmtW(fw), unitOf(e.load)) { d -> fw = (fw + d * weightStep(e.load)).coerceAtLeast(0.0) }
                         Stepper(Modifier.fillMaxWidth(), fr.toString(), "reps") { d -> fr = (fr + d).coerceAtLeast(0) }
                         Btn("Save set ${k + 1}", Modifier.fillMaxWidth(), primary = true) { w.editSet(i, p, k, fw, fr); vm.changed(); close() }
-                        T("To remove the last set instead, use ↶ Undo.", 12, color = P.muted)
+                        T("To remove the last set instead, use the back arrow at the top.", 12, color = P.muted)
                     }
                 }
                 "setup" -> {

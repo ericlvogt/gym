@@ -5,6 +5,7 @@ import android.content.Intent
 import android.net.Uri
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
@@ -48,13 +49,20 @@ class AppVm(app: Application) : AndroidViewModel(app) {
         store.clearDraft(); draft = null; changed()
     }
 
-    fun start(dayId: String) {
+    /** The bottom tab, and screens pushed over it (a Session, an Exercise): Back pops them. */
+    var tab by mutableStateOf(Tab.HOME)
+    val stack = mutableStateListOf<Screen>()
+    fun open(s: Screen) { stack.add(s) }
+    fun back() { stack.removeLastOrNull() }
+
+    fun start(workoutId: String, dayId: String) {
         if (draft != null) keepDraft(true) // starting a new Day keeps the unfinished one
-        val main = store.routine.workout("main")
-        val day = main.days.first { it.id == dayId }
+        val wk = store.routine.workout(workoutId)
+        val day = wk.days.first { it.id == dayId }
         RestClock.restMs = 120_000L
         RestClock.cue1LeftMs = 90_000L
-        workout = WorkoutState(store, main.id, day)
+        stack.clear()
+        workout = WorkoutState(store, wk.id, day)
         RestTimerService.begin(getApplication(), day.name)
         changed()
     }
@@ -111,7 +119,7 @@ class AppVm(app: Application) : AndroidViewModel(app) {
         // Only a failure gets a message; a working save is silent.
         if (store.export() == null) message = "Saved on the phone, but the export to Documents/gym failed. Use Share my logs."
     }
-    fun home() { workout = null; changed() }
+    fun home() { workout = null; stack.clear(); tab = Tab.HOME; changed() }
 
     /** Eric's notes on an Exercise: his edited list, or his added notes plus the ones from the old log. */
     fun notesFor(id: String): List<String> { val e = store.routine.exercises.getValue(id); return if (e.notesEdited) e.notes else e.notes + tipFor(id).notes }
